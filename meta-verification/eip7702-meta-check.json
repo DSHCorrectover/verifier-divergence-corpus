@@ -1,0 +1,27 @@
+{
+ "meta_check_ts": "2026-11-22",
+ "subject": "ebd369a6adf5ae1e",
+ "checks": [
+  {
+   "name": "judge-diversity",
+   "pass": true,
+   "detail": "\u539f\u59cb\u5224\u5b9a\u6e90(\u5b9e\u9a8c\u811a\u672c) + \u72ec\u7acb\u91cd\u7b97\u8def\u5f84(meta-checker) \u540c\u5224 PASS"
+  },
+  {
+   "name": "claim-double-lock",
+   "pass": true,
+   "detail": "\u547d\u9898\u6587\u672c\u9501\u5b9a: EIP-7702 SetCode authorization binding & divergence (attack-..."
+  },
+  {
+   "name": "idempotent-replay",
+   "pass": true,
+   "detail": "\u91cd\u653e digest=d420787a2f2caa86, \u539f\u59cb=ebd369a6adf5ae1e (\u6b65\u9aa4\u96c6\u4e00\u81f4)"
+  },
+  {
+   "name": "min-deps-declaration",
+   "pass": true,
+   "detail": "deps: eth_account 0.14.0, eth_keys, py3.12; axioms: EIP-7702 authorization_hash \u5b98\u65b9\u6784\u9020"
+  }
+ ],
+ "verdict": "L2-PASS"
+}

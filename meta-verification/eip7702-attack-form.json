@@ -1,0 +1,28 @@
+{
+ "ts": "2026-11-22",
+ "target": "EIP-7702 SetCode authorization binding & divergence (attack-form isomorphic, eth_account 0.14.0 official authorization_hash, chain 84532)",
+ "steps": [
+  {
+   "step": "7702-auth-binds-delegate",
+   "ok": true,
+   "detail": "\u5b98\u65b9 authorization_hash \u6062\u590d=authority 0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A"
+  },
+  {
+   "step": "7702-tamper-diverges",
+   "ok": true,
+   "detail": "\u540c\u4e00\u7b7e\u540d(r/s/y)\u5957\u653b\u51fb\u8005 delegate \u7684 auth hash \u2192 \u53d1\u6563 0xC9527e79cf8fE9421b7e57da9D6c884506A4A2c1 \u2260 0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A"
+  },
+  {
+   "step": "7702-valid-sig-wrong-context",
+   "ok": true,
+   "detail": "\u7b7e\u540d\u670d\u52a1\u88ab\u63a7: \u7b7e\u540d\u5b8c\u5168\u6709\u6548, \u6062\u590d=\u771f authority 0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A, \u4f46\u7ed1\u5b9a\u653b\u51fb\u8005 delegate \u2014\u2014 \u653b\u51fb\u5f62\u6001\u540c\u6784"
+  },
+  {
+   "step": "7702-two-authority-distinct",
+   "ok": true,
+   "detail": "0x1563915e194D8CfBA1943570603F7606A3115508"
+  }
+ ],
+ "verdict": "PASS",
+ "digest": "ebd369a6adf5ae1e"
+}

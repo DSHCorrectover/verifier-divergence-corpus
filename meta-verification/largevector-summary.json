@@ -1,0 +1,8 @@
+{
+ "test": "G-container L2 meta-verification EIP-7702 large-vector matrix",
+ "vectors": 1200,
+ "dims": "authority x delegate x nonce x chainId x y_parity",
+ "verdict": "PASS",
+ "fails": 0,
+ "digest": "d33d0a9c9f077fc5"
+}

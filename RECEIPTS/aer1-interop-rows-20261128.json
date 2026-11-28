@@ -1,0 +1,30 @@
+{
+ "row": "AER-1 receipt c5dadb0a-8f99-40f6-b30a-40852435b752 (signature-bearing artifact, gist 06f45ef2)",
+ "sha256_of_artifact_file": "2d31ee78786a15004990fa9bcfc221c78816aca5a4aa006d6810b1e376d03e46 (matches issuer claim)",
+ "r1_aer1_core_check": {
+  "method": "SHA-256 recompute over decoded canonical_bytes",
+  "computed": "sha256:86b2cd9f80d01…",
+  "matches_output_hash": true,
+  "result": "PASS"
+ },
+ "r2_ccs_verifier_1_6_0": {
+  "command": "npx ccs-verifier aer1-sig-artifact.json",
+  "result": "ERROR",
+  "detail": "Cannot read properties of undefined (reading 'public_key')",
+  "interpretation": "ccs-verifier is a correctover-ccs/1.0 receipt verifier; AER-1 receipt (schema 0.3) carries no verification member — cross-schema ERROR is the expected, honest verdict, not a failure of either artifact"
+ },
+ "r3_attached_ed25519_under_strict_rfc8032": {
+  "signed_bytes": "canonical_bytes",
+  "algorithm": "ed25519",
+  "verifies": true,
+  "verdict": "VALID — signature over canonical bytes verifies under carried public key"
+ },
+ "r4_small_order_key_property_check": {
+  "nP_equals_infinity": true,
+  "detail": {
+   "ok": true,
+   "reason": "prime-order-coset"
+  },
+  "note": "fresh key checked against corpus poc-vacuity semantics (8P=I)"
+ }
+}

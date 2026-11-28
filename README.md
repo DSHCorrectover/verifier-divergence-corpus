@@ -1,4 +1,6 @@
 # verifier-divergence-corpus
+> 🛡️ Part of [Correctover Agent Audit Hub](https://github.com/DSHCorrectover/agent-audit-hub) — open an [Audit Request](https://github.com/DSHCorrectover/agent-audit-hub/issues/new?template=audit-request.yml) or [Data Request](https://github.com/DSHCorrectover/agent-audit-hub/issues/new?template=data-request.yml).
+
 
 > **Positioning**: We certify that an agent's action did not exceed the authorization it was actually granted — with evidence a third party can re-verify offline.
 > （我们证明：Agent 的每一个动作没有越出它实际被授予的授权——以任何第三方都能离线重验的证据为准。）— Independent Authorization Verification / Court-ready Evidence

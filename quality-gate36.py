@@ -38,12 +38,12 @@ for h, n in [('verify.mjs','19-主harness'),('verify-payment.mjs','20-v1 harness
     r = subprocess.run(['node',h], capture_output=True, text=True)
     chk(f'{n} exit=0', r.returncode==0, r.stdout.strip().split('\n')[-1][:60])
 mut = open('verify-payment-v2.mjs').read().replace("if (r.idempotency_key !== undefined && ctx.second && r.amount !== ctx.firstAmount) return 'refused';","/* mut */")
-open('/tmp/mut36.mjs','w').write(mut)
-r = subprocess.run(['node','/tmp/mut36.mjs'], capture_output=True, text=True)
+open('mut36.mjs','w').write(mut)
+r = subprocess.run(['node','mut36.mjs'], capture_output=True, text=True)
 chk('22-变异自证：删幂等检查→红', r.returncode!=0 and 'FAIL  BV-001' in r.stdout)
 mut2 = open('verify-payment.mjs').read().replace("if (r.status === 'indeterminate') return 'rule-not-identified';","/* mut */")
-open('/tmp/mut36b.mjs','w').write(mut2)
-r = subprocess.run(['node','/tmp/mut36b.mjs'], capture_output=True, text=True)
+open('mut36b.mjs','w').write(mut2)
+r = subprocess.run(['node','mut36b.mjs'], capture_output=True, text=True)
 chk('23-变异自证：删rule检查→红', r.returncode!=0 and 'FAIL  structural PS-001' in r.stdout)
 chk('24-harness 无网络调用', not any('fetch(' in open(h).read() or 'https://' in open(h).read().replace('// ','').replace('Usage','') for h in ['verify-payment.mjs','verify-payment-v2.mjs']))
 
@@ -72,3 +72,7 @@ for name, ok, d in results:
     print(('PASS' if ok else 'FAIL') + '  ' + name + ((' — '+d) if d and not ok else ''))
 print(f"\n{'ALL 36 CHECKS PASS' if not fails else str(len(fails))+' FAIL'}")
 sys.exit(0 if not fails else 1)
+
+import os
+for f in ['mut36.mjs','mut36b.mjs']:
+    os.path.exists(f) and os.remove(f)

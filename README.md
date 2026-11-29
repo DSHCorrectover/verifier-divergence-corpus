@@ -120,3 +120,11 @@ Derived from this matrix's locked vectors (`payment-vectors.json`, locked in `ma
 - **3 structural vectors** (PS-001..003): rule-pointer-missing → `rule-not-identified`; verifier-pin-missing → downgrade to `not-checked`; non-vocabulary outcome strings → `absent`. These enforce the pin schema and closed outcome vocabulary inline.
 - **Replay:** `node verify-payment.mjs` (hard checks only; mutation-tested: removing the rule-pointer check turns PS-001 red).
 - **Digest algorithm:** whole-file SHA-256 per `manifest.sha256` — not a manifest-style digest; state the algorithm when comparing across corpora.
+
+## payment-action business-semantics vectors (v2, A-structural)
+
+`payment-vectors-v2.json` — 8 scene vectors covering: idempotency-break, partial-success, unknown-state-pollution, amount-field-tamper, timeout-retry-double-pay, rule-pointer, verifier-pin, recovery-admission. Expected outcomes use the closed vocabulary (incl. `partial` for per-item batch outcomes; aggregation over non-verified items is a format violation).
+
+Key semantic anchors: BV-004 encodes "valid signature ≠ legitimate authorization" (receipt-vs-settlement crosscheck); BV-003 encodes "HTTP 200 ≠ verification" (unknown state → not-checked); BV-008 encodes recovery-as-fund-moving-action (admission receipt required). BV-006/007 carry the Lars rule-pointer and Brennan verifier-pin pairings into the business layer.
+
+Replay: `node verify-payment-v2.mjs` (mutation-tested). Grade: A-structural — these are record-format contract checks, not dynamic PoCs.

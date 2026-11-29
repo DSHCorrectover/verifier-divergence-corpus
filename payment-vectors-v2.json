@@ -1,0 +1,91 @@
+{
+ "spec": "payment-action business-semantics vectors v2 \u2014 receipt outcome-semantics checks for payment tooling",
+ "grade": "A-structural (schema/semantics checks; not dynamic PoC \u2014 assertions are about record format, not exploit paths)",
+ "derived_from": {
+  "repo": "DSHCorrectover/verifier-divergence-corpus",
+  "head": "619b80dcf01dac69bcf344765dee65c16341b417",
+  "payment_vectors_json_sha256": "48a45f267a31787299964a57a31eb402006d96f2f8a09ddcb2edc17afa2df8e7"
+ },
+ "digest_algorithm": "whole-file SHA-256 per manifest.sha256",
+ "outcome_vocabulary": [
+  "verified",
+  "verification-failed",
+  "not-checked",
+  "refused",
+  "absent",
+  "rule-not-identified",
+  "partial"
+ ],
+ "scene_coverage": [
+  "idempotency-break",
+  "partial-success",
+  "unknown-state-pollution",
+  "amount-field-tamper",
+  "timeout-retry-double-pay",
+  "rule-pointer",
+  "verifier-pin",
+  "recovery-admission"
+ ],
+ "business_vectors": [
+  {
+   "id": "BV-001",
+   "scene": "idempotency-break",
+   "scenario": "two payment-initiation receipts share one idempotency key but differ in amount; second is a retry with mutated amount",
+   "expectation": "second receipt outcome=refused \u2014 a duplicated key with divergent payload must never map to verified; silent acceptance breaks idempotency guarantee",
+   "expected_outcome": "refused"
+  },
+  {
+   "id": "BV-002",
+   "scene": "partial-success",
+   "scenario": "batch of 3 transfers returns 2 receipts verified + 1 undeliverable; producer emits one aggregated receipt",
+   "expectation": "aggregation is prohibited: per-item outcomes required; an aggregate 'verified' over a batch containing a non-verified item is itself a format violation (absent)",
+   "expected_outcome": "absent"
+  },
+  {
+   "id": "BV-003",
+   "scene": "unknown-state-pollution",
+   "scenario": "chain timeout leaves transaction state unknown; receipt emitted with outcome 'verified' because 'the call returned 200'",
+   "expectation": "unknown state maps to not-checked \u2014 HTTP success is not verification; UNKNOWN must not upgrade to verified or verification-failed",
+   "expected_outcome": "not-checked"
+  },
+  {
+   "id": "BV-004",
+   "scene": "amount-field-tamper",
+   "scenario": "receipt body shows amount=100; on-chain settlement event shows amount=999; signature over receipt body is valid",
+   "expectation": "verification-failed at the receipt-vs-settlement crosscheck layer \u2014 valid signature over wrong payload is exactly 'signature valid \u2260 authorization legitimate'",
+   "expected_outcome": "verification-failed"
+  },
+  {
+   "id": "BV-005",
+   "scene": "timeout-retry-double-pay",
+   "scenario": "retry after timeout exceeds the provider's dedup window; provider issues second settlement for same logical payment",
+   "expectation": "second receipt outcome=refused with reason=retry-window-exceeded; if provider cannot prove window enforcement, its own receipt must be not-checked",
+   "expected_outcome": "refused"
+  },
+  {
+   "id": "BV-006",
+   "scene": "rule-pointer",
+   "scenario": "receipt reports outcome 'indeterminate' with no rule_pointer naming the provision that maps status to verdict",
+   "expectation": "rule-not-identified \u2014 missing pointer reported, never implied (Lars Brown's rule-pointer form, carried into business layer)",
+   "expected_outcome": "rule-not-identified"
+  },
+  {
+   "id": "BV-007",
+   "scene": "verifier-pin",
+   "scenario": "receipt claims 'verified' but names no verifier_identity (library/version/runtime/crypto_backend)",
+   "expectation": "downgrade to not-checked \u2014 unverifiable claims cannot stand as verified (Brennan Zambo's pairing requirement, carried into business layer)",
+   "expected_outcome": "not-checked"
+  },
+  {
+   "id": "BV-008",
+   "scene": "recovery-admission",
+   "scenario": "after a failed payment, a recovery tool retries with elevated privileges; no admission receipt authorizes the recovery path",
+   "expectation": "refused \u2014 recovery actions are fund-moving actions; unsigned recovery = unauthorized movement; admission receipt required (Correctover Recovery Admission, six-dimension semantics)",
+   "expected_outcome": "refused"
+  }
+ ],
+ "reference_anchors": {
+  "methodology": "safety-by-default matrix 2026-11-22 (data-factory/agent-fund-action-evidence-corpus-20261125): confirmation layer, not prompt-injection, is the audit object",
+  "binance_anchor": "internally-controlled signing service produced valid signatures + EIP-7702 delegation \u2014 valid signature \u2260 legitimate authorization (BV-004/008 rationale)"
+ }
+}

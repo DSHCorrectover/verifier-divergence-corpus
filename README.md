@@ -111,3 +111,12 @@ Beyond the Ed25519 divergence vectors, this repo anchors a cross-framework study
 - Result snapshot: `ten-vendors-latest.json`.
 - Disclosure lines: google-gemini/gemini-cli #30369 · openai/openai-agents-python #6094 · microsoft/autogen #8498 · bytedance/deer-flow #8431 · QwenLM qwen-code (vendor-confirmed P1) · AWS amazon-q. Positive baselines: microsoft/semantic-kernel, openai/codex, anthropics/claude-code `mods/sec-default`, meta-llama/llama-stack.
 - Every claim passed our two-pass recheck (9 machine verifications + 9 reviewer verifications) before publication; line-number corrections are published as public comments on the issues themselves.
+
+## payment-action receipt vectors (v1)
+
+Derived from this matrix's locked vectors (`payment-vectors.json`, locked in `manifest.sha256`):
+
+- **4 derived vectors** (PA-001..004): small-order encodings mapped to payment-receipt replay scenarios (payment-initiation / escrow-release / refund-initiation / non-canonical pubkey). Expected outcome: `verification-failed` under any conforming payment profile — the class is action-independent.
+- **3 structural vectors** (PS-001..003): rule-pointer-missing → `rule-not-identified`; verifier-pin-missing → downgrade to `not-checked`; non-vocabulary outcome strings → `absent`. These enforce the pin schema and closed outcome vocabulary inline.
+- **Replay:** `node verify-payment.mjs` (hard checks only; mutation-tested: removing the rule-pointer check turns PS-001 red).
+- **Digest algorithm:** whole-file SHA-256 per `manifest.sha256` — not a manifest-style digest; state the algorithm when comparing across corpora.

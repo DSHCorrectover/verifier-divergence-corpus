@@ -1,0 +1,41 @@
+{
+  "row": "TPV-003",
+  "title": "First third-party replay of payment-action vectors v1+v2 — production payment-gateway operator (AER-1 author, zambo.dev)",
+  "verifier": {"handle": "zambodotdev", "role": "AER-1 author; operator of a production MCP payment gateway (153 payment tools)"},
+  "source_anchor": {
+    "type": "github-issue-comment",
+    "repo": "codespar/mcp-dev-latam",
+    "issue": 240,
+    "comment_id": 7257927416,
+    "author": "zambodotdev",
+    "created_at": "2026-11-29T15:14:08Z",
+    "attribution_check": "author verified via GitHub API comments listing (not inferred from style/context)"
+  },
+  "run": {
+    "head": "ef96844454a0",
+    "clone": "clean clone",
+    "commands": ["node verify-payment.mjs", "node verify-payment-v2.mjs"],
+    "pin": {
+      "library": "@noble/curves 2.4.0 (version as locked in package-lock)",
+      "runtime": "Node v24.22.1, linux x64",
+      "crypto_backend": "noble ed25519",
+      "note": "tweetnacl present in lockfile but never imported by the payment harnesses — excluded from pin by the verifier (correct)"
+    },
+    "results": {
+      "v1": "exit 0 — 17 checks PASS, 0 FAIL (all derived vectors byte-match parent class; 8P=I on all four; structural rules: rule-not-identified / not-checked / absent)",
+      "v2": "exit 0 — 13 checks PASS, 0 FAIL (per-scene: idempotency-break refused; aggregate-over-unverified absent; unknown-state not-checked; amount mismatch verification-failed; windowless retry refused; unsigned recovery refused)"
+    },
+    "declared_digests": {
+      "payment-vectors.json": "48a45f267a31787299964a57a31eb402006d96f2f8a09ddcb2edc17afa2df8e7",
+      "payment-vectors-v2.json": "1314c05ee4710aba9c8c7ce1bb80ea6118b20e5d4ee2a1ffadc90cc6368cf3fa"
+    },
+    "independent_recopmputation": {
+      "method": "Correctover API contents fetch (base64) at ref ef96844454a0, sha256 recomputed locally",
+      "payment-vectors.json": "48a45f267a31787299964a57a31eb402006d96f2f8a09ddcb2edc17afa2df8e7",
+      "payment-vectors-v2.json": "1314c05ee4710aba9c8c7ce1bb80ea6118b20e5d4ee2a1ffadc90cc6368cf3fa",
+      "match": true
+    }
+  },
+  "verifier_quote": "Pin the row on your side whenever you are ready. The pairing works exactly as designed",
+  "significance": "First implementer-side replay of the payment vectors by the author of the AER-1 profile operating a production payment gateway — pairing confirmed at both crypto and obligation levels (rule-pointer field carried into verifier's own run plan)."
+}

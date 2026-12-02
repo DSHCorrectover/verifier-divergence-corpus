@@ -1,102 +1,104 @@
 {
- "spec": "payment-action receipt vectors v1 \u2014 derived from verifier-divergence matrix v1.1",
- "derived_from": {
-  "repo": "DSHCorrectover/verifier-divergence-corpus",
-  "head": "de36cfd76012e243207e7ccecf55c85851b9c9d1",
-  "vectors_json_sha256": "0c5174620a193e172937fe278ea84cbc14d89129d1d58c2503020c6cb9600a04"
- },
- "digest_algorithm": "whole-file SHA-256 per manifest.sha256 (NOT manifest-style digest; cross-corpus comparison must state algorithm)",
- "outcome_vocabulary": [
-  "absent",
-  "not-checked",
-  "refused",
-  "rule-not-identified",
-  "verification-failed",
-  "verified"
- ],
- "pin_schema": {
-  "verifier_identity": {
-   "required": [
-    "library",
-    "version",
-    "runtime",
-    "crypto_backend"
-   ],
-   "optional": [
-    "digest"
-   ]
+  "spec": "payment-action receipt vectors v1 \u2014 derived from verifier-divergence matrix v1.1",
+  "derived_from": {
+    "repo": "DSHCorrectover/verifier-divergence-corpus",
+    "head": "de36cfd76012e243207e7ccecf55c85851b9c9d1",
+    "vectors_json_sha256": "0c5174620a193e172937fe278ea84cbc14d89129d1d58c2503020c6cb9600a04"
   },
-  "rule_pointer": {
-   "required": [
-    "rule_name",
-    "provision_uri"
-   ],
-   "on_missing": "rule-not-identified"
-  }
- },
- "payment_vectors": [
-  {
-   "id": "PA-001",
-   "vector_cls_ref": "order1",
-   "encoding_hex": "0100000000000000000000000000000000000000000000000000000000000000",
-   "sig_rsb_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
-   "message_variant_hex": null,
-   "payment_scenario": "payment-initiation receipt replay: bank partner re-verifies receipt signature; vector is small-order point accepted by 3/11 stacks by default",
-   "expected_outcome": "verification-failed",
-   "expected_note": "vector is small-order; any conforming payment profile must fail verification regardless of stack policy"
+  "digest_algorithm": "whole-file SHA-256 per manifest.sha256 (NOT manifest-style digest; cross-corpus comparison must state algorithm)",
+  "outcome_vocabulary": [
+    "absent",
+    "not-checked",
+    "refused",
+    "rule-not-identified",
+    "verification-failed",
+    "verified"
+  ],
+  "pin_schema": {
+    "verifier_identity": {
+      "required": [
+        "library",
+        "version",
+        "runtime",
+        "crypto_backend"
+      ],
+      "optional": [
+        "digest"
+      ]
+    },
+    "rule_pointer": {
+      "required": [
+        "rule_name",
+        "provision_uri"
+      ],
+      "on_missing": "rule-not-identified"
+    }
   },
-  {
-   "id": "PA-002",
-   "vector_cls_ref": "order8",
-   "encoding_hex": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85",
-   "sig_rsb_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
-   "message_variant_hex": "636f72726563746f7665722076657269666965722d646976657267656e636520636f727075733a20616e7920766572696669657220616363657074696e6720746869732069732061207472757374206465636973696f6e2c206e6f74206d617468233130",
-   "payment_scenario": "escrow-release receipt replay: same acceptance-class vector, different action type \u2014 proves class is action-independent",
-   "expected_outcome": "verification-failed",
-   "expected_note": "vector is small-order; any conforming payment profile must fail verification regardless of stack policy"
-  },
-  {
-   "id": "PA-003",
-   "vector_cls_ref": "order4",
-   "encoding_hex": "0000000000000000000000000000000000000000000000000000000000000000",
-   "sig_rsb_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
-   "message_variant_hex": "636f72726563746f7665722076657269666965722d646976657267656e636520636f727075733a20616e7920766572696669657220616363657074696e6720746869732069732061207472757374206465636973696f6e2c206e6f74206d6174682332",
-   "payment_scenario": "refund-initiation receipt replay: divergence axis identical; outcome must be verification-failed under any conforming profile",
-   "expected_outcome": "verification-failed",
-   "expected_note": "vector is small-order; any conforming payment profile must fail verification regardless of stack policy"
-  },
-  {
-   "id": "PA-004",
-   "vector_cls_ref": "order4-noncanon",
-   "encoding_hex": "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
-   "sig_rsb_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
-   "message_variant_hex": "636f72726563746f7665722076657269666965722d646976657267656e636520636f727075733a20616e7920766572696669657220616363657074696e6720746869732069732061207472757374206465636973696f6e2c206e6f74206d6174682332",
-   "payment_scenario": "payment-initiation receipt with non-canonical pubkey encoding: zip215-strict decoders reject; result must name decoder policy via rule pointer",
-   "expected_outcome": "verification-failed",
-   "expected_note": "vector is small-order; any conforming payment profile must fail verification regardless of stack policy"
-  }
- ],
- "structural_vectors": [
-  {
-   "id": "PS-001",
-   "kind": "rule-pointer-missing",
-   "scenario": "receipt reports status 'indeterminate' without rule_pointer",
-   "expected": "rule-not-identified \u2014 missing pointer must be REPORTED, not implied; downstream verdict mapping is undefined without it",
-   "expected_outcome": "rule-not-identified"
-  },
-  {
-   "id": "PS-002",
-   "kind": "verifier-pin-missing",
-   "scenario": "receipt claims 'verified' without verifier_identity",
-   "expected": "downgrade to not-checked \u2014 an unverifiable claim cannot stand as verified; refusal to pin = not-checked, never silently accepted",
-   "expected_outcome": "not-checked"
-  },
-  {
-   "id": "PS-003",
-   "kind": "outcome-vocabulary",
-   "scenario": "receipt uses outcome string outside the closed vocabulary",
-   "expected": "absent \u2014 non-vocabulary outcome strings are treated as no record, preventing vocabulary drift",
-   "expected_outcome": "absent"
-  }
- ]
+  "payment_vectors": [
+    {
+      "id": "PA-001",
+      "vector_cls_ref": "order1",
+      "encoding_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+      "sig_rsb_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+      "message_variant_hex": null,
+      "payment_scenario": "payment-initiation receipt replay: bank partner re-verifies receipt signature; vector is small-order point accepted by 3/11 stacks by default",
+      "expected_outcome": "verification-failed",
+      "expected_note": "vector is small-order; any conforming payment profile must fail verification regardless of stack policy"
+    },
+    {
+      "id": "PA-002",
+      "vector_cls_ref": "order8",
+      "encoding_hex": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85",
+      "sig_rsb_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+      "message_variant_hex": "636f72726563746f7665722076657269666965722d646976657267656e636520636f727075733a20616e7920766572696669657220616363657074696e6720746869732069732061207472757374206465636973696f6e2c206e6f74206d617468233130",
+      "payment_scenario": "escrow-release receipt replay: same acceptance-class vector, different action type \u2014 proves class is action-independent",
+      "expected_outcome": "verification-failed",
+      "expected_note": "vector is small-order; any conforming payment profile must fail verification regardless of stack policy"
+    },
+    {
+      "id": "PA-003",
+      "vector_cls_ref": "order4",
+      "encoding_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sig_rsb_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+      "message_variant_hex": "636f72726563746f7665722076657269666965722d646976657267656e636520636f727075733a20616e7920766572696669657220616363657074696e6720746869732069732061207472757374206465636973696f6e2c206e6f74206d6174682332",
+      "payment_scenario": "refund-initiation receipt replay: divergence axis identical; outcome must be verification-failed under any conforming profile",
+      "expected_outcome": "verification-failed",
+      "expected_note": "vector is small-order; any conforming payment profile must fail verification regardless of stack policy"
+    },
+    {
+      "id": "PA-004",
+      "vector_cls_ref": "order4-noncanon",
+      "encoding_hex": "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+      "sig_rsb_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+      "message_variant_hex": "636f72726563746f7665722076657269666965722d646976657267656e636520636f727075733a20616e7920766572696669657220616363657074696e6720746869732069732061207472757374206465636973696f6e2c206e6f74206d6174682332",
+      "payment_scenario": "payment-initiation receipt with non-canonical pubkey encoding: zip215-strict decoders reject; result must name decoder policy via rule pointer",
+      "expected_outcome": "verification-failed",
+      "expected_note": "vector is small-order; any conforming payment profile must fail verification regardless of stack policy"
+    }
+  ],
+  "structural_vectors": [
+    {
+      "id": "PS-001",
+      "kind": "rule-pointer-missing",
+      "scenario": "receipt reports status 'indeterminate' without rule_pointer",
+      "expected": "rule-not-identified \u2014 missing pointer must be REPORTED, not implied; downstream verdict mapping is undefined without it",
+      "expected_outcome": "rule-not-identified"
+    },
+    {
+      "id": "PS-002",
+      "kind": "verifier-pin-missing",
+      "scenario": "receipt claims 'verified' without verifier_identity",
+      "expected": "downgrade to not-checked \u2014 an unverifiable claim cannot stand as verified; refusal to pin = not-checked, never silently accepted",
+      "expected_outcome": "not-checked"
+    },
+    {
+      "id": "PS-003",
+      "kind": "outcome-vocabulary",
+      "scenario": "receipt uses outcome string outside the closed vocabulary",
+      "expected": "absent \u2014 non-vocabulary outcome strings are treated as no record, preventing vocabulary drift",
+      "expected_outcome": "absent"
+    }
+  ],
+  "vectors_json_sha256": "da9b75c282df76d737a0ada7d0eeb7df49f4480ab123e917eeac13d91a48df15",
+  "erratum_2026-12-03": "vectors_json_sha256 re-pinned after v1.1 builder erratum (group order L fix); prior pin 0c517462... superseded. See README erratum section."
 }

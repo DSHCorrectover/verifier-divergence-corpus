@@ -1,6 +1,6 @@
 {
- "ts": "2026-11-20T20:54+0800",
- "pass": 13,
+ "ts": "2026-12-03T07:01+0800",
+ "pass": 5,
  "total": 13,
  "rows": [
   {
@@ -52,7 +52,7 @@
    "vendor": "deer-flow #8431",
    "type": "offensive",
    "repo": "bytedance/deer-flow",
-   "assert_ok": true,
+   "assert_ok": false,
    "check_files": [
     "backend/packages/harness/deerflow/agents/lead_agent/agent.py",
     "backend/packages/harness/deerflow/config/hitl_approval_config.py"
@@ -62,7 +62,7 @@
    "vendor": "semantic-kernel (positive baseline)",
    "type": "baseline",
    "repo": "microsoft/semantic-kernel",
-   "assert_ok": true,
+   "assert_ok": false,
    "check_files": [
     "python/semantic_kernel/agents/azure_ai/agent_thread_actions.py"
    ]
@@ -71,7 +71,7 @@
    "vendor": "codex CLI (positive baseline)",
    "type": "baseline",
    "repo": "openai/codex",
-   "assert_ok": true,
+   "assert_ok": false,
    "check_files": [
     "codex-rs/core/src/tools/approvals.rs"
    ]
@@ -80,7 +80,7 @@
    "vendor": "claude-code sec-default (positive baseline)",
    "type": "baseline",
    "repo": "anthropics/claude-code",
-   "assert_ok": true,
+   "assert_ok": false,
    "check_files": [
     "mods/sec-default/README.md"
    ]
@@ -89,7 +89,7 @@
    "vendor": "llama-stack (positive baseline)",
    "type": "baseline",
    "repo": "meta-llama/llama-stack",
-   "assert_ok": true,
+   "assert_ok": false,
    "check_files": [
     "src/ogx/providers/utils/tools/mcp.py"
    ]
@@ -98,7 +98,7 @@
    "vendor": "llama_index #24353",
    "type": "offensive",
    "repo": "run-llama/llama_index",
-   "assert_ok": true,
+   "assert_ok": false,
    "check_files": [
     "llama-index-integrations/tools/llama-index-tools-code-interpreter/llama_index/tools/code_interpreter/base.py"
    ]
@@ -107,7 +107,7 @@
    "vendor": "kimi-code #5198 (fetch-url SSRF layer)",
    "type": "offensive",
    "repo": "MoonshotAI/kimi-code",
-   "assert_ok": true,
+   "assert_ok": false,
    "check_files": [
     "packages/agent-core-v2/src/app/web/providers/local-fetch-url.ts",
     "packages/agent-core-v2/src/agent/permissionPolicy/policies/default-tool-approve.ts"
@@ -117,7 +117,7 @@
    "vendor": "kimi-code permission mode (positive baseline)",
    "type": "baseline",
    "repo": "MoonshotAI/kimi-code",
-   "assert_ok": true,
+   "assert_ok": false,
    "check_files": [
     "packages/app-core/src/lib/permissionMode.ts"
    ]

@@ -14,7 +14,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const hx = b => Buffer.from(b).toString('hex');
 const sha = b => createHash('sha256').update(b).digest('hex');
 
-const l = 2n**252n + 27742317777372353535854737965820589843n;
+// RFC 8032 §5.1 L（group order）— 2026-12-03 勘误：旧值尾段 …79465820589843 为笔误
+// （+2,800,174,936,941,350 off，Justin Kintzele 独立发现，见 jdieselny/aix-core @ 5604dad）
+const l = 2n**252n + 27742317777372353535851937790883648493n;
 const torsion = [
   { encoding: '0100...(identity)'.slice(0,0) || '0100000000000000000000000000000000000000000000000000000000000000', order: 1, cls: 'order1' },
   { encoding: 'ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f', order: 2, cls: 'order2' },
@@ -32,7 +34,7 @@ const S = (2n**250n + 1234567890123456789n) % l;
 const R_rsb = ed25519.Point.BASE.multiply(S).toBytes();
 const Sb = Buffer.alloc(32); { let s=S; for(let i=0;i<32;i++){ Sb[i]=Number(s&0xffn); s>>=8n; } }
 const MSG = Buffer.from('correctover verifier-divergence corpus: any verifier accepting this is a trust decision, not math');
-const SIG_ZERO = Buffer.alloc(64);
+const SIG_ZERO = Buffer.concat([Buffer.from('0100000000000000000000000000000000000000000000000000000000000000','hex'), Buffer.alloc(32)]); // identity R + S=0 (勘误: 旧值 R=00..00 是 order-4 编码, 非 identity — Justin Kintzele 发现)
 const SIG_RSB = Buffer.concat([R_rsb, Sb]);
 
 // ---- ③ 裁决（含每编码 S 枚举版 RSB：k ≡ 0 mod ord(A)，可枚举攻击成立）----
@@ -57,15 +59,15 @@ for (const t of torsion) {
   let kv = 0n; for (let i=63;i>=0;i--) kv=(kv<<8n)|BigInt(hbuf[i]); kv %= l;
   const eq = ed25519.Point.BASE.multiply(S).equals(ed25519.Point.fromBytes(Rv).add(ed25519.Point.fromBytes(A).multiply(kv)));
   const r = {};
-  r['noble-2.4.0:default'] = (()=>{try{return ed25519.verify(SIG_RSB_V,MSG,Auk)===true}catch{return 'ERR'}})();
-  r['noble-2.4.0:zip215_false'] = (()=>{try{return ed25519.verify(SIG_RSB_V,MSG,Auk,{zip215:false})===true}catch{return 'ERR'}})();
-  r['noble-2.4.0:zip215_true'] = (()=>{try{return ed25519.verify(SIG_RSB_V,MSG,Auk,{zip215:true})===true}catch{return 'ERR'}})();
-  r['noble-2.4.0:default:ZERO'] = (()=>{try{return ed25519.verify(SIG_ZERO,MSG,Auk)===true}catch{return 'ERR'}})();
-  r['noble-2.4.0:zip215_false:ZERO'] = (()=>{try{return ed25519.verify(SIG_ZERO,MSG,Auk,{zip215:false})===true}catch{return 'ERR'}})();
+  r['noble-2.4.0:default'] = (()=>{try{return ed25519.verify(SIG_RSB_V,Mv,Auk)===true}catch{return 'ERR'}})();
+  r['noble-2.4.0:zip215_false'] = (()=>{try{return ed25519.verify(SIG_RSB_V,Mv,Auk,{zip215:false})===true}catch{return 'ERR'}})();
+  r['noble-2.4.0:zip215_true'] = (()=>{try{return ed25519.verify(SIG_RSB_V,Mv,Auk,{zip215:true})===true}catch{return 'ERR'}})();
+  r['noble-2.4.0:default:ZERO'] = (()=>{try{return ed25519.verify(SIG_ZERO,Mv,Auk)===true}catch{return 'ERR'}})();
+  r['noble-2.4.0:zip215_false:ZERO'] = (()=>{try{return ed25519.verify(SIG_ZERO,Mv,Auk,{zip215:false})===true}catch{return 'ERR'}})();
   r['tweetnacl'] = (()=>{try{return nacl.sign.detached.verify(new Uint8Array(Mv),new Uint8Array(SIG_RSB_V),Auk)===true}catch{return 'ERR'}})();
-  r['tweetnacl:ZERO'] = (()=>{try{return nacl.sign.detached.verify(new Uint8Array(MSG),new Uint8Array(SIG_ZERO),Auk)===true}catch{return 'ERR'}})();
-  r['node-crypto(OpenSSL3.5.8)'] = (()=>{try{return nodeVerify(null,MSG,createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),A]),format:'der',type:'spki'}),SIG_RSB_V)===true}catch(e){return e.code||'ERR'}})();
-  r['node-crypto(OpenSSL3.5.8):ZERO'] = (()=>{try{return nodeVerify(null,MSG,createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),A]),format:'der',type:'spki'}),SIG_ZERO)===true}catch(e){return e.code||'ERR'}})();
+  r['tweetnacl:ZERO'] = (()=>{try{return nacl.sign.detached.verify(new Uint8Array(Mv),new Uint8Array(SIG_ZERO),Auk)===true}catch{return 'ERR'}})();
+  r['node-crypto(OpenSSL3.5.8)'] = (()=>{try{return nodeVerify(null,Mv,createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),A]),format:'der',type:'spki'}),SIG_RSB_V)===true}catch(e){return e.code||'ERR'}})();
+  r['node-crypto(OpenSSL3.5.8):ZERO'] = (()=>{try{return nodeVerify(null,Mv,createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),A]),format:'der',type:'spki'}),SIG_ZERO)===true}catch(e){return e.code||'ERR'}})();
   // openssl CLI
   const ocli = (sig)=>{ try {
     fs.writeFileSync('/tmp/cA.der', Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),A]));

@@ -24,6 +24,21 @@ The same zero-secret forgery — a public key taken from the 8-point small-order
 | pyca/cryptography 44.0.3 | 2/8 | 0/8 |
 | node:crypto (OpenSSL 3.5.8 lib) | 0/8 | 0/8 |
 
+## ⚠️ Erratum 2026-12-03 (v1.1) — builder defects fixed, vector locks re-issued
+
+Three builder defects were found and fixed (credit: **Justin Kintzele**, independent cross-check published in [jdieselny/aix-core @ 5604dad](https://github.com/jdieselny/aix-core/blob/5604dad/docs/CORRECTOVER_INDEPENDENT_VERIFICATION_2026-12-02.md)):
+
+1. **Group order L was wrong** in `corpus-build.mjs` (+2,800,174,936,941,350 off RFC 8032 L). With the wrong ℓ, `k_true mod ord(A)` was non-zero on 7/8 rows — the "k ≡ 0 mod ord(A)" property claimed for RSB rows did not hold as stated. **Rebuilt with true ℓ: all 8 rows now satisfy `S·G == R + k·A` with `k = H(R‖A‖M) mod ℓ_true`.**
+2. noble / node:crypto / openssl-cli rows verified the base message instead of the enumerated per-encoding message variant `Mv`. All rows now verify `Mv` consistently.
+3. `SIG_ZERO` used `R = 00..00` (an order-4 point encoding), not the identity. The ZERO family is rebuilt with `R = 0100..00`.
+
+**Current locks (supersede any earlier pins):**
+- repo commit: `34158b8`
+- `vectors.json` sha256: `da9b75c282df76d737a0ada7d0eeb7df49f4480ab123e917eeac13d91a48df15`
+- `rows.json` sha256: `097176b2a9c8bd8b110b7d538914b12f90e50be5cfe7f16a09e476eb8cd04b96`
+
+Any external citation pinning the previous `vectors.json` lock `0c517462…` should re-pin to the hashes above. The divergence findings themselves (noble/openssl accept vs tweetnacl/node/pyca reject on small-order encodings) are **unchanged in direction**; what changed is the precise math property each row certifies and the ZERO-family shape.
+
 Per-encoding rows: `rows.json` (machine-generated, SHA-256-locked in `manifest.sha256`). Every vector's verification equation `S·G == R + k·A` (k = H(R‖A‖M) mod ℓ) is independently verified true before testing — acceptance vs rejection is a **policy choice per implementation**, not a math disagreement.
 
 **A trust decision that flips on library choice is not a verification result — it is an implementation artifact.** Any protocol that treats `verify() == true` as a trust anchor (receipts, DSSE, attestation, payment signing) inherits whichever verdict its dependency vendor chose. The fix is not "use a different library"; it is an evidence layer that pins the decision: pinned vectors, pinned semantics, independent replay. That is what this corpus is for.

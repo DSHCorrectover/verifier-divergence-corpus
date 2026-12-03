@@ -1,0 +1,92 @@
+{
+  "type": "third-party-reproduction-row",
+  "spec": "correctover-ccs/1.0",
+  "id": "prokura-taheri-pyca50-20261204",
+  "recorded_at": "2026-12-03T22:52:48Z",
+  "reproducer": "taheri-h (prokura-network/prokura-verify; author of merged PR #11 replaying this corpus)",
+  "source_channel": "report text relayed by dataset author 2026-12-04 (+08); original channel pending pin; all technical anchors below API-verified independently by dataset author on 2026-12-04",
+  "replay_anchors": {
+    "corpus_commit": "201fd55c62a028a9da1ee6eda1cdd77584e903cf",
+    "prokura_verify_commit": "69b9a686eea309f1af7f5ffca2ea0edc9c7ed9a5",
+    "prokura_pr_included": "prokura-network/prokura-verify#11 (merged; Ed25519 strict sign-bit small-order rejection + corpus replay harness)"
+  },
+  "environment": {
+    "python": "3.13.5 + cryptography 50.0.2 (OpenSSL 4.0.3); pyca 51.0.0 (OpenSSL 4.1.1) run additionally with identical results",
+    "node": "v24.22.1, node:crypto on OpenSSL 3.5.9"
+  },
+  "harness_results": {
+    "corpus_verify_mjs": "exit 0, HARD CHECKS ALL PASS, 62 PASS / 0 FAIL (covers noble, tweetnacl, node:crypto)",
+    "prokura_wrapper": "24 cases (10 encodings x forged + all-zero signature, plus PA-001..PA-004) all expected reject; Python ed25519_ok 24/24 reject, TypeScript ed25519Ok 24/24 reject, no language disagreement",
+    "raw_pyca_50.0.2_alone": "accepts 17 of 24",
+    "raw_node_crypto_alone": "rejects all 24",
+    "PA-004_note": "still uses the edff... encoding removed from vectors.json in v1.1; the wrapper rejects it"
+  },
+  "drift_correction": {
+    "earlier_claim": "raw pyca 50.0.2 differs from pyca 44.0.3 (possible version drift)",
+    "corrected": "the earlier note concerned the non-canonical eeff.../edff... vectors removed in v1.1; on the current 10 encodings pyca 50.0.2 verdicts are identical to the recorded pyca-44.0.3 row (and to 51.0.0) — a consistency data point, not drift",
+    "crosscheck_by_dataset_author": "8/8 current-encoding verdicts byte-match rows.json pyca-44.0.3 entries (verified 2026-12-04); signbit rows consistent with the v1.1 Prokura findings section"
+  },
+  "environment_tag_convention": "verifier key names pinned to implementation+version (e.g. pyca-50.0.2), proposed by reproducer; adopted",
+  "rows": [
+    {
+      "cls": "order1",
+      "encoding": "0100000000000000000000000000000000000000000000000000000000000000",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": true
+    },
+    {
+      "cls": "order2",
+      "encoding": "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": true
+    },
+    {
+      "cls": "order4",
+      "encoding": "0000000000000000000000000000000000000000000000000000000000000000",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": false
+    },
+    {
+      "cls": "order4",
+      "encoding": "0000000000000000000000000000000000000000000000000000000000000080",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": false
+    },
+    {
+      "cls": "order8",
+      "encoding": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": true
+    },
+    {
+      "cls": "order8",
+      "encoding": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": true
+    },
+    {
+      "cls": "order8",
+      "encoding": "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": false
+    },
+    {
+      "cls": "order8",
+      "encoding": "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": false
+    },
+    {
+      "cls": "order1-signbit",
+      "encoding": "0100000000000000000000000000000000000000000000000000000000000080",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": true
+    },
+    {
+      "cls": "order2-signbit",
+      "encoding": "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "pyca-50.0.2": true,
+      "pyca-50.0.2:ZERO": false
+    }
+  ]
+}

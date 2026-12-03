@@ -29,12 +29,12 @@ for (const f of ['vectors.json', 'rows.json']) {
 //    with zip215:true — a strict decoder rejecting them is itself the datum.
 for (const v of V.vectors) {
   const bytes = new Uint8Array(Buffer.from(v.encoding_hex, 'hex'));
-  const isNC = v.cls.endsWith('-noncanon');
-  // noble 2.4.0 Point.fromBytes is strict (no zip215 option): for -noncanon vectors,
-  // run the math check on the canonical twin of the SAME group element; the -noncanon
+  const isNC = v.cls.endsWith('-noncanon') || v.cls.endsWith('-signbit');
+  // noble 2.4.0 Point.fromBytes is strict (no zip215 option): for -noncanon/-signbit vectors,
+  // run the math check on the canonical twin of the SAME group element; the non-canonical
   // bytes themselves are exercised in the verdict replay below.
   const mathBytes = isNC
-    ? new Uint8Array(Buffer.from(V.vectors.find(x => x.cls === v.cls.replace('-noncanon', '')).encoding_hex, 'hex'))
+    ? new Uint8Array(Buffer.from(V.vectors.find(x => x.cls === v.cls.replace('-noncanon', '').replace('-signbit', '')).encoding_hex, 'hex'))
     : bytes;
   let P;
   try { P = ed25519.Point.fromBytes(mathBytes); }
@@ -44,9 +44,9 @@ for (const v of V.vectors) {
 
 // 3. equation: S·G == R + k·A for every vector (independent of any verifier's policy)
 for (const v of V.vectors) {
-  const isNC = v.cls.endsWith('-noncanon');
+  const isNC = v.cls.endsWith('-noncanon') || v.cls.endsWith('-signbit');
   const eqBytes = isNC
-    ? new Uint8Array(Buffer.from(V.vectors.find(x => x.cls === v.cls.replace('-noncanon', '')).encoding_hex, 'hex'))
+    ? new Uint8Array(Buffer.from(V.vectors.find(x => x.cls === v.cls.replace('-noncanon', '').replace('-signbit', '')).encoding_hex, 'hex'))
     : new Uint8Array(Buffer.from(v.encoding_hex, 'hex'));
   const A = ed25519.Point.fromBytes(eqBytes);
   const sig = Buffer.from(v.sig_rsb_hex, 'hex');

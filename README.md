@@ -143,3 +143,10 @@ Derived from this matrix's locked vectors (`payment-vectors.json`, locked in `ma
 Key semantic anchors: BV-004 encodes "valid signature ≠ legitimate authorization" (receipt-vs-settlement crosscheck); BV-003 encodes "HTTP 200 ≠ verification" (unknown state → not-checked); BV-008 encodes recovery-as-fund-moving-action (admission receipt required). BV-006/007 carry the Lars rule-pointer and Brennan verifier-pin pairings into the business layer.
 
 Replay: `node verify-payment-v2.mjs` (mutation-tested). Grade: A-structural — these are record-format contract checks, not dynamic PoCs.
+
+
+## v1.1（2026-12-03）
+
+- 枚举扩展至 10 编码：新增 order1-signbit / order2-signbit（x=0 小阶点符号位置位非规范编码，Prokura 独立发现并修复于 prokura-network/prokura-verify#11）
+- 五验证器矩阵重跑：signbit 变体零秘密伪造在 noble/tweetnacl/openssl-cli/pyca 全部 ACCEPT，仅 node:crypto SPKI 路径 reject
+- manifest.sha256 全量重锁

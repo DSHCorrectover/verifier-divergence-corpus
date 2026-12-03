@@ -26,6 +26,10 @@ const torsion = [
   { encoding: '26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05', order: 8, cls: 'order8' },
   { encoding: 'c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa', order: 8, cls: 'order8' },
   { encoding: 'c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a', order: 8, cls: 'order8' },
+  // v1.1 增补（2026-12-03，Prokura 独立发现，见 prokura-network/prokura-verify#11）：
+  // 符号位置位非规范变体 —— x=0 小阶点的 sign-bit 置位编码，字节级 denylist 枚举不可达
+  { encoding: '0100000000000000000000000000000000000000000000000000000000000080', order: 1, cls: 'order1-signbit' },
+  { encoding: 'ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f'.slice(0,62) + 'ff', order: 2, cls: 'order2-signbit' },
 ];
 console.log('小阶点枚举:', torsion.map(t=>t.cls).join(','), '| 编码数:', torsion.length);
 
@@ -57,7 +61,24 @@ for (const t of torsion) {
   const SIG_RSB_V = Buffer.concat([Rv, Sv]);
   const hbuf = createHash('sha512').update(Buffer.concat([Rv, A, Mv])).digest();
   let kv = 0n; for (let i=63;i>=0;i--) kv=(kv<<8n)|BigInt(hbuf[i]); kv %= l;
-  const eq = ed25519.Point.BASE.multiply(S).equals(ed25519.Point.fromBytes(Rv).add(ed25519.Point.fromBytes(A).multiply(kv)));
+  let eq;
+  try {
+    eq = ed25519.Point.BASE.multiply(S).equals(ed25519.Point.fromBytes(Rv).add(ed25519.Point.fromBytes(A).multiply(kv)));
+  } catch (e) {
+    // 非规范 sign-bit 编码: 严格解码拒绝（bad point: x=0 and x_0=1 —— 分歧本身）。
+    // 数学等价用域算术独立验证: 解码公式 x²=(y²-1)/(d·y²+1)；x=0 ⟺ y²=1 (mod p)
+    //   y=1 → (0,1)=identity (order 1)；y=p-1 → (0,p-1)=-identity (order 2)
+    const p_ = 2n**255n - 19n;
+    const raw = Buffer.from(t.encoding, 'hex');
+    const yb = Buffer.from(raw); yb[31] &= 0x7f;  // 清 sign 位取 y
+    let y = 0n; for (let i = 31; i >= 0; i--) y = (y << 8n) | BigInt(yb[i]);
+    const d_ = 37095705934669439343138083508754565189542113879843219016388785533085940283555n;
+    // modpow (square-and-multiply)
+    let b_ = (d_ % p_ * y % p_ * y + 1n) % p_, e_ = p_ - 2n, r_ = 1n;
+    while (e_ > 0n) { if (e_ & 1n) r_ = r_ * b_ % p_; b_ = b_ * b_ % p_; e_ >>= 1n; }
+    const x2 = (y * y - 1n) % p_ * r_ % p_;
+    eq = (x2 === 0n) && (t.order === 1 || t.order === 2);
+  }
   const r = {};
   r['noble-2.4.0:default'] = (()=>{try{return ed25519.verify(SIG_RSB_V,Mv,Auk)===true}catch{return 'ERR'}})();
   r['noble-2.4.0:zip215_false'] = (()=>{try{return ed25519.verify(SIG_RSB_V,Mv,Auk,{zip215:false})===true}catch{return 'ERR'}})();

@@ -1,0 +1,541 @@
+<!DOCTYPE html> 
+<html data-bs-theme="auto" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search IETF mail list archives">
+    <title>[agent2agent] Re: Recovery Admission: who establishes the prior-attempt history?</title>
+
+    
+
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/fontawesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/bootstrap_custom.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/styles.css">
+
+    <script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/bs-theme.js"></script>
+
+    
+
+    
+
+</head>
+
+<body>
+
+<!-- Container -->
+<div id="container">
+
+    <header class="navbar navbar-expand-md navbar-dark fixed-top px-3 py-0">
+        <div class="container-fluid">
+            <a class="navbar-brand p-0" href="/">
+                <img alt="IETF Logo" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/images/ietflogo-small-transparent.png">
+                <span class="navbar-text d-none d-md-inline-block">
+                
+                Mail Archive
+                
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            
+            <div id="navbar-main" class="navbar-header collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://www.ietf.org/search/">Search www.ietf.org</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://datatracker.ietf.org">Search Datatracker</a>
+                    </li>
+		            <li class="nav-item d-none d-lg-inline navbar-text pipe"></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbar-help" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Help</a>
+                        <div class="dropdown-menu" aria-labelledby="navbar-help">
+                            <a class="dropdown-item" href="/arch/help/">Search Syntax</a>
+                            <a class="dropdown-item" href="/docs/api-reference/">API Reference</a>
+                        </div>
+                    </li>
+
+                    
+                    
+                    
+                    
+                    
+                    <li class="nav-item dropdown me-2">
+                        <a id="nav-settings-anchor" class="nav-link dropdown-toggle" href="#" id="navbar-settings" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Settings</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbar-settings">
+                            <li><a id="toggle-static" class="dropdown-item" href="#">Turn Static Mode On</a></li>
+                        </ul>
+                    </li>
+                    
+
+                    
+                    <li class="nav-item">
+                        
+                            <a class="nav-link" href="/oidc/authenticate/" rel="nofollow">Sign in</a>
+                        
+                    </li>
+                    
+                </ul>
+            </div> <!-- navbar-header -->
+            
+        </div> <!-- container-fluid -->
+    </header>
+
+            <!-- 
+            <noscript>
+                <p class="navbar-text"><small>Enable Javascript for full functionality.</small></p>
+            </noscript>
+            -->
+
+        <!-- Django Messages -->
+        
+
+
+    <!-- Content -->
+    <div id="content">
+        
+
+<div class="container-fluid">
+
+  <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-top" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-top">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=yxFcX6PruExTg2Q3BM4FXZ20PKI">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/YbnJubE3X7NeKsmrT5xfLP-q4sg/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/e33COdVaSYSznqjZu9_U09xQjN0/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=yxFcX6PruExTg2Q3BM4FXZ20PKI">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/YbnJubE3X7NeKsmrT5xfLP-q4sg/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+  
+  <div class="row">
+
+    <div class="msg-detail col-md-8 pt-3" data-static-date-index-url="/arch/browse/static/agent2agent/2026-12/#yxFcX6PruExTg2Q3BM4FXZ20PKI" data-static-thread-index-url="/arch/browse/static/agent2agent/thread/2026-11/#yxFcX6PruExTg2Q3BM4FXZ20PKI" data-date-index-url="/arch/browse/agent2agent/?index=yxFcX6PruExTg2Q3BM4FXZ20PKI" data-thread-index-url="/arch/browse/agent2agent/?gbt=1&amp;index=yxFcX6PruExTg2Q3BM4FXZ20PKI">
+      
+      <div id="msg-body" data-message-url="https://mailarchive.ietf.org/arch/msg/agent2agent/yxFcX6PruExTg2Q3BM4FXZ20PKI/">
+    
+    <div id="message-links">
+      
+        <a href="mailto:agent2agent@ietf.org?subject=Re: [agent2agent] Re: Recovery Admission: who establishes the prior-attempt history?" class="reply-link" title="Reply"><i class="fas fa-reply fa-lg"></i></a>
+      
+      
+        <a href="/arch/msg/agent2agent/yxFcX6PruExTg2Q3BM4FXZ20PKI/download/" class="download-link" rel="nofollow" title="Message Download"><i class="fa fa-download fa-lg"></i></a>
+      
+      
+        <a href="https://mailarchive.ietf.org/arch/msg/agent2agent/yxFcX6PruExTg2Q3BM4FXZ20PKI/" class="detail-link" title="Message Detail"><i class="fa fa-link fa-lg"></i></a>
+      
+    </div>
+    
+    <h3>[agent2agent] Re: Recovery Admission: who establishes the prior-attempt history?</h3>
+    <p id="msg-info" class="msg-header">
+      <span id="msg-from" class="pipe">Justin Kintzele &lt;jkintzele@jdieselny.com&gt;</span>
+      <span id="msg-date" class="pipe">Wed, 02 December  2026 14:11 UTC</span>
+    </p>
+    <div id="msg-header" class="msg-header">
+      <p>
+      
+        Authentication-Results: mx.ietf.org; dkim2=none<br />
+      
+        Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazlp170120002.outbound.protection.outlook.com [IPv6:2a01:111:f403:c001::2])	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)	 key-exchange secp256r1 server-signature ECDSA (prime256v1) server-digest SHA256)	(No client certificate requested)	by mx.ietf.org (Postfix) with ESMTPS id 99F8646	for &lt;agent2agent@ietf.org&gt;; Wed, 02 Dec 2026 14:11:24 +0000 (UTC)<br />
+      
+        Authentication-Results: mx.ietf.org;	dkim=none;	dmarc=pass (policy=none) header.from=jdieselny.com;	spf=pass (mx.ietf.org: domain of jkintzele@jdieselny.com designates 2a01:111:f403:c001::2 as permitted sender) smtp.mailfrom=jkintzele@jdieselny.com;	arc=pass (&quot;microsoft.com:s=arcselector10001:i=1&quot;)<br />
+      
+        ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none; b=xVRF9ymy2fTl0D28zh/MP5XuEBFDUkOx3LVde/weJe/vYN4btd6kpw+GWJbeaUcXYnTQETiA9jtpzLULVp0+iCoP8TNdj6WZZgPyS5Pt5yDZZ7hzMlPdd1PSakkUH3QMlljDvI0zio40SKAPKNA5eL1p+GKoB+mSzzxJFiYJOrUqzC0rOAHhGX47BovkbXm+4mjdVI7W6NhqlCbsly9jN3MJlgAODs6dGAYrn+giAMlDWadETcaykP4TXJHpOaKQIjatMxT9b8qT0y4r9ylhfaQ42YTSoOxWGxBt4axSGSk80Z761IvWhj4OYFUS1oeI73ujbFANiDC+i0uSOc64fQ==<br />
+      
+        ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=7HhiZNhaoiSC/BOdjgS5/jbT2LPDwXnIMHOl06dBc0A=; b=W6f1ENwz6LJFBZq2C2aX1OBL7JQzi1TYC8RVHql+YtNY6TfrJztuAkZkKieUUe65rDeMnqv194nSUT2ws/L9aF8J7lz6I522FiRkwNLNOEB1jjQo/ZH23FcMVvGuhXx61trEBf7GSIbEAjPKhbnH80WeDaeHr9a551YJWGgiLNNdyC+cfCoWXW5LD3EfnTV7jKBk0zFxOxVNEcNwdQKCxhB4fq5D44OBrm5LBJXEjWxrMm4jn4hypMyiwWyis+DkRFge2KHZGK1I9WAJShi2BgwW9tXRZHsOm3XGO05zvQYr+eb+QjKTG/t84WMOlLGt+KoAKovkYBcouVqop5pjfQ==<br />
+      
+        ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass smtp.mailfrom=jdieselny.com; dmarc=pass action=none header.from=jdieselny.com; dkim=pass header.d=jdieselny.com; arc=none<br />
+      
+        Received: from DM6PR19MB2955.namprd19.prod.outlook.com (2603:10b6:5:18c::21) by CY8PR19MB6985.namprd19.prod.outlook.com (2603:10b6:930:5e::11) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec 2026 14:11:21 +0000<br />
+      
+        Received: from DM6PR19MB2955.namprd19.prod.outlook.com ([fe80::f3a2:4da4:2b9b:7842]) by DM6PR19MB2955.namprd19.prod.outlook.com ([fe80::f3a2:4da4:2b9b:7842%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026 14:11:21 +0000<br />
+      
+        From: Justin Kintzele &lt;jkintzele@jdieselny.com&gt;<br />
+      
+        To: Andrii Akhtanin &lt;andrii@radiolaria.dev&gt;<br />
+      
+        Thread-Topic: [agent2agent] Recovery Admission: who establishes the prior-attempt history?<br />
+      
+        Thread-Index: AQHdgL80LxOPlCpLO0eqMXP0/cDahrdHdAXagAC5IIeAAUiRAIAAVsr0<br />
+      
+        Date: Wed, 02 Dec 2026 14:11:21 +0000<br />
+      
+        Message-ID: &lt;DM6PR19MB2955C766A5EF3B022011FB6CBE4C2@DM6PR19MB2955.namprd19.prod.outlook.com&gt;<br />
+      
+        References: &lt;CAAAbzo9kdFsNVRD9Y1+=nA9SXrGdo0NBnpgCEEeN10qtoHYxEg@mail.gmail.com&gt; &lt;DM6PR19MB29552C5916A8D4186334888EBE4D2@DM6PR19MB2955.namprd19.prod.outlook.com&gt; &lt;DM6PR19MB2955D2260899A13829BF4D46BE4D2@DM6PR19MB2955.namprd19.prod.outlook.com&gt; &lt;CAAAbzo_wpJELSLrsJbnPhLW3k4HC3MME3esSuHgc2OAkex_7JQ@mail.gmail.com&gt;<br />
+      
+        In-Reply-To: &lt;CAAAbzo_wpJELSLrsJbnPhLW3k4HC3MME3esSuHgc2OAkex_7JQ@mail.gmail.com&gt;<br />
+      
+        Accept-Language: en-US<br />
+      
+        Content-Language: en-US<br />
+      
+        X-MS-Has-Attach: <br />
+      
+        X-MS-TNEF-Correlator: <br />
+      
+        x-ms-publictraffictype: Email<br />
+      
+        x-ms-traffictypediagnostic: DM6PR19MB2955:EE_|CY8PR19MB6985:EE_<br />
+      
+        x-ms-office365-filtering-correlation-id: fcd8958c-f942-48ee-dd41-08df507e240a<br />
+      
+        x-ms-exchange-senderadcheck: 1<br />
+      
+        x-ms-exchange-antispam-relay: 0<br />
+      
+        x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|4143699003|6133799003|261009221227099003|261009223027099003|261009223327099003|261009220027099003|261009221727099003|18002099003|22082099003|261026121527099003|10067099003|56012099006|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|38070700021|261102123227099003;<br />
+      
+        x-microsoft-antispam-message-info: paAdQND87bV6u9O2tN75sRyEFp6wbYLBrHvV+xn/PQDo57/XqEwuQ/SOneJAbqvbJd+2h8tx89+ttVskB0HOqKA9R6VAY2S0NlJ8yU0acvDBv9vidpDMKla1uiwEXRuymYGlmR8jupTB2F1zRb7Ejlb2/eyRG4Cb1apLz3C7yK+10ivG3zyfCAB4BOLIokyIA98g0xI84g3wnPWO5P0V6k7PXMUfuT7IV4TVznv2zZ3/gH3zNlpt26uwlzGxNiXgzzlehzruVWEfqUK4ltlHtBkBkwdUJwe1hf/2VOwwXCakeu5hR86XRnBeDH5J0f1d+9ilakh5tYF6Rl/mUGEXHutWD1JmSp7sfz7ju/tCq9H1/tvM5vUjH8/GeXkTyQhUpLbXWxiJGdUnyqyiUYACLd26mHyv2MWq01OnhyUe1q5zscgWYpQ+H5NJoAMSQO8fbOR/Qtzq95CFxBpWXxgkYquJ1zrCHQK/SEh/s8IKNVtFn3eaKOgQoLi3ODlU8J+AcKl2GU34GFb4iP1faH44rV1MgorvQP4GPOYXO1SjsaqesIBrqUbAwRrumGgp/AQpamE8qhcLTMoxjfMEKl/REG4mPc7JtFOSMygU3PqH1qpAQ/EaSfbCHAr4PjhgqyqVkyp810SshqjQ75Uc7+D159qREazZoL+IXyWz4R2wBYmWJOug875qbacnVcusQQfeDaOdSNuxuy4gq0DykA/JD8y+vmgeYhMpA5B6/G13yO0=<br />
+      
+        x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR19MB2955.namprd19.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(6133799003)(261009221227099003)(261009223027099003)(261009223327099003)(261009220027099003)(261009221727099003)(18002099003)(22082099003)(261026121527099003)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(38070700021)(261102123227099003);DIR:OUT;SFP:1102;<br />
+      
+        x-ms-exchange-antispam-messagedata-chunkcount: 1<br />
+      
+        x-ms-exchange-antispam-messagedata-0: r+NjxcbgLFF3y8zceAJ82cGHi2kUx6KIyXcGi/DA26W4SeT58yMBhXuh54+72gm5gxzoWxQdmw4hG1ngtqzjbjRDj9PR5+t6J5G3nEgRw0voKqIJym89nL1AkvXVM9xCClMVKDVg30x08zsjPk7sENS39dUf6aGL+Vgyj8xEj+8jz2o/Q8LJqMUa/uXsBW6roalX7apjqUIuQj6fJ1LeXL7D0QKQhOQPdLwpeq5QMtcVFpz3up+lZo3tAFPVuIl6ffeSIrShWW2q5UXJvUZahGshZoliJIXZcCFh4KjPSv9sYu0IcWD2eIGBMXh65xlwGd8TY6wvOobmWoVy+JMn6eesfCtQTiNCyYJ1uG/bE8e30MxMtuc2npN1JWyqo3pL6NekN7SEv7hGge9kYoUHZdoIVWzakLqV/U0TD3tt6bcZhuXiSkgzKWg7birFkVkiEOmdJYH3+W4yK0yJUo7Z8BbmbBSZJtEh/u+VG0MGRpnv7Q/1LMHIkCDv9istFX9Y+yYDw8Rv/8bw33SbBiioKx354Ls79Vdr+QKEbNyKdCoTcZ4EersEZEMgFXsAJs1mzxXRf5JGlh7PsC0yPAlfBC4RDY6GVubPTx0s+baPSDzW+Wp8U6YKP76C9OBYYS3GlW+yipYt6BhzZO8jue7G0eG7thFxS2K5La4AfFEfNVmU6wiA85RE1KhOCe5DN3A6swy5GaE8z6pRzWZjgD4Qq79tScwDniHRJiVYyvELCQ4tuJCQZaoshzGra1mV/2haVyOIkgWoJTNr/jg5CkC4g9QKx8gcZV0Bf3vwrr+tPiWesm28flVDGNeMdRU3s1zOM6FVlkqZXc9K3FZQYgx/+flJX0v+9LJs0PNg6vsShYEqHnxPOQvlyZDhz9W7K6hwKLGjqnAgoq95NIY3Ho/5dIBQZalwOVFMoDr1tF0ZGSDkTzVrT080Hys8XNXZZFW2AgTwyelkaNyooAuhnZOF2r6P2OmbpN9m6wLqwAPIkLVpTQUfoD6+gQWAqYJBFsBs/MFLizGOrMoNdMKNxVtH/7ZxZh2gqFDofkwSLczmgEp+27QuTFGwxrFfYA7LquUXaOsY23xWvwkK9PfpNlXN4B95HqTb0/5dRmmhs/lMIFWoWG+azRt/I+dMoaZqVTwxqY+bNzgym4XQV4LgLloVz+36a+DgIcTK2TFc61H0MqgGASKDVyz3UJuNq8/9hnzFj5Yewl7PdIpZTK7HXrvOsdiC/h7xhy/JshaXJas5L9EcgKmNMzhfX78cltciFPDJZV9BpSiPDeu/nVez5UFhjt6Sr42EDO9dZeCHOt+vMFWIHiPKNgeEMfPqefFPoP78YWg09SRZpwqeuPt2glfYhJ/Q9UdJjF9ssG4qZMbTuEcYgzGMb1Qa/1MAm0T4yNOl3VpcksCx2gIGBu5pND7CnVdwSwiCiGyMyX0g3TETBEVQcbn52QABik7zGRqqtIaaO/aG4KC7yq/rWW/z4R2q2olQqVwDB7kI+clMNQT02ac29hA5qzjtbUo/sk9zBVndbmCFN9PBPJwPupRi4vBVs5M9y4XILb8pDl5Wusw0irZ3zCif/V3cmE97mNgzLCoHHHhqGo/HHItyhv7jPDqhIRgBNvHk4Zr/TtVUPb98FbMTTAile06zI3hV+Xs6Njw2jS+tOMWvkFA7mdaEwZmNThxJ1T0s3bkuDNB1MhI20DiWRIM59ZhIBpgeNUZ6AeSEqmos3pUNwuC/a2Gt+bx68Q==<br />
+      
+        Content-Type: text/plain; charset=&quot;Windows-1252&quot;<br />
+      
+        Content-Transfer-Encoding: quoted-printable<br />
+      
+        MIME-Version: 1.0<br />
+      
+        X-OriginatorOrg: jdieselny.com<br />
+      
+        X-MS-Exchange-CrossTenant-AuthAs: Internal<br />
+      
+        X-MS-Exchange-CrossTenant-AuthSource: DM6PR19MB2955.namprd19.prod.outlook.com<br />
+      
+        X-MS-Exchange-CrossTenant-Network-Message-Id: fcd8958c-f942-48ee-dd41-08df507e240a<br />
+      
+        X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 14:11:21.0180 (UTC)<br />
+      
+        X-MS-Exchange-CrossTenant-fromentityheader: Hosted<br />
+      
+        X-MS-Exchange-CrossTenant-id: 553629ee-ebca-4cb1-91de-3a8295752f6a<br />
+      
+        X-MS-Exchange-CrossTenant-mailboxtype: HOSTED<br />
+      
+        X-MS-Exchange-CrossTenant-userprincipalname: C3m9t1czPt/qUTIQfNLYKdAaN8K2iKRxVsFdU83BdGP9cucOt7Dnu60fiiAo5O7f7agYQRcg6xYvivitaoBR6A==<br />
+      
+        X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR19MB6985<br />
+      
+        X-Spamd-Bar: ---------<br />
+      
+        X-DKIM2-Arrival: none<br />
+      
+        Message-ID-Hash: FOSUA5E7Z2NOM7XIKPMAVPLYWTM7FHTE<br />
+      
+        X-Message-ID-Hash: FOSUA5E7Z2NOM7XIKPMAVPLYWTM7FHTE<br />
+      
+        X-MailFrom: jkintzele@jdieselny.com<br />
+      
+        X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop; banned-address; emergency; member-moderation; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header<br />
+      
+        Cc: &quot;agent2agent@ietf.org&quot; &lt;agent2agent@ietf.org&gt;, &quot;wangguigui@correctover.com&quot; &lt;wangguigui@correctover.com&gt;, &quot;brennanzambo@yahoo.com&quot; &lt;brennanzambo@yahoo.com&gt;<br />
+      
+        X-Mailman-Version: 3.3.11b1<br />
+      
+        Precedence: list<br />
+      
+        X-Loop: agent2agent@ietf.org<br />
+      
+        Subject: [agent2agent] Re: Recovery Admission: who establishes the prior-attempt history?<br />
+      
+        List-Id: Standardization of AI Agent Communications &lt;agent2agent.ietf.org&gt;<br />
+      
+        Archived-At: &lt;https://mailarchive.ietf.org/arch/msg/agent2agent/yxFcX6PruExTg2Q3BM4FXZ20PKI&gt;<br />
+      
+        List-Archive: &lt;https://mailarchive.ietf.org/arch/browse/agent2agent&gt;<br />
+      
+        List-Help: &lt;mailto:agent2agent-request@ietf.org?subject=help&gt;<br />
+      
+        List-Owner: &lt;mailto:agent2agent-owner@ietf.org&gt;<br />
+      
+        List-Post: &lt;mailto:agent2agent@ietf.org&gt;<br />
+      
+        List-Subscribe: &lt;mailto:agent2agent-join@ietf.org&gt;<br />
+      
+        List-Unsubscribe: &lt;mailto:agent2agent-leave@ietf.org&gt;<br />
+      
+      </p>
+    </div>
+    <div class="msg-payload">
+      
+          <pre class="wordwrap">Hi Andrii, Guigui, Brennan, all,
+
+Andrii — thank you for catching that bug in `verify_receipt_offline`. You
+called it cleanly: the producer derived `retry_safe` from `status_code`,
+but the JSON offline verifier returned `bool(receipt.get(&quot;retry_safe&quot;))`
+without checking consistency with the signed `status_code`. A validly
+signed receipt carrying `EXECUTED_ONCE` (1) with `retry_safe=true` should
+never pass verification.
+
+I have patched both the reference verifier and Section 2.6 in our public
+repo (`jdieselny/aix-core` @ `1bfd668`,
+<a href="https://github.com/jdieselny/aix-core/commit/1bfd668" rel="nofollow">https://github.com/jdieselny/aix-core/commit/1bfd668</a>)
+
+  - Added `derive_retry_safe(status_code)` enforcing a recognized status
+    code (1..6, rejecting unknown codes and non-int/Boolean values) in
+    both `verify_receipt_offline` and `verify_compact_wire_receipt_offline`
+    (the compact `MB1` verifier now returns derived `retry_safe` as well).
+  - In `verify_receipt_offline`: after verifying the Ed25519 signature and
+    request/nonce bindings, `retry_safe` is derived from the signed
+    `status_code`. If the JSON record also carries `retry_safe`, it MUST
+    be a Boolean matching that derivation or verification fails closed
+    (`OfflineVerificationError`).
+  - Updated Section 2.6 of `draft-kintzele-agentproto-lora-idempotent-mailbox-01.md`
+    (and our staged Datatracker -00 XML) to state that rule explicitly,
+    added you to Acknowledgments, and added regression tests covering
+    signed `retry_safe` disagreement, non-Boolean values, omitted
+    `retry_safe`, and unrecognized `status_code` values (28/28 tests
+    passing on both Windows and Linux).
+
+Guigui — glad to see your three answers on-list, and adding Andrii&#x27;s
+authenticated semantic-inconsistency finding to `verifier-divergence-corpus`
+(with credit to Andrii) makes total sense. On our side, I will pull
+`DSHCorrectover/correctover-recovery-admission` (`c97854bc`) next to run
+an independent cross-check of `MBX-RECEIPT-v1` / GRACE against `RA3-0019`
+and `ecr-vectors-v1.json`.
+
+Brennan — fully agreed on keeping the two axes orthogonal in the companion
+profile: retained executor disposition (the six execution states) vs.
+verifier check outcomes (`verified`, `verification failed`, `not checked`,
+`absent`, `rejected: unresolvable record`). Appreciate the exact `kit 1.6.1`
+vector IDs and the honest boundary on what the record corpus covers vs.
+runtime recovery.
+
+Best,
+Justin Kintzele
+J Diesel NY
+</pre>
+
+      
+    </div>
+    <div>
+      
+    </div>
+</div> <!-- msg-body -->
+
+
+
+
+            <div id="message-thread">
+
+        
+<ul class="thread-snippet">
+
+    <li class="depth-0"><a href="/arch/msg/agent2agent/wlxd7I-2k42I1YDdtokfqW7WRbg/">[agent2agent] Recovery Admission: who establishes…</a>&nbsp;&nbsp;andrii</li>
+
+    <li class="depth-1"><a href="/arch/msg/agent2agent/zCJlnLE7i3qEv9a2iiAj56ox3tQ/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Justin Kintzele</li>
+
+    <li class="depth-2"><a href="/arch/msg/agent2agent/Q6XbTdItMy8PGNGyfLcXS8o21cM/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Justin Kintzele</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/ysQOkJdFJsaQutqa4T4rtQhXKks/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Guigui Wang</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/oCglIheJJQV_hVWFLprbm1pmYek/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/e33COdVaSYSznqjZu9_U09xQjN0/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Andrii Akhtanin</li>
+
+    <li class="depth-4 current-msg"><a href="/arch/msg/agent2agent/yxFcX6PruExTg2Q3BM4FXZ20PKI/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Justin Kintzele</li>
+
+    <li class="depth-5"><a href="/arch/msg/agent2agent/YbnJubE3X7NeKsmrT5xfLP-q4sg/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/rc3yopTpT8V-bhAiNjIotSl4OwE/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Justin Kintzele</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/35-focyxPjGosKNvhKgcMLxbnSU/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/TsedfOxbsKYJTzRmv_OBM72dFzI/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;andrii</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/VfwCDim8sbxhC_3YrcnM6dPO0NE/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;andrii</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/B-P5evjxn5EK1NBfaEqZn60E46E/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/ETqZX23bUABO-XUf_iXUuafUygY/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Guigui Wang</li>
+
+    <li class="depth-1"><a href="/arch/msg/agent2agent/14sJKO6-Gx0vRCggpXXB89i74p4/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-2"><a href="/arch/msg/agent2agent/SQqZdNiImc0pma2F3pA_1rxt504/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Andrii Akhtanin</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/4DBxzNq5uGyQbXDH3CwRtEmNAM8/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-4"><a href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Guigui Wang</li>
+
+</ul>
+
+
+      </div> <!-- message-thread -->
+
+
+      <div class="d-flex justify-content-center">
+        <ul id="navigation" class="list-inline">
+          <li class="list-inline-item">
+            <a id="toggle-nav" class="toggle js-off" href="#">Hide Navigation Bar</a>
+          </li>
+          
+        </ul>
+      </div>
+          
+    </div> <!-- msg-detail -->
+
+    <div class="msg-aside col-md-4"></div>
+</div> <!-- row -->
+
+    <div class="btn-toolbar msg-detail-toolbar" role="toolbar" aria-label="...">
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Date</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/YbnJubE3X7NeKsmrT5xfLP-q4sg/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/e33COdVaSYSznqjZu9_U09xQjN0/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Thread</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/YbnJubE3X7NeKsmrT5xfLP-q4sg/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    
+</div>
+
+
+
+    <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-bottom" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-bottom">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=yxFcX6PruExTg2Q3BM4FXZ20PKI">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/YbnJubE3X7NeKsmrT5xfLP-q4sg/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/e33COdVaSYSznqjZu9_U09xQjN0/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=yxFcX6PruExTg2Q3BM4FXZ20PKI">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/YbnJubE3X7NeKsmrT5xfLP-q4sg/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+
+</div>
+
+
+    </div>
+    <!-- END Content -->
+
+
+    
+  
+    
+  <div class="footer bg-body scrolling">
+      <p class="small text-center">v2.46.0 | <a href="https://github.com/ietf-tools/mailarch/issues">Report a Bug</a> | <a href="mailto:tools-help@ietf.org">By Email</a> | <a href="https://status.ietf.org">System Status</a></p>
+  </div>
+
+  
+
+
+</div> <!-- END Container -->
+
+
+
+<script src="https://static.ietf.org/mailarchive/2.46.0/jquery/js/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
+<script src="https://static.ietf.org/mailarchive/2.46.0/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/base.js"></script>
+
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/detail.js"></script>
+
+
+<!-- debug_toolbar_here -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64a72109d65b0ff',t:'MTc5NjM4MzQ3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64a72109d65b0ff',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html> 
+<html data-bs-theme="auto" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search IETF mail list archives">
+    <title>[agent2agent] Re: draft-ahuja-agent-routing-policy-04 - when a hop drops the authorization context</title>
+
+    
+
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/fontawesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/bootstrap_custom.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/styles.css">
+
+    <script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/bs-theme.js"></script>
+
+    
+
+    
+
+</head>
+
+<body>
+
+<!-- Container -->
+<div id="container">
+
+    <header class="navbar navbar-expand-md navbar-dark fixed-top px-3 py-0">
+        <div class="container-fluid">
+            <a class="navbar-brand p-0" href="/">
+                <img alt="IETF Logo" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/images/ietflogo-small-transparent.png">
+                <span class="navbar-text d-none d-md-inline-block">
+                
+                Mail Archive
+                
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            
+            <div id="navbar-main" class="navbar-header collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://www.ietf.org/search/">Search www.ietf.org</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://datatracker.ietf.org">Search Datatracker</a>
+                    </li>
+		            <li class="nav-item d-none d-lg-inline navbar-text pipe"></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbar-help" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Help</a>
+                        <div class="dropdown-menu" aria-labelledby="navbar-help">
+                            <a class="dropdown-item" href="/arch/help/">Search Syntax</a>
+                            <a class="dropdown-item" href="/docs/api-reference/">API Reference</a>
+                        </div>
+                    </li>
+
+                    
+                    
+                    
+                    
+                    
+                    <li class="nav-item dropdown me-2">
+                        <a id="nav-settings-anchor" class="nav-link dropdown-toggle" href="#" id="navbar-settings" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Settings</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbar-settings">
+                            <li><a id="toggle-static" class="dropdown-item" href="#">Turn Static Mode On</a></li>
+                        </ul>
+                    </li>
+                    
+
+                    
+                    <li class="nav-item">
+                        
+                            <a class="nav-link" href="/oidc/authenticate/" rel="nofollow">Sign in</a>
+                        
+                    </li>
+                    
+                </ul>
+            </div> <!-- navbar-header -->
+            
+        </div> <!-- container-fluid -->
+    </header>
+
+            <!-- 
+            <noscript>
+                <p class="navbar-text"><small>Enable Javascript for full functionality.</small></p>
+            </noscript>
+            -->
+
+        <!-- Django Messages -->
+        
+
+
+    <!-- Content -->
+    <div id="content">
+        
+
+<div class="container-fluid">
+
+  <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-top" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-top">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/BzNyARAFKuVr1n1_fZIvszvA_eY/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=XOt4Sk3v2rVriiRnAwpcuPCpEmk">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/W_Wc14lpfpQ3D7y-eM8itBeCA9A/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/BzNyARAFKuVr1n1_fZIvszvA_eY/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=XOt4Sk3v2rVriiRnAwpcuPCpEmk">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/W_Wc14lpfpQ3D7y-eM8itBeCA9A/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+  
+  <div class="row">
+
+    <div class="msg-detail col-md-8 pt-3" data-static-date-index-url="/arch/browse/static/agent2agent/2026-11/#XOt4Sk3v2rVriiRnAwpcuPCpEmk" data-static-thread-index-url="/arch/browse/static/agent2agent/thread/2026-11/#XOt4Sk3v2rVriiRnAwpcuPCpEmk" data-date-index-url="/arch/browse/agent2agent/?index=XOt4Sk3v2rVriiRnAwpcuPCpEmk" data-thread-index-url="/arch/browse/agent2agent/?gbt=1&amp;index=XOt4Sk3v2rVriiRnAwpcuPCpEmk">
+      
+      <div id="msg-body" data-message-url="https://mailarchive.ietf.org/arch/msg/agent2agent/XOt4Sk3v2rVriiRnAwpcuPCpEmk/">
+    
+    <div id="message-links">
+      
+        <a href="mailto:agent2agent@ietf.org?subject=Re: [agent2agent] Re: draft-ahuja-agent-routing-policy-04 - when a hop drops the authorization context" class="reply-link" title="Reply"><i class="fas fa-reply fa-lg"></i></a>
+      
+      
+        <a href="/arch/msg/agent2agent/XOt4Sk3v2rVriiRnAwpcuPCpEmk/download/" class="download-link" rel="nofollow" title="Message Download"><i class="fa fa-download fa-lg"></i></a>
+      
+      
+        <a href="https://mailarchive.ietf.org/arch/msg/agent2agent/XOt4Sk3v2rVriiRnAwpcuPCpEmk/" class="detail-link" title="Message Detail"><i class="fa fa-link fa-lg"></i></a>
+      
+    </div>
+    
+    <h3>[agent2agent] Re: draft-ahuja-agent-routing-policy-04 - when a hop drops the authorization context</h3>
+    <p id="msg-info" class="msg-header">
+      <span id="msg-from" class="pipe">Sumit Ahuja &lt;sumit@mainlabs.ai&gt;</span>
+      <span id="msg-date" class="pipe">Wed, 25 November  2026 21:34 UTC</span>
+    </p>
+    <div id="msg-header" class="msg-header">
+      <p>
+      
+        Received: from mail-pg1-x52f.google.com (mail-pg1-x52f.google.com [IPv6:2607:f8b0:4864:20::52f])	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)	(No client certificate requested)	by mx.ietf.org (Postfix) with ESMTPS id C650747	for &lt;agent2agent@ietf.org&gt;; Wed, 25 Nov 2026 21:34:48 +0000 (UTC)<br />
+      
+        Authentication-Results: mx.ietf.org;	dkim=pass header.d=mainlabs.ai header.s=google header.b=&quot;DvyD/gdT&quot;;	spf=pass (mx.ietf.org: domain of sumit@mainlabs.ai designates 2607:f8b0:4864:20::52f as permitted sender) smtp.mailfrom=sumit@mainlabs.ai;	dmarc=pass (policy=quarantine) header.from=mainlabs.ai;	arc=pass (&quot;google.com:s=arc-20260327:i=1&quot;)<br />
+      
+        Received: by mail-pg1-x52f.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso3171406a12.1        for &lt;agent2agent@ietf.org&gt;; Wed, 25 Nov 2026 13:34:48 -0800 (PST)<br />
+      
+        ARC-Seal: i=1; a=rsa-sha256; t=1795642482; cv=none;        d=google.com; s=arc-20260327;        b=DJmoD3wcozJqOUbjVSBbKo255aZiegHcY/xI/6L6dKFulUd0Ak72iponJGuC1Ov+cC         NEOWcEZ/MMxSP9DRPP+8p65opZ2pETJOZh6wIgjfLnO0eUb45ItiOf0vugVWtgKay9LF         6JTSjfHbmZYKL0NuU+VM3K/xntaRItz+8NvyeTFE1qU6B6Hf0yQQxL3wPqv6WYIq0bvi         LV2uMtuji5d3pj4kb3hQXoPFhnDFWMcBYJoxHnI45q3UdYCUeK0ajCleq/0tR3lbTXp7         Q7Zx488i80cFz6E1qepwQj5ygaCszD/NkMgZsHA0GJbdq2VAhic56gWulRNNm23SC18a         5W9A==<br />
+      
+        ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;        h=cc:to:subject:message-id:date:from:in-reply-to:references         :mime-version:dkim-signature;        bh=XS+XNoN+Vaz+udE1+QCUfy2LtzRILN8kdmrrqQA/V2Q=;        fh=ew4p6/EGrRcQn9J9naB9NVmM0SNP5LmL2NKZ8vS5AXw=;        b=GxgcCiVkB6jE64zfsFZ0zlU1pLpibhdjT9IEdf8Rd9OyO2D11nKw6O9BFsVG86L7T1         Bi539sDuzzTTyVBoM2xt57O4JtOCiS9yd5ZulbZQ/MTdP2U5TlP84Tqm0Xmn8BshRO4T         UrwMnmNGLu+xdxmBFJWS1BnCWHPmg2CZB/FPtzTrmp5XsjPQwasmI0+4SjwbzcuslxOa         Jl217FIj7tP8/if4UQM2+cp9Ai+3eiCR/kb7POB5eoXK8LTN6uBI/YNJfbu5tgyIcYxZ         my/Vc5EcSwfEejyJKlX3qd1IaQ3oqgRbIlygUDTnVIpGBiozyeqjIYai3UnzGhxEnZmd         J0cg==;        darn=ietf.org<br />
+      
+        ARC-Authentication-Results: i=1; mx.google.com; arc=none<br />
+      
+        DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;        d=mainlabs.ai; s=google; t=1795642482; x=1796247282; darn=ietf.org;        h=content-type:cc:to:subject:message-id:date:from:in-reply-to         :references:mime-version:from:to:cc:subject:date:message-id:reply-to         :content-type;        bh=XS+XNoN+Vaz+udE1+QCUfy2LtzRILN8kdmrrqQA/V2Q=;        b=DvyD/gdTQd0DLKcF8wIzInQEEUUsKy4I81D5a8YpAY875kPKcHHrnHS49/J5hRptNX         obvtcUiHWmIFZ4s/KUAI6mPYZVQLvm4xefp6OtgV/ds3KCa62ZjLLytwYelKkspxi94/         B3ZbQSd6sIdj3fHcdpwvpEZ67cue2zTHhNoPkrSZOEktRIDcPeCHhk9Aoc8T3UawIaCy         85WqAUW7MKq+c02bcGH5CFPun32EEFbdjGzOPTFkmCcz93dLfN44tmB5h8c+G1lU+cso         rF+G09PL+XOtSJ68m04Wf19NFXOEGu2M0Ci7Lw5Rf+3uosxngGnXyWcl7cI8vn1jgxNn         wWuw==<br />
+      
+        X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;        d=1e100.net; s=20260707; t=1795642482; x=1796247282;        h=content-type:cc:to:subject:message-id:date:from:in-reply-to         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc         :subject:date:message-id:reply-to:content-type;        bh=XS+XNoN+Vaz+udE1+QCUfy2LtzRILN8kdmrrqQA/V2Q=;        b=bWWL+HzrM2DmyiH52awbA53lqCs6tY6WmFKyhnapwlWK3Z2u3BKyPSgyDKZSPMvNFh         NNZ0yJaKRVrxmNX7EeFZUOMQpa5f06MV24UFY6NPNk2mK5KBY0qV/2hHk6eQZ6wbFLwD         Dfbb7SlAeCjz2yDwu/rmmQGutA1FPIr2M83WjvlkO6a2CWRJZv18hs+Sc5d5XxHgHG9v         cNFiRc+8wnj7wvLYYOjOHBAjbB1jJbLB29N2WOnNEYsJzum0Rq7ld/F3hmAZMIgLAl8O         2MJ/JCVeFKmz4aoGoz19SLwqhjWk1C7kGC281t/CgiJdGvezQHNJpg2hxmmM4Pb0chyT         14rQ==<br />
+      
+        X-Gm-Message-State: APuU4Z+sTE8M2jw8USaZunQQbV9oAZ0AMtZX8iWyywpe4sG7yyesq+0M	hlcHZXbU69G4r32vRwJB4RNLcV2gvn/VQmsFOYZ0gV4jnHp6rjMTk63YVelsbKvrUpigsNpum9T	YUtCyH1RH7+0o4BsWMRqAXET1I6cmfPYv2OeRWtPsh0w=<br />
+      
+        X-Gm-Gg: AZFdTZeXjChCRJmScUqaHHY8rYKlFqTqZACIkPpAw1AbYOZb9KpQMdMhgKR7QKfY5c/	SsNHKRSmswT4m7XTwxOG0EETGB2Vhgc4nT7fWK7swMCzcjbU1frU2x+pjrFqnWZvDziSX945ELH	r5uOhCQziiN7S8gBSrSrNMbA/ONo3U/m+Ab0jfCLeg9kZXwnGjv+KbtsgDn4pf4JTd66Q1hrAPb	74jeSZgquaFcVcQDGgXnweOx41AyQRKNCBwpiK7mRpc5Vw0k/TVLiX8cBfAXJ+ehbJBTIICXZTq	vmdzhQ9Bf8HxQ7ZIccTLXgq04ovnnqSSss/b2CS514ewWLF/DI2w9mETAWSQay57YCzf4f5v14+	d/MtwkY6rwxo9hGSYb9/3sUjTENArHA0iaEXpTSFeqvvixnfVS8ZTUyb78qFSGoPHoiI0nG/ARv	iBU0HvH5zafGM4uTk3HXFWnK4t8P1mY5UQYb2vgLlPCcM=<br />
+      
+        X-Received: by 2002:a17:90b:5350:b0:3b3:b414:9aaf with SMTP id 98e67ed59e1d1-3b41c93b4admr11653185a91.27.1795642481670; Wed, 25 Nov 2026 13:34:41 -0800 (PST)<br />
+      
+        MIME-Version: 1.0<br />
+      
+        References: &lt;CADORo_wVkuWP49nTGyw4FKFr2OdWqKURboQTCgiPvDhMaYK4Pg@mail.gmail.com&gt; &lt;CAC8Ya3iggW7rja2wPLFBmW0peCz=BzwLXAP+sFZrEiMur_p2hg@mail.gmail.com&gt;<br />
+      
+        In-Reply-To: &lt;CAC8Ya3iggW7rja2wPLFBmW0peCz=BzwLXAP+sFZrEiMur_p2hg@mail.gmail.com&gt;<br />
+      
+        From: Sumit Ahuja &lt;sumit@mainlabs.ai&gt;<br />
+      
+        Date: Wed, 25 Nov 2026 16:34:29 -0500<br />
+      
+        X-Gm-Features: Aa3M54rylPkwnqrhsqNkw5LafWe7q4EiI0_DtvBSFcv-3xytT7EgEZhIwBsSd08<br />
+      
+        Message-ID: &lt;CADORo_wjUVpU6MKRvH6GMCAZOWsx3XeXRJRgm2JRUs25+rU=QQ@mail.gmail.com&gt;<br />
+      
+        To: Bradley B &lt;quantum@11aiblockchain.com&gt;<br />
+      
+        Content-Type: multipart/alternative; boundary=&quot;000000000000438be8066120981a&quot;<br />
+      
+        X-Spamd-Bar: --------<br />
+      
+        Message-ID-Hash: 5MAM6UMCGL5XGJOR6BCFYDDZ2SX3RBR3<br />
+      
+        X-Message-ID-Hash: 5MAM6UMCGL5XGJOR6BCFYDDZ2SX3RBR3<br />
+      
+        X-MailFrom: sumit@mainlabs.ai<br />
+      
+        X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop; banned-address; emergency; member-moderation; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header<br />
+      
+        CC: agent2agent@ietf.org, Sean Authorized Signatory &lt;sean@11aiblockchain.com&gt;, brennanzambo@zambo.dev<br />
+      
+        X-Mailman-Version: 3.3.10<br />
+      
+        Precedence: list<br />
+      
+        Subject: [agent2agent] Re: draft-ahuja-agent-routing-policy-04 - when a hop drops the authorization context<br />
+      
+        List-Id: Standardization of AI Agent Communications &lt;agent2agent.ietf.org&gt;<br />
+      
+        Archived-At: &lt;https://mailarchive.ietf.org/arch/msg/agent2agent/XOt4Sk3v2rVriiRnAwpcuPCpEmk&gt;<br />
+      
+        List-Archive: &lt;https://mailarchive.ietf.org/arch/browse/agent2agent&gt;<br />
+      
+        List-Help: &lt;mailto:agent2agent-request@ietf.org?subject=help&gt;<br />
+      
+        List-Owner: &lt;mailto:agent2agent-owner@ietf.org&gt;<br />
+      
+        List-Post: &lt;mailto:agent2agent@ietf.org&gt;<br />
+      
+        List-Subscribe: &lt;mailto:agent2agent-join@ietf.org&gt;<br />
+      
+        List-Unsubscribe: &lt;mailto:agent2agent-leave@ietf.org&gt;<br />
+      
+      </p>
+    </div>
+    <div class="msg-payload">
+      
+          <pre class="wordwrap">Bradley,
+
+Left to the receiving party. Section 9 lets it require the attribute by its
+own policy or under its agreement with the delegating domain. How it
+declares that requirement is outside this draft.
+
+Brennan,
+
+Section 3 keeps this draft free of evidence artifacts.
+
+Sumit P. Ahuja
+Main Labs
+
+
+On Wed, Nov 25, 2026 at 4:15 PM Bradley B &lt;quantum@11aiblockchain.com&gt;
+wrote:
+
+&gt; Sumit,
+&gt;
+&gt; &gt; Only a party that requires the attribute can detect the removal.
+&gt;
+&gt; That makes the requirement itself evidence. A refusal is checkable
+&gt; later only if the requirement existed before the delegation arrived.
+&gt; A requirement written down after the refusal cannot show the
+&gt; attribute was required at that hop.
+&gt;
+&gt; Brennan&#x27;s text records the refusal. It does not record the
+&gt; expectation the refusal was measured against. An event log shows
+&gt; what each hop did. It cannot show what the receiver required before
+&gt; the hop acted.
+&gt;
+&gt; I suggest -05 say that a receiver that refuses for a missing
+&gt; attribute SHOULD be able to point to a requirement it declared before
+&gt; the delegation was offered, bound to the same chain.
+&gt;
+&gt; Is the receiver&#x27;s requirement in scope for this draft, or left to a
+&gt; profile?
+&gt;
+&gt; IPR disclosure covering the material behind this:
+&gt;
+&gt; <a href="https://datatracker.ietf.org/ipr/7500" rel="nofollow">https://datatracker.ietf.org/ipr/7500</a>
+&gt;
+&gt; Bradley B
+&gt; 11 AI Blockchain Development LLC
+&gt;
+&gt;
+&gt;&gt;
+</pre>
+
+      
+    </div>
+    <div>
+      
+    </div>
+</div> <!-- msg-body -->
+
+
+
+
+            <div id="message-thread">
+
+        
+<ul class="thread-snippet">
+
+    <li class="depth-0"><a href="/arch/msg/agent2agent/snS3G8KlLMQtgyv85UZyGmjYMA0/">[agent2agent] draft-ahuja-agent-routing-policy-04…</a>&nbsp;&nbsp;Sumit Ahuja</li>
+
+    <li class="depth-1"><a href="/arch/msg/agent2agent/K-QKP_T5u-nx6roGAHl21Cu3l7E/">[agent2agent] Re: draft-ahuja-agent-routing-polic…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-1"><a href="/arch/msg/agent2agent/BzNyARAFKuVr1n1_fZIvszvA_eY/">[agent2agent] Re: draft-ahuja-agent-routing-polic…</a>&nbsp;&nbsp;Bradley B</li>
+
+    <li class="depth-2 current-msg"><a href="/arch/msg/agent2agent/XOt4Sk3v2rVriiRnAwpcuPCpEmk/">[agent2agent] Re: draft-ahuja-agent-routing-polic…</a>&nbsp;&nbsp;Sumit Ahuja</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/W_Wc14lpfpQ3D7y-eM8itBeCA9A/">[agent2agent] Re: draft-ahuja-agent-routing-polic…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-2"><a href="/arch/msg/agent2agent/BkaQi_UGyWOPi9GTJSNJsE1Yv6g/">[agent2agent] Re: draft-ahuja-agent-routing-polic…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+</ul>
+
+
+      </div> <!-- message-thread -->
+
+
+      <div class="d-flex justify-content-center">
+        <ul id="navigation" class="list-inline">
+          <li class="list-inline-item">
+            <a id="toggle-nav" class="toggle js-off" href="#">Hide Navigation Bar</a>
+          </li>
+          
+        </ul>
+      </div>
+          
+    </div> <!-- msg-detail -->
+
+    <div class="msg-aside col-md-4"></div>
+</div> <!-- row -->
+
+    <div class="btn-toolbar msg-detail-toolbar" role="toolbar" aria-label="...">
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/BzNyARAFKuVr1n1_fZIvszvA_eY/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Date</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/W_Wc14lpfpQ3D7y-eM8itBeCA9A/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/BzNyARAFKuVr1n1_fZIvszvA_eY/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Thread</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/W_Wc14lpfpQ3D7y-eM8itBeCA9A/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    
+</div>
+
+
+
+    <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-bottom" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-bottom">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/BzNyARAFKuVr1n1_fZIvszvA_eY/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=XOt4Sk3v2rVriiRnAwpcuPCpEmk">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/W_Wc14lpfpQ3D7y-eM8itBeCA9A/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/BzNyARAFKuVr1n1_fZIvszvA_eY/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=XOt4Sk3v2rVriiRnAwpcuPCpEmk">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/W_Wc14lpfpQ3D7y-eM8itBeCA9A/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+
+</div>
+
+
+    </div>
+    <!-- END Content -->
+
+
+    
+  
+    
+  <div class="footer bg-body scrolling">
+      <p class="small text-center">v2.46.0 | <a href="https://github.com/ietf-tools/mailarch/issues">Report a Bug</a> | <a href="mailto:tools-help@ietf.org">By Email</a> | <a href="https://status.ietf.org">System Status</a></p>
+  </div>
+
+  
+
+
+</div> <!-- END Container -->
+
+
+
+<script src="https://static.ietf.org/mailarchive/2.46.0/jquery/js/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
+<script src="https://static.ietf.org/mailarchive/2.46.0/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/base.js"></script>
+
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/detail.js"></script>
+
+
+<!-- debug_toolbar_here -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64a72038e4dd6b5',t:'MTc5NjM4MzQ3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64a72038e4dd6b5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

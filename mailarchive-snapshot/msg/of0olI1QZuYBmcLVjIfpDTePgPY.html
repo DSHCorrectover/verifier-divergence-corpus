@@ -1,0 +1,423 @@
+<!DOCTYPE html> 
+<html data-bs-theme="auto" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search IETF mail list archives">
+    <title>[agent2agent] draft-zambo-aer1-25: workflow roots defined, receipt rule at full scope</title>
+
+    
+
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/fontawesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/bootstrap_custom.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/styles.css">
+
+    <script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/bs-theme.js"></script>
+
+    
+
+    
+
+</head>
+
+<body>
+
+<!-- Container -->
+<div id="container">
+
+    <header class="navbar navbar-expand-md navbar-dark fixed-top px-3 py-0">
+        <div class="container-fluid">
+            <a class="navbar-brand p-0" href="/">
+                <img alt="IETF Logo" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/images/ietflogo-small-transparent.png">
+                <span class="navbar-text d-none d-md-inline-block">
+                
+                Mail Archive
+                
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            
+            <div id="navbar-main" class="navbar-header collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://www.ietf.org/search/">Search www.ietf.org</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://datatracker.ietf.org">Search Datatracker</a>
+                    </li>
+		            <li class="nav-item d-none d-lg-inline navbar-text pipe"></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbar-help" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Help</a>
+                        <div class="dropdown-menu" aria-labelledby="navbar-help">
+                            <a class="dropdown-item" href="/arch/help/">Search Syntax</a>
+                            <a class="dropdown-item" href="/docs/api-reference/">API Reference</a>
+                        </div>
+                    </li>
+
+                    
+                    
+                    
+                    
+                    
+                    <li class="nav-item dropdown me-2">
+                        <a id="nav-settings-anchor" class="nav-link dropdown-toggle" href="#" id="navbar-settings" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Settings</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbar-settings">
+                            <li><a id="toggle-static" class="dropdown-item" href="#">Turn Static Mode On</a></li>
+                        </ul>
+                    </li>
+                    
+
+                    
+                    <li class="nav-item">
+                        
+                            <a class="nav-link" href="/oidc/authenticate/" rel="nofollow">Sign in</a>
+                        
+                    </li>
+                    
+                </ul>
+            </div> <!-- navbar-header -->
+            
+        </div> <!-- container-fluid -->
+    </header>
+
+            <!-- 
+            <noscript>
+                <p class="navbar-text"><small>Enable Javascript for full functionality.</small></p>
+            </noscript>
+            -->
+
+        <!-- Django Messages -->
+        
+
+
+    <!-- Content -->
+    <div id="content">
+        
+
+<div class="container-fluid">
+
+  <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-top" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-top">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/DV0aKzqIoUjvjbIl5KbfhUfBZVg/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=of0olI1QZuYBmcLVjIfpDTePgPY">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/njVKdr84D7R6DwA68E2VW1MxUYs/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/DV0aKzqIoUjvjbIl5KbfhUfBZVg/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=of0olI1QZuYBmcLVjIfpDTePgPY">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/njVKdr84D7R6DwA68E2VW1MxUYs/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+  
+  <div class="row">
+
+    <div class="msg-detail col-md-8 pt-3" data-static-date-index-url="/arch/browse/static/agent2agent/2026-10/#of0olI1QZuYBmcLVjIfpDTePgPY" data-static-thread-index-url="/arch/browse/static/agent2agent/thread/2026-10/#of0olI1QZuYBmcLVjIfpDTePgPY" data-date-index-url="/arch/browse/agent2agent/?index=of0olI1QZuYBmcLVjIfpDTePgPY" data-thread-index-url="/arch/browse/agent2agent/?gbt=1&amp;index=of0olI1QZuYBmcLVjIfpDTePgPY">
+      
+      <div id="msg-body" data-message-url="https://mailarchive.ietf.org/arch/msg/agent2agent/of0olI1QZuYBmcLVjIfpDTePgPY/">
+    
+    <div id="message-links">
+      
+        <a href="mailto:agent2agent@ietf.org?subject=Re: [agent2agent] draft-zambo-aer1-25: workflow roots defined, receipt rule at full scope" class="reply-link" title="Reply"><i class="fas fa-reply fa-lg"></i></a>
+      
+      
+        <a href="/arch/msg/agent2agent/of0olI1QZuYBmcLVjIfpDTePgPY/download/" class="download-link" rel="nofollow" title="Message Download"><i class="fa fa-download fa-lg"></i></a>
+      
+      
+        <a href="https://mailarchive.ietf.org/arch/msg/agent2agent/of0olI1QZuYBmcLVjIfpDTePgPY/" class="detail-link" title="Message Detail"><i class="fa fa-link fa-lg"></i></a>
+      
+    </div>
+    
+    <h3>[agent2agent] draft-zambo-aer1-25: workflow roots defined, receipt rule at full scope</h3>
+    <p id="msg-info" class="msg-header">
+      <span id="msg-from" class="pipe">Brennan Zambo &lt;brennanzambo@yahoo.com&gt;</span>
+      <span id="msg-date" class="pipe">Fri, 23 October  2026 00:59 UTC</span>
+    </p>
+    <div id="msg-header" class="msg-header">
+      <p>
+      
+        Received: from sonic317-27.consmr.mail.bf2.yahoo.com (sonic317-27.consmr.mail.bf2.yahoo.com [74.6.129.82])	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)	(No client certificate requested)	by mx.ietf.org (Postfix) with ESMTPS id 0A23B46	for &lt;agent2agent@ietf.org&gt;; Fri, 23 Oct 2026 00:59:42 +0000 (UTC)<br />
+      
+        Authentication-Results: mx.ietf.org;	dkim=pass header.d=yahoo.com header.s=s2048 header.b=joUW+RxZ;	spf=pass (mx.ietf.org: domain of brennanzambo@yahoo.com designates 74.6.129.82 as permitted sender) smtp.mailfrom=brennanzambo@yahoo.com;	dmarc=pass (policy=reject) header.from=yahoo.com<br />
+      
+        DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1792717176; bh=GNmz+I3LqucqaIyxjGBXETvRxskPPTCjnBeMv/jQA+4=; h=Date:From:To:References:Subject:From:Subject:Reply-To; b=joUW+RxZPrgMOhOvByWuO+/VjzN3vxzdRCvhTk68BcB0lD0LYLOAlv4rq09NqvufIklQ8aiHoo6LuM3f9SFaREPMVA2UN2aDqVEiu1ADOiVZT0qgSpALdZS6sQcANF1ty/lViXE9EVjGKpUAadcvTBKo8ZceiL1jD23fv3evwI/KO8X5UcTV9LPwrEvbhQ8DunXun7BXQoRfuZu4Y7mqWvC838dB6NGvuL8TpyyM1t1zFUg1II2lNiTnddQLbvk4GloPtOGF1W2A0/BFfz3II980Koq5ecCW9nB7riNA6vuaskVKJz6rsqfhbhbt9DziSS+i6Eh9jJKfNLC2voW1Fg==<br />
+      
+        X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1792717176; bh=FFj9FJHq1BbBcz7OtpYegqOfToPdVlHgZ/OeJQwfyJ/=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=tWV11Bun7vEtzq4StKICSTGKxaM3PmqnTIHM8XQxgSrAwa7Sy7bg0Tj4x+FlTzWy6D7YzXCHqjT8XK/AXRHjWQRrk+D1UCnuvTr6FWhigrRVPw5h5dtxutNp4Kkyc9iF1s0vdogGq+e3BiAjWxy7NkL0RZyRXd9uMHDjF2E6nFTSJEM5ukcBcHAYstni3AQ+HcGbvO631yWuehDsRmHwbbIpEx2FmJ1KotHvahTlwzB1b1CDpNAHIqXJXt3YaTc3fX6NXhZ6aQ6PVu0tO1n3fgkTBRT5BsAnkVUNTjIxRfz03mi2V3u6YkqJsHJJaXYLq/tT9hYjURFxzfF/oBZyJg==<br />
+      
+        X-YMail-OSG: uCWqNPgVM1lv5yA4EeYB1MEzMF6XiEturwZSrAOzZ.rBxYv3_Zw7hLfByCek7wC DjFF2OofVCKnGRT_q_RrzruMCBK435LNGtDvTov9yXVS0yjyeKdBJFFp5Wtl1C3bmn9t5GEv_Umx H2dNzqeOcs_kz.TpVJ0ctf6J1_1hUkvjE5mgIF8F5jMFx4X39rFCUUanEAIhS_Or_9RXW3ECdjjp 54OmJU.4KKemOZzgjlWuLIDliiMYbLZ_GZC58CtbnJp8Tpud0kmZqK0PRVXIYq7dfO.Y9BYb5Qxy YBy4UgmcApk.Q.FrJbg.VMe4GdU0Vtgsf4slwyypCI0fEhdDYvN6cY5StRA0FIQDkxAxPlnhtPCw WAoGoatN3YlWOfmh25NBGI4QWUoHfzg3MLdLlXUFfA7macJuvCPmlq6Z..vwV2DiYlQAWKk_.LcF 1XgubtVo8N9z7WRsE8wHm64VKrBVGDv0VVPJ9Ztdk26eSAeUAax4B_uNSma4_2c55o.yVc69yQ5w apx_SnnzJGjaZuLSVlRPJK23lLES5yNsoNxV0iFQP.RNLLxfRB_F9Zq0JvaZezzUzRjao3UsMJ.N BTV5bflvYyFrcaNgL0RoW65eDPEq95p7KyJstms4RU_9riNYIqlgofAuvJpD_W1074V37EGazziD Dumgri3WdH0HpOslNX_Yx_I8Ms3qQWtKT.9MPjiF6twKEgIlNb.jAKavf5OYXAmx3RPvJFVWUwl8 Lf2bsx5EiGY7gX_BWYbxOmlXNsI_.xDOApIbWaG5Ink2SaRzk4wJXO0bb2xLcb8OVxip61643LwS pRHoPFJy39o7TDoSfMAhSc3HrWiS5NavjprMKWoKVi4NgQmqPsChCqSM5ty4w3TtwH977pBy53Du eliuIOq3LLD_z6LcEUShmKaHREAb6NM_48OQl0gFcIyx6tVscrxnDJNRlEIsx4NrB3PukR4qK_e. sKcUdI3sjaY5FBG7An1eYcboZtOXnAk76YpbemSz6LPLwlQawWjkx.t25NJQ3bvM3M8mX9dX1mJ2 yBEogtfDlgV5sp0V20H4fMMf5XwG_Mhq6nSDBTHogFM_7A_DYb_wpeZ7Vy.PZGfpP.bwohDhWPIl DfA3K1SWn6_M7T4oglOe1.ZMn2HJ5XkfGRmoubqv.Myw7WJ1iS5XFikYTOFlpXowftdhw23uDyoH U3Bnm400oI65ViH2_zshAdrQLyyFyQn09KfWKIBrZqmslDhFqfjE87i7vQMccrZ94yb2uNc0zFVg I82Ep57VChMPtVdQo.wptXLIbq9Lik7NUg.9EpizMvhdgb0U6KHAKfrd._BqkjHfRXt6v0oY2F8y GTSV_WrMVOkjQO6h7zepYpjnJ04pbryn2suw7UzohkRCq_v3n3zJ56zECLoMF1PBCUjrqkByxM6C ClndD2UeIjo4MstWWSXNASocQ1HCVuy962B0W4F0AiMUdTDEBeNRTeXAzQ.kB2HcJdnv48Iobnll EfRfLUj_smf1X0vAkDXraoA7UzIip9ZjrG8PUaKC_5TYeXErvRvYvXKwxDxrbq_5McQjUsc3bi8V eqoauFzpabXXHJqhd7HxlqTmbGFACDuU07xrQsfdYlNOlbG3tNCtoAebbVppycU_heh5qcNCD0aM LH8v__.OZxdJ7lbtYcdzDE_ioO5aBpkvi74rqgC3S5bvofNl_b2p7ssJIAIR4n_blf9F4WzJ7nK8 0WrWgR9Vq5G.gLLCauyoWX4jlV4_SmHDI1.O8DeBbH6G1Pd5WVIIiqOzzhCb4z2dSLb8yTse40jv WyHdRhTFD9nhJnQ0MF42aVq8oNJuF15AolRt8zs221gq05gRe9TsLM0OKf34GQtv8Abzt.aGTJt1 Lyi87jQ5uydzTjLzRG7rBE6.OPa3NcdlA4MbaD5xmnTNnh_M2MqGg1cC11qSdn.y8Qgx6Aqmbnll 4JNq_jcDtILVRAX82mnq9mmr3qm.RWuR49vh5uEOOaGyq1.uIS7H073MIgloQ4HjSL7m2DO3IG4t _arHjoM8uhIvzPxF.W56x_6NzLa_xJwJ_03eQdS0nAdbenN.gIi8t3cs9z9cxvmZSSSLUEv4uUK9 p2r3SkLHMGIqIrkVqlAluFn8efRq0rhyVSapRA6sOQvmfLomZQhPt9ysE9PCvvY6ii338Kc4r4rU Y3I7hl.xVnnssvM6kmSFdYDqsXYpoWtfjREF.Afc7nGx1rXbt1ZD9htz.nkU7xHuo7KEQhi6LM2Z HVeKR9S7PkDI9EQ7drT9mEDZFXw0HptemfeaQNYvH4YieR3.Rl11E8yWaFRLSXcbbaea8QDbjIwo _sVLhcsavIq3oRZhBMNE-<br />
+      
+        X-Sonic-MF: &lt;brennanzambo@yahoo.com&gt;<br />
+      
+        X-Sonic-ID: 39aeaa66-68e9-4e3f-a640-521f3ec3c677<br />
+      
+        Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.bf2.yahoo.com with HTTP; Fri, 23 Oct 2026 00:59:36 +0000<br />
+      
+        Date: Fri, 23 Oct 2026 00:59:30 +0000<br />
+      
+        From: Brennan Zambo &lt;brennanzambo@yahoo.com&gt;<br />
+      
+        To: agent2agent@ietf.org<br />
+      
+        Message-ID: &lt;351473435.1736951.1792717170580@mail.yahoo.com&gt;<br />
+      
+        References: &lt;351473435.1736951.1792717170580.ref@mail.yahoo.com&gt;<br />
+      
+        MIME-Version: 1.0<br />
+      
+        Content-Type: multipart/alternative; boundary=&quot;----=_Part_1736950_1692209658.1792717170578&quot;<br />
+      
+        X-Mailer: WebService/1.1.26740 YahooMailIosMobile<br />
+      
+        X-Spamd-Bar: ----------<br />
+      
+        Message-ID-Hash: L5OG7LGPDOFR6D3BXOCVLO5XKBWISIYK<br />
+      
+        X-Message-ID-Hash: L5OG7LGPDOFR6D3BXOCVLO5XKBWISIYK<br />
+      
+        X-MailFrom: brennanzambo@yahoo.com<br />
+      
+        X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop; banned-address; emergency; member-moderation; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header<br />
+      
+        X-Mailman-Version: 3.3.10<br />
+      
+        Precedence: list<br />
+      
+        Subject: [agent2agent] draft-zambo-aer1-25: workflow roots defined, receipt rule at full scope<br />
+      
+        List-Id: Standardization of AI Agent Communications &lt;agent2agent.ietf.org&gt;<br />
+      
+        Archived-At: &lt;https://mailarchive.ietf.org/arch/msg/agent2agent/of0olI1QZuYBmcLVjIfpDTePgPY&gt;<br />
+      
+        List-Archive: &lt;https://mailarchive.ietf.org/arch/browse/agent2agent&gt;<br />
+      
+        List-Help: &lt;mailto:agent2agent-request@ietf.org?subject=help&gt;<br />
+      
+        List-Owner: &lt;mailto:agent2agent-owner@ietf.org&gt;<br />
+      
+        List-Post: &lt;mailto:agent2agent@ietf.org&gt;<br />
+      
+        List-Subscribe: &lt;mailto:agent2agent-join@ietf.org&gt;<br />
+      
+        List-Unsubscribe: &lt;mailto:agent2agent-leave@ietf.org&gt;<br />
+      
+      </p>
+    </div>
+    <div class="msg-payload">
+      
+          <pre class="wordwrap">Hello all,
+Revision 25 of the AER-1 draft is posted:AER-1: A Portable Execution Receipt for AI Agent Tool Calls 
+  
+|  
+|   |  
+AER-1: A Portable Execution Receipt for AI Agent Tool Calls
+ 
+This document specifies AER-1, a small vocabulary for recording one AI agent tool call as a portable, independently checkable execution receipt. A receipt identifies the execution, records when it happened, preserves the canonical bytes used for the
+  |   |
+
+  |
+
+  
+
+Three changes matter for implementers:
+1. Section 8.1 defines the workflow root constructions. The current rule is seq-output-v1, where each leaf commits to a step&#x27;s output hash in sequence order. The legacy receipt-id-v0 rule is defined alongside it, and a merkle_version field in the workflow record states which rule applies. An absent field reads as the legacy rule, so existing v0 records still verify as written.
+2. Section 3 states the receipt rule at full scope: a receipt is issued for every call, including calls rejected before execution, such as an unknown tool or invalid arguments.
+3. Section 6 points verification at the /api/v2/ endpoint, whose successful outcome is &quot;verified&quot;.
+The conformance corpus has grown to 124 vectors and 127 checks (reference kit v1.5.7) and is published in full, with its evaluated-set digest, at <a href="https://zambo.dev/aer1/corpus.json" rel="nofollow">https://zambo.dev/aer1/corpus.json</a>.  Both reference runners pass against those files.
+The standalone Python verifier, aer1-verify 0.2.15, is on PyPI (pip install aer1-verify). It verifies workflow records under both root rules and passes its full test suite, including every published workflow vector. The JavaScript verifier, aer-1 0.1.20, is on npm with the same workflow support. Independent implementations and test results are welcome, as always.
+
+Brennan ZamboBrennan Zambo - <a href="https://zambo.devLinkedin" rel="nofollow">https://zambo.devLinkedin</a> - Brennan Zambo
+</pre>
+
+      
+    </div>
+    <div>
+      
+    </div>
+</div> <!-- msg-body -->
+
+
+
+
+            <div id="message-thread">
+
+        
+<ul class="thread-snippet">
+
+    <li class="depth-0 current-msg"><a href="/arch/msg/agent2agent/of0olI1QZuYBmcLVjIfpDTePgPY/">[agent2agent] draft-zambo-aer1-25: workflow roots…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+</ul>
+
+
+      </div> <!-- message-thread -->
+
+
+      <div class="d-flex justify-content-center">
+        <ul id="navigation" class="list-inline">
+          <li class="list-inline-item">
+            <a id="toggle-nav" class="toggle js-off" href="#">Hide Navigation Bar</a>
+          </li>
+          
+        </ul>
+      </div>
+          
+    </div> <!-- msg-detail -->
+
+    <div class="msg-aside col-md-4"></div>
+</div> <!-- row -->
+
+    <div class="btn-toolbar msg-detail-toolbar" role="toolbar" aria-label="...">
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/DV0aKzqIoUjvjbIl5KbfhUfBZVg/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Date</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/njVKdr84D7R6DwA68E2VW1MxUYs/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/DV0aKzqIoUjvjbIl5KbfhUfBZVg/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Thread</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/njVKdr84D7R6DwA68E2VW1MxUYs/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    
+</div>
+
+
+
+    <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-bottom" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-bottom">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/DV0aKzqIoUjvjbIl5KbfhUfBZVg/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=of0olI1QZuYBmcLVjIfpDTePgPY">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/njVKdr84D7R6DwA68E2VW1MxUYs/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/DV0aKzqIoUjvjbIl5KbfhUfBZVg/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=of0olI1QZuYBmcLVjIfpDTePgPY">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/njVKdr84D7R6DwA68E2VW1MxUYs/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+
+</div>
+
+
+    </div>
+    <!-- END Content -->
+
+
+    
+  
+    
+  <div class="footer bg-body scrolling">
+      <p class="small text-center">v2.46.0 | <a href="https://github.com/ietf-tools/mailarch/issues">Report a Bug</a> | <a href="mailto:tools-help@ietf.org">By Email</a> | <a href="https://status.ietf.org">System Status</a></p>
+  </div>
+
+  
+
+
+</div> <!-- END Container -->
+
+
+
+<script src="https://static.ietf.org/mailarchive/2.46.0/jquery/js/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
+<script src="https://static.ietf.org/mailarchive/2.46.0/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/base.js"></script>
+
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/detail.js"></script>
+
+
+<!-- debug_toolbar_here -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64a720c19c2d653',t:'MTc5NjM4MzQ3NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64a720c19c2d653',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

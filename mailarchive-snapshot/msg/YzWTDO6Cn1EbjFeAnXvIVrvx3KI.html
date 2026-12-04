@@ -1,0 +1,479 @@
+<!DOCTYPE html> 
+<html data-bs-theme="auto" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search IETF mail list archives">
+    <title>[agent2agent] C-009: fresh authorization after a rejected, started, or completed attempt</title>
+
+    
+
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/fontawesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/bootstrap_custom.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/styles.css">
+
+    <script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/bs-theme.js"></script>
+
+    
+
+    
+
+</head>
+
+<body>
+
+<!-- Container -->
+<div id="container">
+
+    <header class="navbar navbar-expand-md navbar-dark fixed-top px-3 py-0">
+        <div class="container-fluid">
+            <a class="navbar-brand p-0" href="/">
+                <img alt="IETF Logo" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/images/ietflogo-small-transparent.png">
+                <span class="navbar-text d-none d-md-inline-block">
+                
+                Mail Archive
+                
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            
+            <div id="navbar-main" class="navbar-header collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://www.ietf.org/search/">Search www.ietf.org</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://datatracker.ietf.org">Search Datatracker</a>
+                    </li>
+		            <li class="nav-item d-none d-lg-inline navbar-text pipe"></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbar-help" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Help</a>
+                        <div class="dropdown-menu" aria-labelledby="navbar-help">
+                            <a class="dropdown-item" href="/arch/help/">Search Syntax</a>
+                            <a class="dropdown-item" href="/docs/api-reference/">API Reference</a>
+                        </div>
+                    </li>
+
+                    
+                    
+                    
+                    
+                    
+                    <li class="nav-item dropdown me-2">
+                        <a id="nav-settings-anchor" class="nav-link dropdown-toggle" href="#" id="navbar-settings" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Settings</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbar-settings">
+                            <li><a id="toggle-static" class="dropdown-item" href="#">Turn Static Mode On</a></li>
+                        </ul>
+                    </li>
+                    
+
+                    
+                    <li class="nav-item">
+                        
+                            <a class="nav-link" href="/oidc/authenticate/" rel="nofollow">Sign in</a>
+                        
+                    </li>
+                    
+                </ul>
+            </div> <!-- navbar-header -->
+            
+        </div> <!-- container-fluid -->
+    </header>
+
+            <!-- 
+            <noscript>
+                <p class="navbar-text"><small>Enable Javascript for full functionality.</small></p>
+            </noscript>
+            -->
+
+        <!-- Django Messages -->
+        
+
+
+    <!-- Content -->
+    <div id="content">
+        
+
+<div class="container-fluid">
+
+  <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-top" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-top">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/hkr9bzZ-jbUSQKn2WNlkMAv1J0I/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=YzWTDO6Cn1EbjFeAnXvIVrvx3KI">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/KarO1V7rZMZg8EN_VmzLasHAIK4/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/hkr9bzZ-jbUSQKn2WNlkMAv1J0I/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=YzWTDO6Cn1EbjFeAnXvIVrvx3KI">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/Wpts-Zg0c0jKzc7GcTW5nUNg7uQ/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+  
+  <div class="row">
+
+    <div class="msg-detail col-md-8 pt-3" data-static-date-index-url="/arch/browse/static/agent2agent/2026-11/#YzWTDO6Cn1EbjFeAnXvIVrvx3KI" data-static-thread-index-url="/arch/browse/static/agent2agent/thread/2026-11/#YzWTDO6Cn1EbjFeAnXvIVrvx3KI" data-date-index-url="/arch/browse/agent2agent/?index=YzWTDO6Cn1EbjFeAnXvIVrvx3KI" data-thread-index-url="/arch/browse/agent2agent/?gbt=1&amp;index=YzWTDO6Cn1EbjFeAnXvIVrvx3KI">
+      
+      <div id="msg-body" data-message-url="https://mailarchive.ietf.org/arch/msg/agent2agent/YzWTDO6Cn1EbjFeAnXvIVrvx3KI/">
+    
+    <div id="message-links">
+      
+        <a href="mailto:agent2agent@ietf.org?subject=Re: [agent2agent] C-009: fresh authorization after a rejected, started, or completed attempt" class="reply-link" title="Reply"><i class="fas fa-reply fa-lg"></i></a>
+      
+      
+        <a href="/arch/msg/agent2agent/YzWTDO6Cn1EbjFeAnXvIVrvx3KI/download/" class="download-link" rel="nofollow" title="Message Download"><i class="fa fa-download fa-lg"></i></a>
+      
+      
+        <a href="https://mailarchive.ietf.org/arch/msg/agent2agent/YzWTDO6Cn1EbjFeAnXvIVrvx3KI/" class="detail-link" title="Message Detail"><i class="fa fa-link fa-lg"></i></a>
+      
+    </div>
+    
+    <h3>[agent2agent] C-009: fresh authorization after a rejected, started, or completed attempt</h3>
+    <p id="msg-info" class="msg-header">
+      <span id="msg-from" class="pipe">andrii@radiolaria.dev</span>
+      <span id="msg-date" class="pipe">Wed, 25 November  2026 15:59 UTC</span>
+    </p>
+    <div id="msg-header" class="msg-header">
+      <p>
+      
+        Received: from mail-pf1-x434.google.com (mail-pf1-x434.google.com [IPv6:2607:f8b0:4864:20::434])	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)	(No client certificate requested)	by mx.ietf.org (Postfix) with ESMTPS id 2C3EE47	for &lt;agent2agent@ietf.org&gt;; Wed, 25 Nov 2026 15:59:06 +0000 (UTC)<br />
+      
+        Authentication-Results: mx.ietf.org;	dkim=pass header.d=radiolaria.dev header.s=google header.b=WCPHS8gd;	spf=pass (mx.ietf.org: domain of andrii@radiolaria.dev designates 2607:f8b0:4864:20::434 as permitted sender) smtp.mailfrom=andrii@radiolaria.dev;	dmarc=pass (policy=none) header.from=radiolaria.dev;	arc=pass (&quot;google.com:s=arc-20260327:i=1&quot;)<br />
+      
+        Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8b66d1a08ccso4130830b3a.1        for &lt;agent2agent@ietf.org&gt;; Wed, 25 Nov 2026 07:59:06 -0800 (PST)<br />
+      
+        ARC-Seal: i=1; a=rsa-sha256; t=1795622339; cv=none;        d=google.com; s=arc-20260327;        b=nlMCgCS0Gl+m7i7zO7hvEKoereQrGwx9uTGbyrfyIq6pNc8ig+3undTDiJ+MEmgW55         7wdREA2PLBSD7gXVPiwx83rhgVQN+rYl2yas146F62AOgiDa3DAEIkGpL0RpfZ3eZsh6         8X00Xl66w3lLGevLZqIyxPy6AlPV16L2RdagRQZCJjU56TlPBK0z2MRYN9mCMPJvuA8V         VGoW3XDo/XVs3EM+slKJ+O9ObCoSHE+YVoAwvAeBwUsu02mjXxSAU6sz/szfkYIZ7S1y         is2YlDmxNnGICjqarVG6p3kmIgVculik4wo3FM4H01e5W3L6nUMgrRzBM45itIRpoyoA         W79w==<br />
+      
+        ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;        bh=3OsujbX7H64adzLR4RdEOy9DSJuWY/YHClZ5ou7d++I=;        fh=XeUI5a1Nx1qcPLsscexX7CAmJcSRrHLsmPRpS8QoRPQ=;        b=o/NZZHDIPGJfox1ZgsN5K9aWScjSvxmakR/4+vfjXb/5VfmVMH9k8EYNDL4vQOeavI         tTfS1qPByYQAVSEDh0w5A9+AvLBeu4wRIIW6/S1+cQrTbBsUFBRM0JLHX4Oszxq095D8         ZF5OndniY9YVhY+Ygn/hVeTmnHJa82HeUfV+O+akLR6Oxknr9nwvrybSq9ErzZtP0eAM         LlHBF1lac70uhPpoz9NnADBcefe3WiqhQsgBDZudaWiv7IxbE5gi0F6XHF7NtRcmJUoY         ZOCa5RK4UI5arom/b5JRZhMDArbABWyGHP6qN9SeSE9VYAXFTniCoYgafqdcU+cGoxXE         0Gag==;        darn=ietf.org<br />
+      
+        ARC-Authentication-Results: i=1; mx.google.com; arc=none<br />
+      
+        DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;        d=radiolaria.dev; s=google; t=1795622339; x=1796227139; darn=ietf.org;        h=content-type:cc:to:subject:message-id:date:from:mime-version:from         :to:cc:subject:date:message-id:reply-to:content-type;        bh=3OsujbX7H64adzLR4RdEOy9DSJuWY/YHClZ5ou7d++I=;        b=WCPHS8gdzEy29h+6JxHkAOWq2t08NIdI0MuMp7j+n2D5Us+l2mgXCeacYFRrab/cV/         9Ur172RtXztfXzloth9VkvEjic+l/HuVEqPqJh1BAQuahpudXdyOYIM4HPgm/0xyCmyM         Q5w863dH3hGoH8vL7iKRbbCi98D4zNxmMRS7GbgvGzGGLMqYEf4pS7yJrvM3WKz77mtN         r3Xif1+wwMTo1G895XTUcaDlweL346qaYF3vnuSHufpGCLBH6MDugpd7K35ssHTEr86l         TPlrqZ+QxXIohKB/JDWVZAkMpP+N9h91ligizSckkTncQXy1XTANxN7Zmz38pLb6ttfr         bhDw==<br />
+      
+        X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;        d=1e100.net; s=20260707; t=1795622339; x=1796227139;        h=content-type:cc:to:subject:message-id:date:from:mime-version         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id         :reply-to:content-type;        bh=3OsujbX7H64adzLR4RdEOy9DSJuWY/YHClZ5ou7d++I=;        b=nka0W5efVf0PPNK6me92UKHt6nYNP7kPVz6+5Wot5g+8HEmjphDIaPKpzTQTTj5kEx         1r+1siQT8ncNoMd0vyjpiq38wGjyWRU0PZBIPGl13fk/bibJr4F7JAF/xOJGN856JFPh         ETuZCn/l4CdbAVn6bw91o/JBRKOSVTkQMrdRvXmnJ8wEJTpcNy3Lg+SWITSEg24A9Xsx         IzjpynFXAZPI7ox9Ep/D4t2WFdDecp6GEzx/36anlE/v1QxZI8Q6aEUR2Bmn0wH5TYdi         23FKL7ZhNUrVNL89tEB24ZAZktp0JiUGjpDkhhwMU5jwc+xKnAMpihVmA3JUdxZMd8n+         qLOQ==<br />
+      
+        X-Gm-Message-State: APuU4Z83vdq6p2RDQvOcFyenAZ9wfjQF9S8pZF23bocBQJHTJRzOfMqw	Z7bA9+nEUdF/zW4moUNO6s3KI4NYFVf2OtiC0b5mDMk3po0iXVmWdJfY1ZlsLeVtYZwhrex5Hbe	QwWdM1Fu0aBt4j0T+fNoXCGuNnNh6ig4pbzCLV61UP8tY/8Z5wrf3zg==<br />
+      
+        X-Gm-Gg: AZFdTZe48NH1BkMUsBA+CZ5ci1t0i8tc/4ddjD9JVeHRK0/rvUDVY/C4/Z3NvQnENQz	TSs5eYxGPT7RFDfKvIqCzIZScHbDHyKd0CBe3B77IHGFxIaDWWqVn46RjJjULc7qrzva1sAdeqx	MduwGRZoMiY2XV78y4TTFJzRIBBS87FVz7fqJPMEI1oEcu/meiQInMuxrQhmV4e50s+Tpp/O/gW	9pAJlCOVi0hs/FGNF1PHnF3azhdGur7HMXLpy9JADry31JmzTjcIy7eD4nYWIXy0N1YuomAK8HB	g5wU43Vb/AaVksjClCos5fB7hpRXMAlgsu1uj0bsfaA1d2QsJa2lzECKWmb1hRGvfCJ5mbnXinc	VX563PgRfRnVPO3a2lwCD+8ZzEgpBESxjHyjYHKMw31oDDsjnUmzXV9dqWTPiEq5Tstk/3eXgN4	oBf4TF17m4CV/AS/TJhmW0Zv7L6vFNOpGeKzhMZW8=<br />
+      
+        X-Received: by 2002:a05:6a00:f86:b0:8b5:a10a:a3d8 with SMTP id d2e1a72fcca58-8c87d0254d5mr17290456b3a.53.1795622338601; Wed, 25 Nov 2026 07:58:58 -0800 (PST)<br />
+      
+        Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; Wed, 25 Nov 2026 09:58:58 -0600<br />
+      
+        MIME-Version: 1.0<br />
+      
+        From: andrii@radiolaria.dev<br />
+      
+        Date: Wed, 25 Nov 2026 09:58:58 -0600<br />
+      
+        X-Gm-Features: Aa3M54ozTRktsOVSazGA0cE-dz9HiAPOjS73-DoqNXmzbgVBBnJ8oAL_Rf7vGpE<br />
+      
+        Message-ID: &lt;CAAAbzo_73Cf5L1mB-RXKBs69mEPHoFpZsJh3D4T=DWWW03-NeA@mail.gmail.com&gt;<br />
+      
+        To: agent2agent@ietf.org<br />
+      
+        Content-Type: text/plain; charset=&quot;UTF-8&quot;<br />
+      
+        X-Spamd-Bar: --------<br />
+      
+        Message-ID-Hash: 6D5E5S7QUIP76U2IZ3NOFQ6OS5O4UFKI<br />
+      
+        X-Message-ID-Hash: 6D5E5S7QUIP76U2IZ3NOFQ6OS5O4UFKI<br />
+      
+        X-MailFrom: andrii@radiolaria.dev<br />
+      
+        X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop; banned-address; emergency; member-moderation; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header<br />
+      
+        CC: bluedognull@gmail.com<br />
+      
+        X-Mailman-Version: 3.3.10<br />
+      
+        Precedence: list<br />
+      
+        Subject: [agent2agent] C-009: fresh authorization after a rejected, started, or completed attempt<br />
+      
+        List-Id: Standardization of AI Agent Communications &lt;agent2agent.ietf.org&gt;<br />
+      
+        Archived-At: &lt;https://mailarchive.ietf.org/arch/msg/agent2agent/YzWTDO6Cn1EbjFeAnXvIVrvx3KI&gt;<br />
+      
+        List-Archive: &lt;https://mailarchive.ietf.org/arch/browse/agent2agent&gt;<br />
+      
+        List-Help: &lt;mailto:agent2agent-request@ietf.org?subject=help&gt;<br />
+      
+        List-Owner: &lt;mailto:agent2agent-owner@ietf.org&gt;<br />
+      
+        List-Post: &lt;mailto:agent2agent@ietf.org&gt;<br />
+      
+        List-Subscribe: &lt;mailto:agent2agent-join@ietf.org&gt;<br />
+      
+        List-Unsubscribe: &lt;mailto:agent2agent-leave@ietf.org&gt;<br />
+      
+      </p>
+    </div>
+    <div class="msg-payload">
+      
+          <pre class="wordwrap">Hi Songbo,
+
+Section 33 of principal-binding-09 asks for C-009 vectors covering
+reservations, retries, partial effects, and terminal reporting [1]. We
+have an existing executable reference for a narrow part of that
+question: what a new authorization may do when the same logical
+operation already has a history.
+
+I also reran the AAE receiver revision used in Section 32, 08f41146
+[2], on 25 November 2026: 100 tests passed, with 2 external-vector
+tests skipped. A separate local ASGI probe used the published test
+keys, a fixed verifier clock, an injected skill counter, and a fresh
+single-use G2 credential and challenge for identical request content:
+
+- G1 rejected before skill entry; G2 completed: one skill invocation in total.
+- G1 entered the skill, incremented the local counter, then raised
+SkillFailed; G2 completed: two invocations in total. Reusing G1 with a
+fresh challenge was rejected at the single-use check. GetTask
+confirmed that G1&#x27;s original record remained unchanged.
+
+This is a task/credential scope observation. The second branch is
+FAILED, not an UNKNOWN outcome. Identical request bytes do not
+establish whether the application intended one purchase or two, and
+the result does not establish an AAE protocol violation. That identity
+and its history need an explicit owner in a profile that claims to
+prevent repeating one logical effect.
+
+Our Radiolaria reference, frozen at cf4840cf, distinguishes three
+continuations under an owner-established logical operation identity:
+
+1. The predecessor has not started. A separately authorized
+supersession transfers the reservation to the successor, keeping it
+RESERVED. The predecessor packet becomes SUPERSEDED; the successor
+actually executes once [3].
+2. The predecessor started but its outcome is uncertain.
+UNCERTAIN_CLOSED survives a fresh authorized successor for the same
+key; neither retry nor successor genesis reopens it [4].
+3. The predecessor is CONSUMED. A fresh authorized successor,
+including a different packet encoding, cannot reopen that operation
+[5].
+
+The three existing test functions were rerun on 25 November 2026: four
+test instances, including both uncertain-outcome variants in [4],
+passed. These are finite, in-process controls with mock effects. They
+establish the stated transitions; they do not establish crash recovery
+or A2A wire interoperability.
+
+Would it be useful to make a C-009 mapping name the operation-identity
+owner, authoritative attempt-history source, whether execution started
+before the failure, retained reservation/disposition, and observed
+executor-start count? Current authorization and eligibility to start
+that same logical effect would remain separate results. The successful
+RESERVED transfer supplies the positive control alongside the
+closed-key cases.
+
+Regards,
+Andrii Akhtanin
+Radiolaria
+
+[1] <a href="https://datatracker.ietf.org/doc/html/draft-bu-agentproto-security-principal-binding-09#section-33" rel="nofollow">https://datatracker.ietf.org/doc/html/draft-bu-agentproto-security-principal-binding-09#section-33</a>
+[2] <a href="https://github.com/MoltyCel/aae-a2a-extension/tree/08f41146ac0d24d0d3e6212256fd9f3f58079adb" rel="nofollow">https://github.com/MoltyCel/aae-a2a-extension/tree/08f41146ac0d24d0d3e6212256fd9f3f58079adb</a>
+[3] <a href="https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L208" rel="nofollow">https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L208</a>
+[4] <a href="https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L910" rel="nofollow">https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L910</a>
+[5] <a href="https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L819" rel="nofollow">https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L819</a>
+</pre>
+
+      
+    </div>
+    <div>
+      
+    </div>
+</div> <!-- msg-body -->
+
+
+
+
+            <div id="message-thread">
+
+        
+<ul class="thread-snippet">
+
+    <li class="depth-1 current-msg"><a href="/arch/msg/agent2agent/YzWTDO6Cn1EbjFeAnXvIVrvx3KI/">[agent2agent] C-009: fresh authorization after a …</a>&nbsp;&nbsp;andrii</li>
+
+    <li class="depth-2"><a href="/arch/msg/agent2agent/Wpts-Zg0c0jKzc7GcTW5nUNg7uQ/">[agent2agent] Re: C-009: fresh authorization afte…</a>&nbsp;&nbsp;Songbo Bu</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/3oLUaPn3ChZdD2wfntwEajDBkyw/">[agent2agent] Re: C-009: fresh authorization afte…</a>&nbsp;&nbsp;andrii</li>
+
+    <li class="depth-1"><a href="/arch/msg/agent2agent/KarO1V7rZMZg8EN_VmzLasHAIK4/">[agent2agent] Re: C-009: fresh authorization afte…</a>&nbsp;&nbsp;Lars Kersten Kroehl</li>
+
+</ul>
+
+
+      </div> <!-- message-thread -->
+
+
+      <div class="d-flex justify-content-center">
+        <ul id="navigation" class="list-inline">
+          <li class="list-inline-item">
+            <a id="toggle-nav" class="toggle js-off" href="#">Hide Navigation Bar</a>
+          </li>
+          
+        </ul>
+      </div>
+          
+    </div> <!-- msg-detail -->
+
+    <div class="msg-aside col-md-4"></div>
+</div> <!-- row -->
+
+    <div class="btn-toolbar msg-detail-toolbar" role="toolbar" aria-label="...">
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/hkr9bzZ-jbUSQKn2WNlkMAv1J0I/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Date</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/KarO1V7rZMZg8EN_VmzLasHAIK4/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/hkr9bzZ-jbUSQKn2WNlkMAv1J0I/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Thread</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/Wpts-Zg0c0jKzc7GcTW5nUNg7uQ/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    
+</div>
+
+
+
+    <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-bottom" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-bottom">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/hkr9bzZ-jbUSQKn2WNlkMAv1J0I/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=YzWTDO6Cn1EbjFeAnXvIVrvx3KI">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/KarO1V7rZMZg8EN_VmzLasHAIK4/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/hkr9bzZ-jbUSQKn2WNlkMAv1J0I/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=YzWTDO6Cn1EbjFeAnXvIVrvx3KI">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/Wpts-Zg0c0jKzc7GcTW5nUNg7uQ/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+
+</div>
+
+
+    </div>
+    <!-- END Content -->
+
+
+    
+  
+    
+  <div class="footer bg-body scrolling">
+      <p class="small text-center">v2.46.0 | <a href="https://github.com/ietf-tools/mailarch/issues">Report a Bug</a> | <a href="mailto:tools-help@ietf.org">By Email</a> | <a href="https://status.ietf.org">System Status</a></p>
+  </div>
+
+  
+
+
+</div> <!-- END Container -->
+
+
+
+<script src="https://static.ietf.org/mailarchive/2.46.0/jquery/js/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
+<script src="https://static.ietf.org/mailarchive/2.46.0/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/base.js"></script>
+
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/detail.js"></script>
+
+
+<!-- debug_toolbar_here -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64a7204ff3acce6',t:'MTc5NjM4MzQ3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64a7204ff3acce6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

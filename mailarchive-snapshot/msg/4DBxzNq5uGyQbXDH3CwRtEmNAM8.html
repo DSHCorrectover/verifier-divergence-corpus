@@ -1,0 +1,597 @@
+<!DOCTYPE html> 
+<html data-bs-theme="auto" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search IETF mail list archives">
+    <title>[agent2agent] Re: Recovery Admission: who establishes the prior-attempt history?</title>
+
+    
+
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/fontawesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/bootstrap_custom.css">
+    <link rel="stylesheet" type="text/css" href="https://static.ietf.org/mailarchive/2.46.0/mlarchive/css/styles.css">
+
+    <script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/bs-theme.js"></script>
+
+    
+
+    
+
+</head>
+
+<body>
+
+<!-- Container -->
+<div id="container">
+
+    <header class="navbar navbar-expand-md navbar-dark fixed-top px-3 py-0">
+        <div class="container-fluid">
+            <a class="navbar-brand p-0" href="/">
+                <img alt="IETF Logo" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/images/ietflogo-small-transparent.png">
+                <span class="navbar-text d-none d-md-inline-block">
+                
+                Mail Archive
+                
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            
+            <div id="navbar-main" class="navbar-header collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://www.ietf.org/search/">Search www.ietf.org</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline">
+                        <a class="nav-link" href="https://datatracker.ietf.org">Search Datatracker</a>
+                    </li>
+		            <li class="nav-item d-none d-lg-inline navbar-text pipe"></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbar-help" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Help</a>
+                        <div class="dropdown-menu" aria-labelledby="navbar-help">
+                            <a class="dropdown-item" href="/arch/help/">Search Syntax</a>
+                            <a class="dropdown-item" href="/docs/api-reference/">API Reference</a>
+                        </div>
+                    </li>
+
+                    
+                    
+                    
+                    
+                    
+                    <li class="nav-item dropdown me-2">
+                        <a id="nav-settings-anchor" class="nav-link dropdown-toggle" href="#" id="navbar-settings" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Settings</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbar-settings">
+                            <li><a id="toggle-static" class="dropdown-item" href="#">Turn Static Mode On</a></li>
+                        </ul>
+                    </li>
+                    
+
+                    
+                    <li class="nav-item">
+                        
+                            <a class="nav-link" href="/oidc/authenticate/" rel="nofollow">Sign in</a>
+                        
+                    </li>
+                    
+                </ul>
+            </div> <!-- navbar-header -->
+            
+        </div> <!-- container-fluid -->
+    </header>
+
+            <!-- 
+            <noscript>
+                <p class="navbar-text"><small>Enable Javascript for full functionality.</small></p>
+            </noscript>
+            -->
+
+        <!-- Django Messages -->
+        
+
+
+    <!-- Content -->
+    <div id="content">
+        
+
+<div class="container-fluid">
+
+  <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-top" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-top">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/SQqZdNiImc0pma2F3pA_1rxt504/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=4DBxzNq5uGyQbXDH3CwRtEmNAM8">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/SQqZdNiImc0pma2F3pA_1rxt504/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=4DBxzNq5uGyQbXDH3CwRtEmNAM8">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+  
+  <div class="row">
+
+    <div class="msg-detail col-md-8 pt-3" data-static-date-index-url="/arch/browse/static/agent2agent/2026-12/#4DBxzNq5uGyQbXDH3CwRtEmNAM8" data-static-thread-index-url="/arch/browse/static/agent2agent/thread/2026-11/#4DBxzNq5uGyQbXDH3CwRtEmNAM8" data-date-index-url="/arch/browse/agent2agent/?index=4DBxzNq5uGyQbXDH3CwRtEmNAM8" data-thread-index-url="/arch/browse/agent2agent/?gbt=1&amp;index=4DBxzNq5uGyQbXDH3CwRtEmNAM8">
+      
+      <div id="msg-body" data-message-url="https://mailarchive.ietf.org/arch/msg/agent2agent/4DBxzNq5uGyQbXDH3CwRtEmNAM8/">
+    
+    <div id="message-links">
+      
+        <a href="mailto:agent2agent@ietf.org?subject=Re: [agent2agent] Re: Recovery Admission: who establishes the prior-attempt history?" class="reply-link" title="Reply"><i class="fas fa-reply fa-lg"></i></a>
+      
+      
+        <a href="/arch/msg/agent2agent/4DBxzNq5uGyQbXDH3CwRtEmNAM8/download/" class="download-link" rel="nofollow" title="Message Download"><i class="fa fa-download fa-lg"></i></a>
+      
+      
+        <a href="https://mailarchive.ietf.org/arch/msg/agent2agent/4DBxzNq5uGyQbXDH3CwRtEmNAM8/" class="detail-link" title="Message Detail"><i class="fa fa-link fa-lg"></i></a>
+      
+    </div>
+    
+    <h3>[agent2agent] Re: Recovery Admission: who establishes the prior-attempt history?</h3>
+    <p id="msg-info" class="msg-header">
+      <span id="msg-from" class="pipe">Brennan Zambo &lt;brennanzambo@yahoo.com&gt;</span>
+      <span id="msg-date" class="pipe">Wed, 02 December  2026 10:35 UTC</span>
+    </p>
+    <div id="msg-header" class="msg-header">
+      <p>
+      
+        Authentication-Results: mx.ietf.org; dkim2=none<br />
+      
+        Received: from sonic301-2.consmr.mail.bf2.yahoo.com (sonic301-2.consmr.mail.bf2.yahoo.com [74.6.129.41])	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)	(No client certificate requested)	by mx.ietf.org (Postfix) with ESMTPS id 1730A46	for &lt;agent2agent@ietf.org&gt;; Wed, 02 Dec 2026 10:35:27 +0000 (UTC)<br />
+      
+        Authentication-Results: mx.ietf.org;	dkim=pass header.d=yahoo.com header.s=s2048 header.b=lSWjUM7t;	spf=pass (mx.ietf.org: domain of brennanzambo@yahoo.com designates 74.6.129.41 as permitted sender) smtp.mailfrom=brennanzambo@yahoo.com;	dmarc=pass (policy=reject) header.from=yahoo.com<br />
+      
+        DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796207720; bh=K42i/XnB/obnstAdXDvrT6LpZyDzL3/V+x8xqKaQjLc=; h=Date:From:To:Cc:In-Reply-To:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=lSWjUM7tnheksIjRF12fstRiVlJv/vF94jHM92grdAyK6uyXKEaVFMz8/MIPxA9jlWazyk5SjLk6SILAVbZvqe/EMIF5gDFF8lMDZI9CpwkWM7GKhws0WPoRUWY0JAJxN+HH6hU0y0JWgDL9RkjTL/s0mymVQtdLl9tIbSUd29hvsbZ0DmWIsQa+Y2d2WZoT5xTxIFvfOshNNs0QIbADJVZqRICU1ObPxfmFHzVN7D9a4TkVX3O4LsEbwPm6H/m7wZYK57BrW6uG+tMH0auW/s49y4BZeSsFDERg5Oi2diGoeM/dMNOXsxHk8tFLbsPD2qkygnreAQaVEwsiQKapyA==<br />
+      
+        X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796207720; bh=/vkT9l9hA47AkuJmipHyrVosf1sR3UrPZWqBf1zQpt3=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=mMWjv57VEJKsO46u0hiZXkX5IoSU88UKMWPQtO2k1A3DFQvBHJIc59ssbr+W/plTuwFzLGLIYvpVpnqnLgwvW0Cm0zHyKt0IsubLe7gL+SqqyMNila+9N86MjVVYBpDRZauT9kDVTzNWekpPbLTjI6IpNHYpnZgk1o9FNwaqNk1DEy/Dgv+jBo1PS29iO4udTbzsmhrYo/zeSnQApJcTlD2CgUR8GaUejlL11454wN6dEUrD4jzFWgJswwbTDGZDxLC2iu2/42E6DPHbuidRgpLLyvmKIny5Qt7A2RFxgwgUj5Ufrer5QELoiPngSNOxSYHFReuUQIj13ENF6qp7yg==<br />
+      
+        X-YMail-OSG: z1vwL3gVM1nUG.jnZ2pNaGPJm5085o5gPXVqT.9neIaycjkrp_7gQfCqeQCgn7q ..1p6781JUW9FNteeeqfiSYQyaRCqOscS2KnC2uthET66DYrTKfXmHz.y_rc3RnMUGlDiCVpkfw. AtrYp6OQ5imrvMGJ_B4y2hsHta53TOSUOBvPuOI9vxdWDPV.zYOtdjgKQyIUT7qNEDmEE4PNB2fx R.7kig8VXx_U1HUXBNksugRQ5wGz6MyGE3p3kKQgI3.URN4GdiKvQ950oW1ZEdd.A8a6oF3jPz7_ 9DRJ0lnKhFkLCP04987n2Eq0XM922HP8zHV2mdGIrjVEvRSL5IUrmTOMAItOY8CqoYHKyeW_cwBF t6fh6izcd1PkgYb_8j8V3Xd1.Q359ibHB53C2K0isUQF0Bwis5LTadKnFaOxr0omet4j383kc.dt uyEBglyAZGQMZkXIrpH2LR1zwLSWbHEkanZOaqEVvOU8cwPmqpVFSEAVPfBIt2G77C14mrvxu1pN 1uQIDXeNLLmH84P1aVLashTqQVItEAJzycx_UzAzcng6XHc8W94uEwCDNwUurAQ9Y02ilsN5957g ldjcRd0B8ezZMutVIWK_j1u_6OwJDoh4b0fG.YMEn0dEvEJfV1PFEb9SVz_8BH0wBvnSgxi5xKpS .SCkL.9Ibe13N9XUaWY0ODDKt6hktrUSsdHZdRDUow.D0dJCsHkm7zZuacqG0vilLbKO2v4VS.CI BZwKr_cGyhzumlLvx0_AoyDRRewgNGZipRsaPcrhycGGzKNTLGJg74A23rX3oQlBZsA07rSx08tt PopHYtwMqONb2kO0IOx7U2PuRI9aA9UAnI2W1E67jYFhEvkdqX9GhKgf6uC8rUlYONgyAM.Jj0ss TDUblRTIaFHXoIz9hibqT.uxIh7exrMOKSmz6RybVGqCtp9qb6nvzM4aY57a7oYHg24QaAidIp0P iObXprH7iy_f03nMpsBzl9FROjNL9VB2jhep32fGwMxBW3JRb5BTtw9cZheiKQAMBlPA2rpKbDwx r.1pl7VGddLx2vLJEHZPeaD0zT142umwP0lF8zXkCeradpgzRD.Ovjmkbk5RCq8YPnzGQUjMP.fQ P8PLVACfg60QhtLRMknpV5p0ZVY6uKijmPU3L42MLc.zPMfsKnpRtFeN.pxVS7Br.AI2eY6ojAJ8 AyvN6vzadcSYTbuPo6EP2VEUVOIctMLyl3Iik1UC.xc1VGIfFinFxbgocVsas6BxX0FRfeMz_CB1 DbkyFqBLXFbiZPjyJ9ajiZj_lUd0a1swP9vw1JAcITYy.4FaIviYuKNw_JpCZjByCIVQt.deTViX 9zTY5GwSXyQN0vDYcjsYkKpvnPoa3l7HEbXbcLGNy9dYFZ49RieC0rXPYL5w0QY..X7vL0Q4nNKk Jz0doW.puS2YksMyC2c3y5mBA.xd38jqhtxbfl8JPGJPegjPyF4L0nRv0ljDfdsDo0l3oJX5C.5J 4JElXjMQEAAHONgOQfMMfGv1jAx4NroAZFMWX7.S4j2rIiaqAaWyPWEA.54B8qcZ9ARb4FdUdsac cCxWgQBVXBU1QtiIbuM0GzBQDE7GoVmCei5mcDWeyNhwxyL9YKMsWRNs3PSzAstr4_ViDMGAhKY1 KvSnIOpXCGmiqZalXtialiKIqzRpc9wUa0SDcYZY3xH5iwuUSAZTgHYiACwbW1BPyeNxzUrXPtqK MAj_nZPBhv5ufZ5PGVhy0R8.uwrwUgZrjh88Sr8QfvPWGT07b.rzhpT0rPDehjKaRvxM4V1zDHBM zyXmj0gqx63p31IeZsk4dl2d46fyBcSIjQWalO9TWQNbMl_lpewro8MNPsg_SPskHX9IrscPIXge 3IInYH2abNZZYtBmElAfPYXD9VsZwWg1MhGi9.KpEZ8gQaNeth9smuYsYF5QlLmNwzYZ554Dpu0R dE31K.cbihaSS5hngpDl9UUCOOcmL3fe8eBaz4Ga3AqvJ5SUvNlZY9fUzkQR1SxCMPzzfPtXnVwc Jj3riRUBWkiVzKTW1JpheeOne4iAGrwkRRAyQQ3HL3_KbkmFvl62rNJZC9OOhjVtm6r3XEgmkeW5 fGdoDekQlnxWTpAqdCUyu3cA6Ns6Eg2tf4OAJWsYlA9fFlAfSszjYM5WACR84xXH.xO1llBtB3nv uAF5Hb2HRSmwr9FQknNjJuxmx2pDTl.Towx8HPEm7M2tcnhVNJwELuwSJ3RdDejvhp_qYg3rKeB4 xAJV0BURFotrNq1N9FWMHB9wDC3eD6.ZxF.qwJ3DTxaHZCsq2I_xHv5Zxm.OEmKQZdku6zWc_Imw qaU56b3utXi8fYQ9oX4CJYVJC9upOwQw1nVKGE.1SWbRPy6kHm6RmHS9GywmV16w4OYTZeyAL<br />
+      
+        X-Sonic-MF: &lt;brennanzambo@yahoo.com&gt;<br />
+      
+        X-Sonic-ID: 9b48182a-5154-4bef-9557-864cef64e3cf<br />
+      
+        Received: from sonic.gate.mail.ne1.yahoo.com by sonic301.consmr.mail.bf2.yahoo.com with HTTP; Wed, 2 Dec 2026 10:35:20 +0000<br />
+      
+        Date: Wed, 02 Dec 2026 10:35:11 +0000<br />
+      
+        From: Brennan Zambo &lt;brennanzambo@yahoo.com&gt;<br />
+      
+        To: Andrii Akhtanin &lt;andrii@radiolaria.dev&gt;<br />
+      
+        Message-ID: &lt;1611137527.1765161.1796207711961@mail.yahoo.com&gt;<br />
+      
+        In-Reply-To: &lt;CAAAbzo8P__ThpjhY8h6rqmAhXBjjoLbmFk0-VWPXxDOjnEsFxA@mail.gmail.com&gt;<br />
+      
+        References: &lt;CAAAbzo9kdFsNVRD9Y1+=nA9SXrGdo0NBnpgCEEeN10qtoHYxEg@mail.gmail.com&gt; &lt;2088506246.1763995.1796201062160@mail.yahoo.com&gt; &lt;CAAAbzo8P__ThpjhY8h6rqmAhXBjjoLbmFk0-VWPXxDOjnEsFxA@mail.gmail.com&gt;<br />
+      
+        MIME-Version: 1.0<br />
+      
+        Content-Type: multipart/alternative; boundary=&quot;----=_Part_1765160_917796546.1796207711958&quot;<br />
+      
+        X-Mailer: WebService/1.1.27100 YahooMailIosMobile<br />
+      
+        X-Spamd-Bar: ---------<br />
+      
+        X-DKIM2-Arrival: none<br />
+      
+        Message-ID-Hash: 3P6GJC5HGU4L3FKCNW64MCF3G2RR4YK3<br />
+      
+        X-Message-ID-Hash: 3P6GJC5HGU4L3FKCNW64MCF3G2RR4YK3<br />
+      
+        X-MailFrom: brennanzambo@yahoo.com<br />
+      
+        X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop; banned-address; emergency; member-moderation; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header<br />
+      
+        Cc: agent2agent@ietf.org, wangguigui@correctover.com, jkintzele@jdieselny.com<br />
+      
+        X-Mailman-Version: 3.3.11b1<br />
+      
+        Precedence: list<br />
+      
+        X-Loop: agent2agent@ietf.org<br />
+      
+        Subject: [agent2agent] Re: Recovery Admission: who establishes the prior-attempt history?<br />
+      
+        List-Id: Standardization of AI Agent Communications &lt;agent2agent.ietf.org&gt;<br />
+      
+        Archived-At: &lt;https://mailarchive.ietf.org/arch/msg/agent2agent/4DBxzNq5uGyQbXDH3CwRtEmNAM8&gt;<br />
+      
+        List-Archive: &lt;https://mailarchive.ietf.org/arch/browse/agent2agent&gt;<br />
+      
+        List-Help: &lt;mailto:agent2agent-request@ietf.org?subject=help&gt;<br />
+      
+        List-Owner: &lt;mailto:agent2agent-owner@ietf.org&gt;<br />
+      
+        List-Post: &lt;mailto:agent2agent@ietf.org&gt;<br />
+      
+        List-Subscribe: &lt;mailto:agent2agent-join@ietf.org&gt;<br />
+      
+        List-Unsubscribe: &lt;mailto:agent2agent-leave@ietf.org&gt;<br />
+      
+      </p>
+    </div>
+    <div class="msg-payload">
+      
+          <pre class="wordwrap">Andrii,
+Here is the mapping, starting where you asked it to start: a completed operation.
+Your S03 control is the first row, and I read the test at your pinned commit before writing this, so the row rests on the code as well as your report. The legacy and native packets share one idempotency identity in the canonical projection and carry different packet identities. The first dispatch completes with outcome CONSUMED. The second, differently encoded request validates and receives a fresh root decision of ACCEPT, and its registration is then refused with consumed_key_permanently_closed, leaving the registry byte-identical. Authorization said yes; eligibility said no; the retained disposition is what separated them. What I did not read is a run log: the frozen status of the control and the recorded S03.NATIVE result are yours, and the mapping keeps them labeled that way.
+For each of the five fields, the AER-1 field or profile addition, the check, and what stays unestablished:
+1. Operation identity. A profile addition. The AER-1 core id (draft-26, Section 3) identifies the receipt, not the logical operation, and no core member names an operation across attempts and encodings. Your idempotency identity is the field; the profile has to define it and its binding rule. The Section 6 id_verdict (matched or resolved) establishes that a record is the record its receipt id names. It does not establish that two records are the same operation, and a params digest cannot do it either, as your 72 shared args_digest cases show.
+2. Authoritative record set. Carried by Section 9 and Section 7. Every receipt is retrievable at a stable public URL, the record there is not altered, and corrections are new receipts carrying supersedes. A job-shaped set is checked against its Section 7.3 chain commitment, published outside the chain: recompute the entry digests and links, then compare the final entry digest, the entry count, and the job id. What stays unestablished is which deployment&#x27;s set a consumer must trust. That is a deployment decision, stated as a profile field, never a verified property of the record.
+3. Completeness scope. A profile addition, under the same field name Justin uses. AER-1 has no core member declaring the scope inside which absence counts. What AER-1 supplies is the honest value outside a declared scope: absence of a record is never by itself evidence about an attempted call (Section 3), an id nobody compared is &quot;unverified&quot;, and a check nobody ran is &quot;not checked&quot; (Section 6). Completeness of a set not covered by a published commitment stays unestablished, and the authority behind a scope claim rests on separate grounds from the set&#x27;s integrity.
+4. Disposition. A profile addition, with record support. AER-1 issues a receipt for every call, including calls rejected before execution, and a rejection receipt records the attempt without recording it as a completed execution (Section 3). But AER-1 has no retained-disposition member that says this operation already completed. Your CONSUMED value is that member. It stays separate from the Section 6 layers (structural verdict, id_verdict, anchor outcomes), which describe a presented record, not an operation&#x27;s eligibility to run again. The disposition is established by whoever verifies the retained record before execution, from the record and its published chain commitment, not from the executor&#x27;s live self-report.
+5. Who verified it. Carried by the Section 6 report: the three layers side by side, each with its reason printed next to the rule. A bare outcome with no stated reason does not conform. The check is reproducible by anyone holding the record, which is the point: the disposition is established by re-running the check, not by trusting the checker. The verifier&#x27;s own trustworthiness stays unestablished, and the report claims only what the stored observation supports.
+On K. In the lost-response contract the caller supplies K before the attempt, and retrieval permission under K is separate from authorization to execute again. K binds to AER-1 receipt IDs as an index over attempts: one execution receipt for the committed attempt, one attempt receipt for each refused retry, all under the one operation identity. A retry with changed parameters is refused as a binding mismatch, and its record must not carry an input commitment that confirms against the original arguments. Recovery under K returns the original committed outcome, and digest equality is the evidence the lookup path was taken. Where the caller holds the receipt id, Section 9 resolution plus Section 6 recomputation carries that leg today. The K-only path, without the receipt id, is the leg the contract records as under test, and it is still unproven on our side. Two separately authorized purchases with identical parameters hold different K values, so identity comes from K, never from the parameters.
+On the vector IDs. The kit 1.6.1 corpus pins checks on records; it does not run runtime recovery scenarios, and I would rather name the gaps than stretch a pointer. There is no lost-response vector and no takeover vector in the kit. The recovery experiment&#x27;s fixture set is the contract itself, assertions A1 to A5 at the pinned commit. The nearest record-side vectors are these. For resolution by receipt id with digest agreement, the id-binding set: id-resolution-agreement, id-resolution-disagreement, id-expected-match, id-expected-mismatch, id-alone-unverified, id-absent. For the binding-mismatch leg: input-hash-mismatch and input-hash-key-order-20, against input-hash-multikey-20. For a history that must not silently shorten: v07-truncation-limit-prefix, which also pins the honest limit that a re-closed prefix verifies as a chain, plus commit-valid-1, commit-digest-mismatch, commit-count-mismatch, and commit-job-mismatch for the Section 7.3 commitment check. For takeover, the nearest pieces are the supersedes member, which carries record correction rather than transfer of an execution and has no dedicated vector, and the one-job chain rule (v07-splice-cross-job, commit-job-mismatch), which refuses cross-job splicing without pinning a legitimate transfer. Your pre-start reservation-transfer case stays your fixture, on your side.
+Radik&#x27;s checkout report I am treating exactly as you framed it: an application example, operator-recorded, with the original receipt bytes not included. Nothing in the mapping rests on it.
+The full mapping, with sources and the unestablished remainder for every field, is written down on our side and I can put it on a stable page if a citable copy helps the profile work. The three profile additions it names are operation identity, completeness scope, and disposition. If those land in your profile text, the second-reader offer stands for the recovery-admission vectors whenever you want it run.
+AER-1 corpus index, kit 1.6.1: <a href="https://zambo.dev/aer1/corpus/v1.6.1/index.json" rel="nofollow">https://zambo.dev/aer1/corpus/v1.6.1/index.json</a>
+
+Brennan <a href="http://Zambohttps://zambo.devhttps://github.com/zambodotdevhttps://gitlab.com/rambozambodotdev" rel="nofollow">Zambohttps://zambo.devhttps://github.com/zambodotdevhttps://gitlab.com/rambozambodotdev</a> Linkedin - Brennan Zambo
+
+
+On Wednesday, December 2, 2026, 5:08 AM, Andrii Akhtanin &lt;andrii@radiolaria.dev&gt; wrote:
+
+Hi Brennan, Justin, Guigui, and all,
+
+Yes, I would welcome that mapping. I suggest starting with a completed
+operation: a subsequent request for that same operation receives fresh
+authorization but remains ineligible for execution.
+
+Our frozen Radiolaria control gives a concrete first row [1]: one
+authorized execution request completes the operation; a differently
+encoded request for the same logical operation receives an accepted
+authorization decision, but its registration is refused because that
+operation has already completed. The rejected submission leaves the
+registry unchanged. These are single-Host, in-process controls with
+mock effects; our pre-start reservation-transfer case has that same
+boundary.
+
+Your lost-response contract already provides a useful starting point:
+the caller supplies K before the attempt, and permission to retrieve
+the outcome is separate from permission to execute again [2]. Please
+show how that pre-effect K and its scope bind to the AER-1 receipt IDs
+across attempts and recovery records. Two separately authorized
+purchases may have identical parameters but different operation
+identities.
+
+For each of your five fields in that first row, could you identify the
+AER-1 field or profile addition, its source, the check that
+establishes it, and what remains unestablished? A deployment trust
+decision can be explicit without being presented as a verified
+property of the record. As you noted, retained execution disposition
+should remain separate from structural, ID-binding and
+anchor-verification outcomes. Anchoring selected history and
+establishing its authority and completeness need separate grounds; the
+receiving executor still checks current eligibility before dispatch.
+
+Separately, outside this first mapping row, Radik&#x27;s published checkout
+report provides an application example [3]: after lost bank and
+kitchen replies, recovery retrieves the original confirmations without
+another debit or ticket. It is an operator-recorded single-host run
+with synthetic funds, rather than an AER-1 conformance run. The
+original receipt bytes are not included in that report.
+
+For the lost-response and takeover cases you mentioned, could you
+point to the vector IDs in kit 1.6.1, or the separately pinned fixture
+set you have in mind [4]? That would keep the receipt-format corpus
+and the recovery experiment tied to their actual evidence.
+
+A text mapping against these existing artifacts would give us a
+useful, reviewable next step.
+
+Best,
+Andrii Akhtanin (Radiolaria)
+
+[1] Frozen control:
+test_s03_both_encodings_positive_then_shared_consumed_key, result
+S03.NATIVE (legacy execution completed; subsequent native request
+refused at registration).
+<a href="https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L819" rel="nofollow">https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L819</a>
+[2] <a href="https://github.com/zambodotdev/lost-response-test-contract/blob/2dbd34e9999c716489ae8448e0e3c9d01ea9a278/CONTRACT.md" rel="nofollow">https://github.com/zambodotdev/lost-response-test-contract/blob/2dbd34e9999c716489ae8448e0e3c9d01ea9a278/CONTRACT.md</a>
+[3] <a href="https://gitlab.com/radiolaria/radik/-/blob/a4799cbcaa655546399844e84474626e0681407c/docs/public/evidence/checkout-privacy-hop1/README.md" rel="nofollow">https://gitlab.com/radiolaria/radik/-/blob/a4799cbcaa655546399844e84474626e0681407c/docs/public/evidence/checkout-privacy-hop1/README.md</a>
+[4] <a href="https://zambo.dev/aer1/corpus/v1.6.1/index.json" rel="nofollow">https://zambo.dev/aer1/corpus/v1.6.1/index.json</a>
+
+
+On Wed, 02 Dec 2026 08:44:22 +0000, Brennan Zambo
+&lt;brennanzambo@yahoo.com&gt; wrote:
+&gt; Andrii,
+&gt; Yes, the companion profile would be useful, and your closing split is the right one: current authorization reported separately from eligibility to start the same effect. An ALLOW on authorization says the principal may ask. It says nothing about whether this operation already ran. The profile is where that second question gets its own fields and its own owner.
+&gt; From the AER-1 side, your three questions answer like this.
+&gt; Who establishes the logical-operation identity? The record does. An AER-1 receipt carries its own id and the digests of what it covers, so the identity a recovery decision hangs on is read off the record, not reconstructed from the caller&#x27;s account of the call. Your params-only point is the counterexample that proves the need, and it is sitting in your own file: in the v3 vectors the same args_digest (27e4d87c...) covers different cases with identical params, so a digest of params alone cannot carry operation identity. Identity has to be a field of the record, bound at first execution.
+&gt; Which record set is authoritative? The retained disposition history, with its completeness scope stated on the record itself. Absence of an earlier attempt counts only inside a declared scope. Outside that scope the honest value is the one Justin&#x27;s unestablished list and our &quot;not checked&quot; outcome both name: not established. A profile that lets &quot;no record found&quot; silently mean &quot;never started&quot; would rebuild the failure this thread started with.
+&gt; Which verifier establishes the retained disposition before execution? Whoever verifies the record before the effect starts, working from the record and its published chain commitment, not from the executor&#x27;s live self-report. That is the same reason we require the commitment to live outside the chain: in the recovery case, the store reporting the disposition may be the thing in question.
+&gt; One honest limit from our side. AER-1 names the states and the record shape. It does not settle which deployment&#x27;s record set a given consumer must trust. That trust choice is a deployment decision, and it belongs in the profile you are proposing, stated as a field rather than assumed. You state plainly what the 25 November run does not establish; the profile should keep that habit.
+&gt; Concrete next step, if you want it: I can write down how an AER-1 record carries each field your profile names (operation identity, authoritative record set, completeness scope, disposition, who verified it), so the mapping is checkable instead of argued. And if a second reader on the recovery-admission vectors would help, I will read them and report where an AER-1 check lands on each case.
+&gt; AER-1 corpus: <a href="https://zambo.dev/aer1/corpus.json" rel="nofollow">https://zambo.dev/aer1/corpus.json</a>
+&gt;
+&gt; Brennan <a href="http://Zambohttps://zambo.devhttps://github.com/zambodotdevhttps://gitlab.com/rambozambodotdev" rel="nofollow">Zambohttps://zambo.devhttps://github.com/zambodotdevhttps://gitlab.com/rambozambodotdev</a> Linkedin - Brennan Zambo
+&gt;
+&gt;
+&gt; On Wednesday, December 2, 2026, 3:32 AM, <a href="mailto:andrii@radiolaria.dev">andrii@radiolaria.dev</a> wrote:
+&gt;
+&gt; Hi Guigui, all,
+&gt;
+&gt; A buyer&#x27;s agent gets fresh permission to continue a purchase after a
+&gt; handoff. Before it starts, somebody still has to establish whether the
+&gt; predecessor never started, started with an unknown outcome, or
+&gt; completed. Could we make that history input explicit in a recovery
+&gt; profile around RA3-0019 [1]?
+&gt;
+&gt; Your ECR already has already_executed and binding_covers_recovery [2];
+&gt; the byte-level original also checks prior_failed_decision_hashes. Its
+&gt; README explicitly notes the params-only digest boundary [3]. Equal
+&gt; parameter digests cannot by themselves distinguish a retry from
+&gt; another legitimate purchase with the same amount and payee.
+&gt;
+&gt; The question is how the consumer obtains the verified history inputs:
+&gt; who establishes the logical-operation identity, which record set is
+&gt; authoritative for its attempts, and which verifier establishes the
+&gt; retained disposition before execution? If absence of an earlier
+&gt; attempt is used, the record set&#x27;s completeness scope matters too.
+&gt;
+&gt; Radiolaria&#x27;s runtime makes execution depend on both the owning
+&gt; authority&#x27;s decision and retained operation history. Its existing
+&gt; controls distinguish three cases [4]:
+&gt;
+&gt; - Before execution starts, a separately authorized successor takes
+&gt; over the reservation and completes the work; the predecessor cannot
+&gt; start.
+&gt; - After an attempt starts with an uncertain outcome, fresh
+&gt; authorization does not reopen that same logical operation.
+&gt; - After completion, a freshly authorized execution request does not
+&gt; make the same operation eligible again.
+&gt;
+&gt; The 25 November run passed four in-process test instances with mock
+&gt; effects, including both uncertain-outcome variants. These establish
+&gt; the stated transitions; they do not establish process-crash recovery
+&gt; or an ECR wire adapter.
+&gt;
+&gt; Would a companion profile naming those owners, evidence sources and
+&gt; verification responsibilities be useful, with current authorization
+&gt; reported separately from eligibility to start the same effect?
+&gt;
+&gt; Best,
+&gt; Andrii Akhtanin (Radiolaria)
+&gt;
+&gt; [1] <a href="https://github.com/DSHCorrectover/correctover-recovery-admission/blob/c97854bc2ed2d555a133389cf634b728ef9166eb/recovery-admission-v3-vectors.json#L675" rel="nofollow">https://github.com/DSHCorrectover/correctover-recovery-admission/blob/c97854bc2ed2d555a133389cf634b728ef9166eb/recovery-admission-v3-vectors.json#L675</a>
+&gt; [2] <a href="https://github.com/DSHCorrectover/correctover-recovery-admission/blob/c97854bc2ed2d555a133389cf634b728ef9166eb/ecr/verify-binding.py#L29" rel="nofollow">https://github.com/DSHCorrectover/correctover-recovery-admission/blob/c97854bc2ed2d555a133389cf634b728ef9166eb/ecr/verify-binding.py#L29</a>
+&gt; [3] <a href="https://github.com/DSHCorrectover/correctover-recovery-admission/blob/daf5eb05995fcb62abc2b70c72a1593c9e615978/ecr/d1-original/README.md#L126" rel="nofollow">https://github.com/DSHCorrectover/correctover-recovery-admission/blob/daf5eb05995fcb62abc2b70c72a1593c9e615978/ecr/d1-original/README.md#L126</a>
+&gt; [4] <a href="https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py" rel="nofollow">https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py</a>
+&gt; _______________________________________________
+&gt; agent2agent mailing list -- <a href="mailto:agent2agent@ietf.org">agent2agent@ietf.org</a>
+&gt; To unsubscribe send an email to <a href="mailto:agent2agent-leave@ietf.org">agent2agent-leave@ietf.org</a>
+
+
+
+</pre>
+
+      
+    </div>
+    <div>
+      
+    </div>
+</div> <!-- msg-body -->
+
+
+
+
+            <div id="message-thread">
+
+        
+<ul class="thread-snippet">
+
+    <li class="depth-0"><a href="/arch/msg/agent2agent/wlxd7I-2k42I1YDdtokfqW7WRbg/">[agent2agent] Recovery Admission: who establishes…</a>&nbsp;&nbsp;andrii</li>
+
+    <li class="depth-1"><a href="/arch/msg/agent2agent/zCJlnLE7i3qEv9a2iiAj56ox3tQ/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Justin Kintzele</li>
+
+    <li class="depth-2"><a href="/arch/msg/agent2agent/Q6XbTdItMy8PGNGyfLcXS8o21cM/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Justin Kintzele</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/ysQOkJdFJsaQutqa4T4rtQhXKks/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Guigui Wang</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/oCglIheJJQV_hVWFLprbm1pmYek/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-3"><a href="/arch/msg/agent2agent/e33COdVaSYSznqjZu9_U09xQjN0/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Andrii Akhtanin</li>
+
+    <li class="depth-4"><a href="/arch/msg/agent2agent/yxFcX6PruExTg2Q3BM4FXZ20PKI/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Justin Kintzele</li>
+
+    <li class="depth-5"><a href="/arch/msg/agent2agent/YbnJubE3X7NeKsmrT5xfLP-q4sg/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/rc3yopTpT8V-bhAiNjIotSl4OwE/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Justin Kintzele</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/35-focyxPjGosKNvhKgcMLxbnSU/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/TsedfOxbsKYJTzRmv_OBM72dFzI/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;andrii</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/VfwCDim8sbxhC_3YrcnM6dPO0NE/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;andrii</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/B-P5evjxn5EK1NBfaEqZn60E46E/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-6"><a href="/arch/msg/agent2agent/ETqZX23bUABO-XUf_iXUuafUygY/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Guigui Wang</li>
+
+    <li class="depth-1"><a href="/arch/msg/agent2agent/14sJKO6-Gx0vRCggpXXB89i74p4/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-2"><a href="/arch/msg/agent2agent/SQqZdNiImc0pma2F3pA_1rxt504/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Andrii Akhtanin</li>
+
+    <li class="depth-3 current-msg"><a href="/arch/msg/agent2agent/4DBxzNq5uGyQbXDH3CwRtEmNAM8/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Brennan Zambo</li>
+
+    <li class="depth-4"><a href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/">[agent2agent] Re: Recovery Admission: who establi…</a>&nbsp;&nbsp;Guigui Wang</li>
+
+</ul>
+
+
+      </div> <!-- message-thread -->
+
+
+      <div class="d-flex justify-content-center">
+        <ul id="navigation" class="list-inline">
+          <li class="list-inline-item">
+            <a id="toggle-nav" class="toggle js-off" href="#">Hide Navigation Bar</a>
+          </li>
+          
+        </ul>
+      </div>
+          
+    </div> <!-- msg-detail -->
+
+    <div class="msg-aside col-md-4"></div>
+</div> <!-- row -->
+
+    <div class="btn-toolbar msg-detail-toolbar" role="toolbar" aria-label="...">
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/SQqZdNiImc0pma2F3pA_1rxt504/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Date</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="btn-group" role="group" aria-label="...">
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/SQqZdNiImc0pma2F3pA_1rxt504/">
+      
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </a>
+      <a class="btn btn-default" href="">Thread</a>
+      
+        <a class="btn btn-default" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/">
+      
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    
+</div>
+
+
+
+    <nav class="navbar navbar-expand-md navbar-light bg-body-tertiary rounded shadow-sm navbar-msg-detail my-2">
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#id-navbar-bottom" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse navbar-detail px-5" id="id-navbar-bottom">
+      <ul class="navbar-nav">
+        <li class="nav-item" title="Previous by date">
+          
+            <a class="nav-link previous-in-list" href="/arch/msg/agent2agent/SQqZdNiImc0pma2F3pA_1rxt504/" aria-label="previous in list">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Date Index">
+          <a class="nav-link date-index" href="/arch/browse/agent2agent/?index=4DBxzNq5uGyQbXDH3CwRtEmNAM8">Date</a>
+        </li>
+        <li class="nav-item" title="Next by date">
+          
+            <a class="nav-link next-in-list" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/" aria-label="next in list">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Previous in thread">
+          
+            <a class="nav-link previous-in-thread" href="/arch/msg/agent2agent/SQqZdNiImc0pma2F3pA_1rxt504/" aria-label="previous in thread">
+          
+            <span class="fa fa-chevron-left" aria-hidden="true"></span>
+            </a>
+        </li>
+        <li class="nav-item" title="Thread Index">
+          <a class="nav-link thread-index" href="/arch/browse/agent2agent/?gbt=1&amp;index=4DBxzNq5uGyQbXDH3CwRtEmNAM8">Thread</a>
+        </li>
+        <li class="nav-item" title="Next in thread">
+          
+            <a class="nav-link next-in-thread" href="/arch/msg/agent2agent/dhyZzGoNxC9Rsvm0Syk2pleF_ZU/" aria-label="next in thread">
+          
+            <span class="fa fa-chevron-right" aria-hidden="true"></span>
+            </a>
+        </li>
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+      </ul>
+    </div><!-- /.navbar-collapse -->
+</nav>
+
+
+</div>
+
+
+    </div>
+    <!-- END Content -->
+
+
+    
+  
+    
+  <div class="footer bg-body scrolling">
+      <p class="small text-center">v2.46.0 | <a href="https://github.com/ietf-tools/mailarch/issues">Report a Bug</a> | <a href="mailto:tools-help@ietf.org">By Email</a> | <a href="https://status.ietf.org">System Status</a></p>
+  </div>
+
+  
+
+
+</div> <!-- END Container -->
+
+
+
+<script src="https://static.ietf.org/mailarchive/2.46.0/jquery/js/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
+<script src="https://static.ietf.org/mailarchive/2.46.0/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/base.js"></script>
+
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/jquery.cookie/jquery.cookie.js"></script>
+<script type="text/javascript" src="https://static.ietf.org/mailarchive/2.46.0/mlarchive/js/detail.js"></script>
+
+
+<!-- debug_toolbar_here -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64a71f58c3cc285',t:'MTc5NjM4MzQ3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64a71f58c3cc285',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

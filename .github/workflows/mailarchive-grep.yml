@@ -12,6 +12,8 @@ jobs:
         run: |
           set -euo pipefail
           grep -il -E "radiolaria|akhtanin" mailarchive-snapshot/msg/*.html > mailarchive-snapshot/radiolaria-hits.txt || true
+          grep -l -E "KVnLE2xeg0doB4NfySv|yyY2fUyhcYvLtQxx" mailarchive-snapshot/msg/*.html > mailarchive-snapshot/andrii-msgid-hits.txt || true
+          cat mailarchive-snapshot/andrii-msgid-hits.txt || true
           for f in $(cat mailarchive-snapshot/radiolaria-hits.txt); do
             echo "== $f"
             grep -o -E "akhtanin@[^\"< ]*|Andrii[^<]{0,40}|date/DateTime[^>]{0,60}" "$f" | head -5 || true

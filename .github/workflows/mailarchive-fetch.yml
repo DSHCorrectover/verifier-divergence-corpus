@@ -1,0 +1,35 @@
+name: mailarchive-fetch
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "browse month filter (e.g. 2026-12) or search term"
+        default: "prior-attempt"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch mailarchive browse + search pages
+        run: |
+          set -euo pipefail
+          mkdir -p mailarchive-snapshot
+          Q="${{ github.event.inputs.query || 'prior-attempt' }}"
+          curl -fsSL -A "corpus-tpv-anchor/1.0 (contact: wangguigui@correctover.com)" \
+            "https://mailarchive.ietf.org/arch/browse/agent2agent/?href-date=2026-12" -o mailarchive-snapshot/browse-2026-12.html || echo "browse fetch failed" > mailarchive-snapshot/browse-2026-12.html
+          curl -fsSL -A "corpus-tpv-anchor/1.0 (contact: wangguigui@correctover.com)" \
+            "https://mailarchive.ietf.org/arch/search/?q=${Q}%20radiolaria&f=list%3Aagent2agent" -o mailarchive-snapshot/search-radiolaria.html || echo "search fetch failed" > mailarchive-snapshot/search-radiolaria.html
+          curl -fsSL -A "corpus-tpv-anchor/1.0 (contact: wangguigui@correctover.com)" \
+            "https://mailarchive.ietf.org/arch/search/?q=%22prior-attempt%20history%22&f=list%3Aagent2agent" -o mailarchive-snapshot/search-priorattemp.html || echo "search fetch failed" > mailarchive-snapshot/search-priorattemp.html
+          test -s mailarchive-snapshot/browse-2026-12.html
+          test -s mailarchive-snapshot/search-radiolaria.html
+          grep -o 'arch/msg/agent2agent/[A-Za-z0-9_-]\+' mailarchive-snapshot/*.html | sort -u > mailarchive-snapshot/urls.txt || true
+      - name: Commit snapshot
+        run: |
+          git config user.name "Guigui Wang"
+          git config user.email "wangguigui@correctover.com"
+          git add mailarchive-snapshot/
+          git commit -m "mailarchive snapshot: TPV-005 anchor pinning material (TO-BE-PINNED follow-up)" || echo "nothing to commit"
+          git push

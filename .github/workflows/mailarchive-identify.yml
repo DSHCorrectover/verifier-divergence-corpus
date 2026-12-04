@@ -1,0 +1,39 @@
+name: mailarchive-identify
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  identify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch each message page and extract author/subject/date
+        run: |
+          set -euo pipefail
+          mkdir -p mailarchive-snapshot/msg
+          for h in $(grep -o 'agent2agent/[A-Za-z0-9_-]\+' mailarchive-snapshot/urls.txt | cut -d/ -f2 | sort -u); do
+            curl -fsSL -A "corpus-tpv-anchor/1.0 (contact: wangguigui@correctover.com)" \
+              "https://mailarchive.ietf.org/arch/msg/agent2agent/${h}/" -o "mailarchive-snapshot/msg/${h}.html" || echo "failed $h" > "mailarchive-snapshot/msg/${h}.html"
+            test -s "mailarchive-snapshot/msg/${h}.html"
+          done
+          python3 - << 'PY'
+          import re, glob, html
+          out = []
+          for f in sorted(glob.glob('mailarchive-snapshot/msg/*.html')):
+              c = open(f, encoding='utf-8', errors='ignore').read()
+              hid = f.split('/')[-1].replace('.html','')
+              subj = re.search(r'<title>(.*?)</title>', c, re.S)
+              frm = re.search(r'(From|by)[:\s]*(?:</span>)?([^<\n]{3,80})', c)
+              date = re.search(r'\d{4}-\d{2}-\d{2}[^<\n]{0,20}', c)
+              out.append(f"{hid} | subj={html.unescape(subj.group(1)).strip()[:80] if subj else '?'} | from={frm.group(2).strip()[:40] if frm else '?'} | date={date.group(0)[:19] if date else '?'}")
+          open('mailarchive-snapshot/identify.txt','w').write('\n'.join(out))
+          PY
+          cat mailarchive-snapshot/identify.txt
+      - name: Commit identification
+        run: |
+          git config user.name "Guigui Wang"
+          git config user.email "wangguigui@correctover.com"
+          git add mailarchive-snapshot/
+          git commit -m "mailarchive identify: per-message author/subject/date map" || echo "nothing to commit"
+          git push

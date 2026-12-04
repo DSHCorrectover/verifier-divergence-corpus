@@ -151,3 +151,11 @@ Replay: `node verify-payment-v2.mjs` (mutation-tested). Grade: A-structural — 
 - 枚举扩展至 10 编码：新增 order1-signbit / order2-signbit（x=0 小阶点符号位置位非规范编码，Prokura 独立发现并修复于 prokura-network/prokura-verify#11）
 - 五验证器矩阵重跑：signbit 变体零秘密伪造在 noble/tweetnacl/openssl-cli/pyca 全部 ACCEPT，仅 node:crypto SPKI 路径 reject
 - manifest.sha256 全量重锁
+
+## IETF normative citation
+
+This corpus is cited as the post-quantum instantiation of the cross-implementation divergence methodology in:
+
+> **draft-correctover-ccs-11** — *Correctover Conformance Shape (CCS): Runtime Verification for AI Agent Tool Calls* (individual submission; posted 2026-12-04), Section "Cross-Implementation Divergence Baselines": https://datatracker.ietf.org/doc/draft-correctover-ccs/
+
+The Ed25519 companion corpus (DOI 10.5281/zenodo.24618874) is cited as the first algorithm-family instantiation in the same section.

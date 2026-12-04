@@ -48,3 +48,13 @@ taheri-h（prokura-verify 维护方，PR #11 作者）提交全量重放 row，�
 - **漂移判定更正（Prokura 主动纠错）**: 此前「pyca 50.0.2 与 44.0.3 存在版本漂移」的说法**撤回**——早先观察对象是 v1.1 已移除的 `eeff…/edff…` 非规范向量；现行 10 编码上 pyca 50.0.2 判定与 rows.json 所记 pyca-44.0.3 行（及 51.0.0）**完全一致**，属**一致性数据点而非漂移**。数据作者方独立交叉核对：8/8 现行编码判定逐格吻合（2026-12-04，本仓本地 rows.json 比对）
 - **环境标签约定**: 复现方提议 verifier 键名钉实现+版本（`pyca-50.0.2`，`:ZERO` 后缀标零秘密载荷判定）——**采纳**为后续外部 row 命名规范
 - **收据**: `RECEIPTS/prokura-taheri-pyca50-20261204.json`（10 行判定数组逐字收录，SHA-256 `e3f97cb33e19b1ab804a943a5062cb80ffca259d3371cd0efe8ee713016ff2dd`）；来源=google-agentic-commerce/AP2#118 评论 `7382524303`（2026-12-03T15:04:43Z，作者 taheri-h，归因 API 实证；评论体 SHA-256 `652a9a3ed64ec8c44d441eb165f38bccf639ff465f1f714f19a4aa0fea09e7f9` 实算）
+
+## Andrii Akhtanin (Radiolaria) RA-domain independent replay — 2026-12-04（TPV-005）
+
+radiolaria.dev 独立实现方 Andrii Akhtanin 在 agent2agent 线程对 RA 跨核验套件完成**首个非作者方独立执行**，关闭 Brennan Zambo 记录的「无独立执行者」限制：
+
+- **复核对象**: correctover-recovery-admission @ `edae114` × jdieselny/aix-core @ `1bfd668` / `a1372caf` / `5604dad`（四 commit 均经 GitHub API 逐锚实证）
+- **结果**: ①`1bfd668` 修复关闭——原 28 测试全过，真签名 retry_safe=true 的 EXECUTED_ONCE 收据修复前过/修复后拒，JSON 与 MB1 均从已识别签名状态派生结果；②`a1372caf` after-effect 崩溃控制复现——30 测试过（含 fsync 后提前 exit 子进程：重启后效果数=1、新 handler 不叫、OUTCOME_UNKNOWN/retry_safe=false 保留）；③`5604dad` 34 测试全过，edae114 输入再生成发布收据**逐字节对上** SHA-256 `eca8a3a6414e2b39689227dcb95e42154c479599e70eaf583178baaf2e34515f`，14/17 与 ECR-8/DISP-1/DISP-5 分歧复现，直呼本数据方 binding() 三记录返回 IN_SCOPE
+- **开放项**（复现方原述）: authoritative absence / reconciled 语义=reference-model 边界问题（非观察到的重复银行效果）；两条 cross-check 观察（CLI UPSTREAM_PINS 常量直拷不校验 --ra-dir 实读字节；单改 DISP-5 reconciliation_outcome 得 15/17 exit 0 而新收据仍报原 fixture hash）
+- **出处**: 企业邮箱直收两信（IMAP UID 1782375786/1782375797，From andrii@radiolaria.dev，Message-ID 在收据 JSON 内），同帖发 agent2agent 公开列表；列表存档 URL 因沙箱出口 WAF 403 暂缺，补锚待办
+- **收据**: `RECEIPTS/andrii-radiolaria-ra-replay-20261204.json`

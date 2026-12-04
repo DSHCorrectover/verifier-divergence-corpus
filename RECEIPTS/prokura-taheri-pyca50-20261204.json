@@ -4,11 +4,17 @@
   "id": "prokura-taheri-pyca50-20261204",
   "recorded_at": "2026-12-03T22:52:48Z",
   "reproducer": "taheri-h (prokura-network/prokura-verify; author of merged PR #11 replaying this corpus)",
-  "source_channel": "report text relayed by dataset author 2026-12-04 (+08); original channel pending pin; all technical anchors below API-verified independently by dataset author on 2026-12-04",
+  "source_channel": "google-agentic-commerce/AP2#118 comment 7382524303 (2026-12-03T15:04:43Z, author taheri-h — attribution API-verified; comment body SHA-256 652a9a3ed64ec8c44d441eb165f38bccf639ff465f1f714f19a4aa0fea09e7f9). Report text relayed by dataset author 2026-12-04; all technical anchors independently API-verified.",
   "replay_anchors": {
     "corpus_commit": "201fd55c62a028a9da1ee6eda1cdd77584e903cf",
     "prokura_verify_commit": "69b9a686eea309f1af7f5ffca2ea0edc9c7ed9a5",
-    "prokura_pr_included": "prokura-network/prokura-verify#11 (merged; Ed25519 strict sign-bit small-order rejection + corpus replay harness)"
+    "prokura_pr_included": "prokura-network/prokura-verify#11 (merged; Ed25519 strict sign-bit small-order rejection + corpus replay harness)",
+    "source_comment": {
+      "repo": "google-agentic-commerce/AP2",
+      "issue": 118,
+      "comment_id": 7382524303,
+      "body_sha256": "652a9a3ed64ec8c44d441eb165f38bccf639ff465f1f714f19a4aa0fea09e7f9"
+    }
   },
   "environment": {
     "python": "3.13.5 + cryptography 50.0.2 (OpenSSL 4.0.3); pyca 51.0.0 (OpenSSL 4.1.1) run additionally with identical results",

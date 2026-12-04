@@ -47,4 +47,4 @@ taheri-h（prokura-verify 维护方，PR #11 作者）提交全量重放 row，�
 - **PA-004 注**: 仍使用 v1.1 已移除的 `edff…` 编码；wrapper 对其 reject
 - **漂移判定更正（Prokura 主动纠错）**: 此前「pyca 50.0.2 与 44.0.3 存在版本漂移」的说法**撤回**——早先观察对象是 v1.1 已移除的 `eeff…/edff…` 非规范向量；现行 10 编码上 pyca 50.0.2 判定与 rows.json 所记 pyca-44.0.3 行（及 51.0.0）**完全一致**，属**一致性数据点而非漂移**。数据作者方独立交叉核对：8/8 现行编码判定逐格吻合（2026-12-04，本仓本地 rows.json 比对）
 - **环境标签约定**: 复现方提议 verifier 键名钉实现+版本（`pyca-50.0.2`，`:ZERO` 后缀标零秘密载荷判定）——**采纳**为后续外部 row 命名规范
-- **收据**: `RECEIPTS/prokura-taheri-pyca50-20261204.json`（10 行判定数组逐字收录，SHA-256 `e3f97cb33e19b1ab804a943a5062cb80ffca259d3371cd0efe8ee713016ff2dd`）；来源=数据作者转呈（原始渠道锚待钉，全部技术锚已由作者方 API 独立实证：commit×2/PR#11/taheri-h 账号）
+- **收据**: `RECEIPTS/prokura-taheri-pyca50-20261204.json`（10 行判定数组逐字收录，SHA-256 `e3f97cb33e19b1ab804a943a5062cb80ffca259d3371cd0efe8ee713016ff2dd`）；来源=google-agentic-commerce/AP2#118 评论 `7382524303`（2026-12-03T15:04:43Z，作者 taheri-h，归因 API 实证；评论体 SHA-256 `652a9a3ed64ec8c44d441eb165f38bccf639ff465f1f714f19a4aa0fea09e7f9` 实算）

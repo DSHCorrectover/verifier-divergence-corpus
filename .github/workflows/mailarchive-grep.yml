@@ -1,0 +1,23 @@
+name: mailarchive-grep
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  grep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grep radiolaria/akhtanin across snapshot
+        run: |
+          set -euo pipefail
+          grep -il -E "radiolaria|akhtanin" mailarchive-snapshot/msg/*.html > mailarchive-snapshot/radiolaria-hits.txt || true
+          for f in $(cat mailarchive-snapshot/radiolaria-hits.txt); do
+            echo "== $f"
+            grep -o -E "akhtanin@[^\"< ]*|Andrii[^<]{0,40}|date/DateTime[^>]{0,60}" "$f" | head -5 || true
+          done > mailarchive-snapshot/radiolaria-detail.txt
+          git config user.name "Guigui Wang"
+          git config user.email "wangguigui@correctover.com"
+          git add mailarchive-snapshot/
+          git commit -m "mailarchive grep: radiolaria posts identification" || echo "nothing to commit"
+          git push

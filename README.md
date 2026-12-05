@@ -175,6 +175,7 @@ Third-party/official references to this corpus or its methodology (quoted verbat
 - **QwenLM/qwen-code #17854** — vendor triage: *"Type: bug (security design gap — server-level MCP trust fails open for tools added after the trust grant) … priority/P1"* (2026-11-19). https://github.com/QwenLM/qwen-code/issues/17854
 - **AER-1 Conformance Listings row 1** — first implementer-submitted conformance row (paymnts/APAF-1) keyed to this corpus @ `cf47361`, citation lock independently recomputed: *"11/11 small-order encodings rejected at key load"*; LISTINGS.md, edge-verifier-matrix-20261128. https://github.com/DSHCorrectover/edge-verifier-matrix-20261128/blob/main/LISTINGS.md
 
+- **holistis outside run** — independent third-party replay of this corpus at `2704e43004fc` (10/10 vectors checked; findings on our docs stale pins, now fixed): repo `holistis/divergence-corpus-outside-run` (2026-12-05) with results thread in aaif/working-group-proposals #6. Quoted characterization per the runner: a single outside check by one party, unpaid, not an independent review and not a certification, covering the files at that commit only.
 Full evidence table (external links, verbatim quotes, replay commands): `reports/外部证据表-被应用案例-20261205.md` in the Correctover workspace; public summary mirrored in `EVIDENCE-INDEX.md` of this repository.
 
 ## Commercial verification

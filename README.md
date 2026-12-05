@@ -164,3 +164,15 @@ This corpus is cited as the post-quantum instantiation of the cross-implementati
 > **draft-correctover-ccs-11** — *Correctover Conformance Shape (CCS): Runtime Verification for AI Agent Tool Calls* (individual submission; posted 2026-12-04), Section "Cross-Implementation Divergence Baselines": https://datatracker.ietf.org/doc/draft-correctover-ccs/
 
 The Ed25519 companion corpus (DOI 10.5281/zenodo.24618874) is cited as the first algorithm-family instantiation in the same section.
+
+## Referenced by
+
+Third-party/official references to this corpus or its methodology (quoted verbatim from public records; no endorsement implied):
+
+- **openai-agents-python** — fix #6179 (merged `7f6f5ea07564`, shipped 0.26.0/0.26.1) verified using the `tenant_id` example from our #6093 report: *"I checked [#6179] on 0.26.0 and 0.26.1 with a local MCP server. After `tools/list`, the server received the application's `tenant_id` on each `tools/call`"* — maintainer comment, 2026-11-30. https://github.com/openai/openai-agents-python/pull/6179
+- **x402-foundation/x402 #4127** — our measurement adopted as the normative basis for the `verifier_absent` field in the replay-ledger schema (v3.3.4.3), corpus + DOI cited: *"Re: v3.3.4.3 — verifier_absent + fetch_coverage; thanks for both 11-28 findings"* — schema author, 2026-11-28. https://github.com/x402-foundation/x402/issues/4127
+- **Cline** — defect confirmed and ticketed by official triage bot: CLINE-3823 (issue #15817, 2026-11-21). https://linear.app/cline-bot/issue/CLINE-3823
+- **QwenLM/qwen-code #17854** — vendor triage: *"Type: bug (security design gap — server-level MCP trust fails open for tools added after the trust grant) … priority/P1"* (2026-11-19). https://github.com/QwenLM/qwen-code/issues/17854
+- **AER-1 Conformance Listings row 1** — first implementer-submitted conformance row (paymnts/APAF-1) keyed to this corpus @ `cf47361`, citation lock independently recomputed: *"11/11 small-order encodings rejected at key load"*; LISTINGS.md, edge-verifier-matrix-20261128. https://github.com/DSHCorrectover/edge-verifier-matrix-20261128/blob/main/LISTINGS.md
+
+Full evidence table (external links, verbatim quotes, replay commands): `reports/外部证据表-被应用案例-20261205.md` in the Correctover workspace; public summary mirrored in `EVIDENCE-INDEX.md` of this repository.

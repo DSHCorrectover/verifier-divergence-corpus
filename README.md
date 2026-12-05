@@ -176,3 +176,9 @@ Third-party/official references to this corpus or its methodology (quoted verbat
 - **AER-1 Conformance Listings row 1** — first implementer-submitted conformance row (paymnts/APAF-1) keyed to this corpus @ `cf47361`, citation lock independently recomputed: *"11/11 small-order encodings rejected at key load"*; LISTINGS.md, edge-verifier-matrix-20261128. https://github.com/DSHCorrectover/edge-verifier-matrix-20261128/blob/main/LISTINGS.md
 
 Full evidence table (external links, verbatim quotes, replay commands): `reports/外部证据表-被应用案例-20261205.md` in the Correctover workspace; public summary mirrored in `EVIDENCE-INDEX.md` of this repository.
+
+## Commercial verification
+
+Correctover runs a commercial verification service for teams integrating agent tool calls: independent Spot Checks against the vectors in this corpus, with a replay harness and hash-locked report. To discuss an engagement, contact **wangguigui@correctover.com** (async email only). Conformance listings are per the listing mechanism in LISTINGS.md (paid by the verified party).
+
+This repository and the vectors remain open and free under the repo license; nothing above changes the data license.

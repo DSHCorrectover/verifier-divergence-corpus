@@ -33,7 +33,7 @@ Three builder defects were found and fixed (credit: **Justin Kintzele**, indepen
 3. `SIG_ZERO` used `R = 00..00` (an order-4 point encoding), not the identity. The ZERO family is rebuilt with `R = 0100..00`.
 
 **Current locks (supersede any earlier pins):**
-- repo commit: `34158b8`
+- repo commit: `2704e43004fc` (data-defining commit; docs commits after it do not touch vector files)
 - `vectors.json` sha256: `82d15c0a0c587f961f41a21bfc1dca3d083a1f2a28d41117e371bfd0f726e52a`
 - `rows.json` sha256: `f756ab8227220f34cd52185fe830c0e026037cae841a5ac79b575d41d100e348`
 

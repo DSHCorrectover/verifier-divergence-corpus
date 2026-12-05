@@ -34,7 +34,7 @@ Three builder defects were found and fixed (credit: **Justin Kintzele**, indepen
 
 **Current locks (supersede any earlier pins):**
 - repo commit: `34158b8`
-- `vectors.json` sha256: `da9b75c282df76d737a0ada7d0eeb7df49f4480ab123e917eeac13d91a48df15`
+- `vectors.json` sha256: `82d15c0a0c587f961f41a21bfc1dca3d083a1f2a28d41117e371bfd0f726e52a`
 - `rows.json` sha256: `f756ab8227220f34cd52185fe830c0e026037cae841a5ac79b575d41d100e348`
 
 Any external citation pinning the previous `vectors.json` lock `0c517462…` should re-pin to the hashes above. The divergence findings themselves (noble/openssl accept vs tweetnacl/node/pyca reject on small-order encodings) are **unchanged in direction**; what changed is the precise math property each row certifies and the ZERO-family shape.

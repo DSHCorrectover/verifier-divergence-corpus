@@ -109,6 +109,7 @@ CC0 on data means your rows become public domain on merge, credited by handle.
 
 - First documented publicly in paulmillr/noble-curves#261 (2026-11-19) and corrected/clarified in issuecomment-7027062323 (2026-11-20).
 - Related background: RFC 8032 §8.8; ZIP-215 semantics (Ellumus/Zcash); Solana `is_small_order` pre-checks in @solana/kit.
+- Prior public disclosures of the same key-property flaw (credited — this corpus's contribution is the **cross-implementation divergence measurement + data lock**, not the attack class itself): Chainguard's Sigstore identity-point disclosure (chainguard.dev/unchained/no-not-rsa-2048); node-forge CVE-2026-125335 / GHSA-6889-vf6x-f3g5 (small-order keys accepted, fixed 1.4.3); sequoia-openpgp CVE-2026-115838; ecies/js #922 & ecies/rs #180; Mysten Labs, "Taming the many EdDSAs" (ePrint 2020/1244) + the ed25519-unsafe-libs list; Brendel–Cremers–Jackson–Zhao, "The Provable Security of Ed25519" (ePrint 2020/823).
 - Maintained by Correctover (AI Reliability) — the deterministic audit-trail engine for agent ecosystems. Contact: wangguigui@correctover.com
 
 ## Scope & honesty notes

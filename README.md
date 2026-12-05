@@ -9,7 +9,7 @@
 
 **Ed25519 small-order zero-key forgery — cross-verifier verdict divergence dataset (v1.1, 2026-11-20)**
 
-**v1.1**: adds a **non-canonical encoding** vector class (vectors 9–11): the same small-order group element re-encoded with `y' = y + p (mod 2^255)`. Empirical result: **tweetnacl flips reject→accept on 2/3**, noble `{zip215:true}` accepts 3/3 — i.e. the *same group element* changes verdicts depending on its byte encoding. Any enumeration/denylist-style defense is incomplete by construction; only a decode-then-subgroup property test (8P = I / `isSmallOrder`) is complete.
+**v1.2** (2026-12-04): 10 vectors = 8 canonical small-order encodings (orders 1/2/4/4/8/8/8/8) + 2 **non-canonical encodings with the sign bit set on a zero x coordinate** (orders 1 and 2; RFC 8032 decoding refuses these). Earlier v1.1 drafts described re-encodings with `y' = y + p` — that description was wrong and is corrected here following an outside run (holistis, 2026-12-05, see commit note). Empirical core result unchanged: the *same small-order group element* changes verdicts depending on encoding; any enumeration/denylist-style defense is incomplete by construction; only a decode-then-subgroup property test (8P = I / `isSmallOrder`) is complete.
 
 ## One-page thesis
 
@@ -19,9 +19,9 @@ The same zero-secret forgery — a public key taken from the 8-point small-order
 |---|---|---|
 | @noble/curves 2.4.0 `verify()` **default** | **8/8** | **8/8** |
 | @noble/curves 2.4.0 `{zip215:false}` | 0/8 | 0/8 |
-| tweetnacl (latest) | 2/8 | 1/8 |
-| OpenSSL CLI 3.5.7 (`pkeyutl -rawin`) | 2/8 | 0/8 |
-| pyca/cryptography 44.0.3 | 2/8 | 0/8 |
+| tweetnacl (latest) | 8/8 | 4/8 |
+| OpenSSL CLI 3.5.7 (`pkeyutl -rawin`) | 8/8 | 4/8 |
+| pyca/cryptography 44.0.3 | 8/8 | 4/8 |
 | node:crypto (OpenSSL 3.5.8 lib) | 0/8 | 0/8 |
 
 ## ⚠️ Erratum 2026-12-03 (v1.1) — builder defects fixed, vector locks re-issued
@@ -35,7 +35,7 @@ Three builder defects were found and fixed (credit: **Justin Kintzele**, indepen
 **Current locks (supersede any earlier pins):**
 - repo commit: `34158b8`
 - `vectors.json` sha256: `da9b75c282df76d737a0ada7d0eeb7df49f4480ab123e917eeac13d91a48df15`
-- `rows.json` sha256: `097176b2a9c8bd8b110b7d538914b12f90e50be5cfe7f16a09e476eb8cd04b96`
+- `rows.json` sha256: `f756ab8227220f34cd52185fe830c0e026037cae841a5ac79b575d41d100e348`
 
 Any external citation pinning the previous `vectors.json` lock `0c517462…` should re-pin to the hashes above. The divergence findings themselves (noble/openssl accept vs tweetnacl/node/pyca reject on small-order encodings) are **unchanged in direction**; what changed is the precise math property each row certifies and the ZERO-family shape.
 
@@ -60,8 +60,8 @@ Every vector in `vectors.json` ships with its message variant and the equation c
 
 | file | purpose | license |
 |---|---|---|
-| `vectors.json` | 8 canonical small-order encodings (orders 1/2/4/4/8/8/8/8, each proven `8P=I`) + 3 non-canonical re-encodings (v1.1), message variants, forged signatures | CC0 |
-| `rows.json` | machine-run verdict matrix, 6 verifier configurations × 11 vectors × 2 signature shapes (openssl-cli/pyca pending on v1.1 rows — replay yours) | CC0 |
+| `vectors.json` | 8 canonical small-order encodings (orders 1/2/4/4/8/8/8/8, each proven `8P=I`) + 2 non-canonical sign-bit-on-zero-x encodings (v1.2), message variants, forged signatures | CC0 |
+| `rows.json` | machine-run verdict matrix, 6 verifier configurations × 10 vectors × 2 signature shapes (openssl-cli/pyca pending on v1.1 rows — replay yours) | CC0 |
 | `corpus-build.mjs` | deterministic generator: re-enumerates torsion encodings from curve math, rebuilds vectors, re-runs the matrix | MIT |
 | `verify.mjs` | replay harness: asserts vectors.json/rows.json consistency and re-executes the verdicts on your stack | MIT |
 | `manifest.sha256` | content lock | — |

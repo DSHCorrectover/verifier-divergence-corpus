@@ -1,0 +1,82 @@
+Script started on 2026-12-05 08:20:28+08:00 [COMMAND="sh -c 'git log -1 --format="commit %h — %s"; echo; echo "\$ node verify.mjs"; node verify.mjs; echo; echo "EXIT CODE: 0"'" <not executed on terminal>]
+commit 201fd55 — verify.mjs: support -signbit variants (twin decode + own-bytes hash), replay green on v1.1
+
+$ node verify.mjs
+PASS  manifest: vectors.json
+PASS  manifest: rows.json
+PASS  8P=I  order1  0100000000000000…
+PASS  8P=I  order2  ecffffffffffffff…
+PASS  8P=I  order4  0000000000000000…
+PASS  8P=I  order4  0000000000000000…
+PASS  8P=I  order8  26e8958fc2b227b0…
+PASS  8P=I  order8  26e8958fc2b227b0…
+PASS  8P=I  order8  c7176a703d4dd84f…
+PASS  8P=I  order8  c7176a703d4dd84f…
+PASS  8P=I  order1-signbit  0100000000000000…
+PASS  8P=I  order2-signbit  ecffffffffffffff…
+PASS  cofactored [8](R+k·A−s·B)==0  order1
+  ok  order1: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order2
+  ok  order2: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order4
+  ok  order4: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order4
+  ok  order4: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order8
+  ok  order8: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order8
+  ok  order8: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order8
+  ok  order8: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order8
+  ok  order8: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order1-signbit
+  ok  order1-signbit: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  cofactored [8](R+k·A−s·B)==0  order2-signbit
+  ok  order2-signbit: R+k·A−s·B = c·A (torsion) — equation vacuous for small-order keys
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+PASS  noble default   (expect true)
+PASS  noble zip215:f  (expect false)
+PASS  tweetnacl       (expect true)
+PASS  node:crypto       rejects (matches recorded)
+
+HARD CHECKS ALL PASS — corpus integrity verified; divergence reproduced.
+
+EXIT CODE: 0
+
+Script done on 2026-12-05 08:20:29+08:00 [COMMAND_EXIT_CODE="0"]

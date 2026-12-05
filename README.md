@@ -112,6 +112,10 @@ CC0 on data means your rows become public domain on merge, credited by handle.
 - Prior public disclosures of the same key-property flaw (credited — this corpus's contribution is the **cross-implementation divergence measurement + data lock**, not the attack class itself): Chainguard's Sigstore identity-point disclosure (chainguard.dev/unchained/no-not-rsa-2048); node-forge CVE-2026-125335 / GHSA-6889-vf6x-f3g5 (small-order keys accepted, fixed 1.4.3); sequoia-openpgp CVE-2026-115838; ecies/js #922 & ecies/rs #180; Mysten Labs, "Taming the many EdDSAs" (ePrint 2020/1244) + the ed25519-unsafe-libs list; Brendel–Cremers–Jackson–Zhao, "The Provable Security of Ed25519" (ePrint 2020/823).
 - Maintained by Correctover (AI Reliability) — the deterministic audit-trail engine for agent ecosystems. Contact: wangguigui@correctover.com
 
+## Conformance extension: node-forge (2026-12-05)
+
+- **node-forge@1.4.0**: 4/10 small-order vectors ACCEPT (order1 ×2, order2 ×2; all-zero signature S=0,R=0) — should-reject-all. Independently reproduces GHSA-6889-vf6x-f3g5 state pre-fix (fix landed 1.4.3). Receipt: `RECEIPTS/nodeforge-140-conformance-20261205.json` (sha256 cc6c46632826c264…); idempotent replay: `node receipts-nodeforge-replay.cjs` (NODE_PATH to your node-forge@1.4.0 install) — replay asserts recorded accept-count as replay guard.
+
 ## Scope & honesty notes
 
 - Environment: Linux 5.10 x86_64, Node 24.21.0, OpenSSL 3.5.7/3.5.8, pyca 44.0.3, tweetnacl latest (2026-11). Verdicts are environment-tagged, not universal claims.

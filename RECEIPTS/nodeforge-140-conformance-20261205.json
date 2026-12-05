@@ -1,0 +1,74 @@
+{
+ "target": "node-forge@1.4.0",
+ "vectors": "verifier-divergence-corpus v1.1 sha256-locked",
+ "sig": "all-zero 64B (S=0,R=0)",
+ "date": "2026-12-05T01:46:42.364Z",
+ "summary": {
+  "accepted": 4,
+  "rejected": 6,
+  "errored": 0,
+  "total": 10
+ },
+ "results": [
+  {
+   "cls": "order1",
+   "order": 1,
+   "encoding": "0100000000000000…",
+   "verdict": "ACCEPT"
+  },
+  {
+   "cls": "order2",
+   "order": 2,
+   "encoding": "ecffffffffffffff…",
+   "verdict": "ACCEPT"
+  },
+  {
+   "cls": "order4",
+   "order": 4,
+   "encoding": "0000000000000000…",
+   "verdict": "REJECT"
+  },
+  {
+   "cls": "order4",
+   "order": 4,
+   "encoding": "0000000000000000…",
+   "verdict": "REJECT"
+  },
+  {
+   "cls": "order8",
+   "order": 8,
+   "encoding": "26e8958fc2b227b0…",
+   "verdict": "REJECT"
+  },
+  {
+   "cls": "order8",
+   "order": 8,
+   "encoding": "26e8958fc2b227b0…",
+   "verdict": "REJECT"
+  },
+  {
+   "cls": "order8",
+   "order": 8,
+   "encoding": "c7176a703d4dd84f…",
+   "verdict": "REJECT"
+  },
+  {
+   "cls": "order8",
+   "order": 8,
+   "encoding": "c7176a703d4dd84f…",
+   "verdict": "REJECT"
+  },
+  {
+   "cls": "order1-signbit",
+   "order": 1,
+   "encoding": "0100000000000000…",
+   "verdict": "ACCEPT"
+  },
+  {
+   "cls": "order2-signbit",
+   "order": 2,
+   "encoding": "ecffffffffffffff…",
+   "verdict": "ACCEPT"
+  }
+ ]
+}

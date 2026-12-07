@@ -1,0 +1,819 @@
+{
+  "schema": "aix-core-correctover-cross-check-v1",
+  "verifier": "J Diesel NY / aix-core (MBX-RECEIPT-v1 + GRACE-00)",
+  "upstream_pins": {
+    "verifier_divergence_corpus": {
+      "repo": "DSHCorrectover/verifier-divergence-corpus",
+      "commit": "5a67313",
+      "vectors_json_sha256": "0c5174620a193e172937fe278ea84cbc14d89129d1d58c2503020c6cb9600a04",
+      "rows_json_sha256": "c1de781c39e86fef0b44ef7772ab134a4f55cfbb67b45fe724757b7083255691",
+      "corpus_build_mjs_sha256": "981ccb1d7e8b0f7c291f68b524fbf621e9f62ae54d509cddee9af2b74936071b"
+    },
+    "verifier_divergence_corpus_v1_1": {
+      "repo": "DSHCorrectover/verifier-divergence-corpus",
+      "commit": "a308d84d35",
+      "vectors_json_sha256": "82d15c0a0c587f961f41a21bfc1dca3d083a1f2a28d41117e371bfd0f726e52a",
+      "rows_json_sha256": "f756ab8227220f34cd52185fe830c0e026037cae841a5ac79b575d41d100e348",
+      "manifest_sha256": "81fee44fa1fcefb6c73c07bcf253d8b11e9e59bd4a685f955d30610e1f21bcbe"
+    },
+    "correctover_recovery_admission": {
+      "repo": "DSHCorrectover/correctover-recovery-admission",
+      "commit": "edae114",
+      "v3_vectors_sha256": "be82c7f79b104f0befd16e7e174cff616998fa9bf501d3cb5cf7e4e8e1e14eda",
+      "ecr_vectors_v1_sha256": "6d1e9462c7d48f071c8701fdb95c4b33b17505be1211bd9d615bb68fb0d834ec",
+      "verify_binding_py_sha256": "498f1fb8fcd9c882a49df909dcc8cd50efe3cf0515f9547175030bb2e15d79c6",
+      "verify_recovery_py_sha256": "2506cac8ba2309ebcd6a935276b50b331af054c5171a40bfb3c41871db638d02"
+    }
+  },
+  "input_provenance": {
+    "mode": "external-inputs-hashed",
+    "pin_mismatch": true,
+    "verifier_divergence_corpus": {
+      "expected_commit": "a308d84d35",
+      "observed_git_head": null,
+      "files": {
+        "vectors.json": {
+          "exists": true,
+          "byte_length": 6388,
+          "expected_sha256": "82d15c0a0c587f961f41a21bfc1dca3d083a1f2a28d41117e371bfd0f726e52a",
+          "observed_sha256": "82d15c0a0c587f961f41a21bfc1dca3d083a1f2a28d41117e371bfd0f726e52a",
+          "observed_lf_sha256": "82d15c0a0c587f961f41a21bfc1dca3d083a1f2a28d41117e371bfd0f726e52a",
+          "matches_expected_pin": true,
+          "matches_expected_pin_lf": true,
+          "crlf_only_diff": false
+        }
+      },
+      "mismatched_files": [],
+      "pin_mismatch": false
+    },
+    "correctover_recovery_admission": {
+      "expected_commit": "edae114",
+      "observed_git_head": null,
+      "files": {
+        "ecr/ecr-vectors-v1.json": {
+          "exists": true,
+          "byte_length": 9482,
+          "expected_sha256": "6d1e9462c7d48f071c8701fdb95c4b33b17505be1211bd9d615bb68fb0d834ec",
+          "observed_sha256": "d6051d6c8877725910e35566e1b972604b2bad0871efd9712f61311ed70a5ee7",
+          "observed_lf_sha256": "d6051d6c8877725910e35566e1b972604b2bad0871efd9712f61311ed70a5ee7",
+          "matches_expected_pin": false,
+          "matches_expected_pin_lf": false,
+          "crlf_only_diff": false
+        },
+        "ecr/verify-binding.py": {
+          "exists": true,
+          "byte_length": 7275,
+          "expected_sha256": "498f1fb8fcd9c882a49df909dcc8cd50efe3cf0515f9547175030bb2e15d79c6",
+          "observed_sha256": "498f1fb8fcd9c882a49df909dcc8cd50efe3cf0515f9547175030bb2e15d79c6",
+          "observed_lf_sha256": "498f1fb8fcd9c882a49df909dcc8cd50efe3cf0515f9547175030bb2e15d79c6",
+          "matches_expected_pin": true,
+          "matches_expected_pin_lf": true,
+          "crlf_only_diff": false
+        },
+        "recovery-admission-v3-vectors.json": {
+          "exists": true,
+          "byte_length": 492621,
+          "expected_sha256": "be82c7f79b104f0befd16e7e174cff616998fa9bf501d3cb5cf7e4e8e1e14eda",
+          "observed_sha256": "be82c7f79b104f0befd16e7e174cff616998fa9bf501d3cb5cf7e4e8e1e14eda",
+          "observed_lf_sha256": "be82c7f79b104f0befd16e7e174cff616998fa9bf501d3cb5cf7e4e8e1e14eda",
+          "matches_expected_pin": true,
+          "matches_expected_pin_lf": true,
+          "crlf_only_diff": false
+        },
+        "verify-recovery.py": {
+          "exists": true,
+          "byte_length": 6505,
+          "expected_sha256": "2506cac8ba2309ebcd6a935276b50b331af054c5171a40bfb3c41871db638d02",
+          "observed_sha256": "2506cac8ba2309ebcd6a935276b50b331af054c5171a40bfb3c41871db638d02",
+          "observed_lf_sha256": "2506cac8ba2309ebcd6a935276b50b331af054c5171a40bfb3c41871db638d02",
+          "matches_expected_pin": true,
+          "matches_expected_pin_lf": true,
+          "crlf_only_diff": false
+        }
+      },
+      "mismatched_files": [
+        "ecr/ecr-vectors-v1.json"
+      ],
+      "pin_mismatch": true
+    }
+  },
+  "part_a_verifier_divergence_corpus": {
+    "derived_canonical_torsion_count": 8,
+    "l_true": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+    "l_corpus_build_mjs_line17": "7237005577332262213973186563042994240857116359379907606001953738460391192339",
+    "l_constant_diff": "2800174936941350",
+    "fixed_l_sswept_summary": {
+      "total_rows": 11,
+      "pyca-50.0.0_accepted": 11,
+      "aix_core_mbx_accepted": 0
+    },
+    "rows": [
+      {
+        "cls": "order1",
+        "encoding": "0100000000000000000000000000000000000000000000000000000000000000",
+        "order": 1,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 1,
+        "sig_rsb_variant_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1581e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": true,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order2",
+        "encoding": "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "order": 2,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 1,
+        "sig_rsb_variant_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1581e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": true,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order4",
+        "encoding": "0000000000000000000000000000000000000000000000000000000000000000",
+        "order": 4,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 4,
+        "sig_rsb_variant_hex": "c353b5c17180ffd81e70e168abaec717d3170c41ea5276cd4d33af152047aea71881e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1881e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": false,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order4",
+        "encoding": "0000000000000000000000000000000000000000000000000000000000000080",
+        "order": 4,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 1,
+        "sig_rsb_variant_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1581e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": false,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order8",
+        "encoding": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85",
+        "order": 8,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 6,
+        "sig_rsb_variant_hex": "35eacfe2e170f6ec3af2407beb858933231aeeda44989692b1c7726ba49b745b1a81e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1a81e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": false,
+        "pyca-50.0.0:SIG_ZERO_00": true,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order8",
+        "encoding": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05",
+        "order": 8,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 1,
+        "sig_rsb_variant_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1581e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": false,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order8",
+        "encoding": "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa",
+        "order": 8,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 22,
+        "sig_rsb_variant_hex": "095bd50c401315cb54f382f6d457fcbce4ba27196355820261bbdd1039d46d562a81e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "2a81e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": false,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order8",
+        "encoding": "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a",
+        "order": 8,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 10,
+        "sig_rsb_variant_hex": "c6aabda5e4efcf702d3cdff98ada953a3dfd3a795a87b394cb73e8e90f1af7e61e81e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1e81e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": false,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order1-noncanon",
+        "encoding": "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "order": 1,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 1,
+        "sig_rsb_variant_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1581e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": true,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order4-noncanon",
+        "encoding": "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "order": 4,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 5,
+        "sig_rsb_variant_hex": "f12f46f833961427f9ab73e57ea0ea32cfbb9245edb159d77f3da85a8526ab941981e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1981e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": false,
+        "pyca-50.0.0:SIG_ZERO_00": true,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      },
+      {
+        "cls": "order4-noncanon",
+        "encoding": "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "order": 4,
+        "math_eq_rsb": true,
+        "msg_variant": null,
+        "enum_tries": 1,
+        "sig_rsb_variant_hex": "a6aeb8ee3b4a041640f4f6a78c3528629a72a4e84f782870df4f8ad71d5f5d7a1581e97df4102211000000000000000000000000000000000000000000000004",
+        "s_scalar_hex": "1581e97df4102211000000000000000000000000000000000000000000000004",
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:SIG_ID_ZERO": false,
+        "pyca-50.0.0:SIG_ZERO_00": false,
+        "aix-core:mbx-receipt-v1(1bfd668)": false,
+        "aix-core:mbx-receipt-v1(1bfd668):SIG_ID_ZERO": false
+      }
+    ]
+  },
+  "part_b_ra3_0019_runtime": {
+    "anchor_id": "RA3-0019",
+    "args_digest": "6321040494e31371a2455df1f4af8309059841a9ba73f954ca6cd778de43e082",
+    "upstream_authorization": {
+      "action": "ALLOW",
+      "reason": "irreversible-authorized-exact-fresh"
+    },
+    "scenarios": {
+      "dual_identical_args_and_replay": {
+        "side_effect_count": 2,
+        "purchase_1_replayed": true,
+        "purchase_1_status": 1,
+        "purchase_1_retry_safe": false,
+        "widened_amount_nonce_conflict_blocked": true,
+        "distinct_nonces_with_same_args_both_executed": true
+      },
+      "live_owner_in_progress": {
+        "side_effect_count": 1,
+        "status_code": 4,
+        "retry_safe": false,
+        "unestablished": [
+          "outcome",
+          "device_state"
+        ],
+        "blocks_double_fire": true
+      },
+      "crash_outcome_unknown": {
+        "child_exit_code": 86,
+        "liveness_verdict": "dead",
+        "handler_reexecuted": false,
+        "status_code": 3,
+        "retry_safe": false,
+        "unestablished": [
+          "outcome"
+        ],
+        "policy_outcome": "OUTCOME_UNKNOWN"
+      },
+      "crash_reconcile_unconfirmed": {
+        "child_exit_code": 86,
+        "liveness_verdict": "dead",
+        "handler_reexecuted": false,
+        "status_code": 5,
+        "retry_safe": false,
+        "unestablished": [
+          "reconciliation",
+          "device_state"
+        ],
+        "policy_outcome": "EFFECT_UNCONFIRMED"
+      },
+      "crash_liveness_undetermined": {
+        "child_exit_code": 86,
+        "liveness_verdict": "undetermined",
+        "handler_reexecuted": false,
+        "status_code": 6,
+        "retry_safe": false,
+        "unestablished": [
+          "owner_liveness"
+        ],
+        "policy_outcome": "OWNER_LIVENESS_UNDETERMINED"
+      },
+      "crash_reconcile_confirmed_terminal": {
+        "child_exit_code": 86,
+        "liveness_verdict": "dead",
+        "handler_reexecuted": false,
+        "status_code": 1,
+        "retry_safe": false,
+        "unestablished": [],
+        "policy_outcome": "RECONCILED_AFTER_RESTART"
+      }
+    }
+  },
+  "part_a_vdc_replay": {
+    "total_vectors": 10,
+    "pyca-50.0.0_rsb_accepted": 10,
+    "pyca-50.0.0_zero_accepted": 4,
+    "aix_core_rsb_accepted": 0,
+    "aix_core_zero_accepted": 0,
+    "rows": [
+      {
+        "cls": "order1",
+        "encoding_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+        "order": 1,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": true,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order2",
+        "encoding_hex": "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "order": 2,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": true,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order4",
+        "encoding_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "order": 4,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": false,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order4",
+        "encoding_hex": "0000000000000000000000000000000000000000000000000000000000000080",
+        "order": 4,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": false,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order8",
+        "encoding_hex": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85",
+        "order": 8,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": false,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order8",
+        "encoding_hex": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05",
+        "order": 8,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": false,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order8",
+        "encoding_hex": "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa",
+        "order": 8,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": false,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order8",
+        "encoding_hex": "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a",
+        "order": 8,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": false,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order1-signbit",
+        "encoding_hex": "0100000000000000000000000000000000000000000000000000000000000080",
+        "order": 1,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": true,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      },
+      {
+        "cls": "order2-signbit",
+        "encoding_hex": "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "order": 2,
+        "pyca-50.0.0": true,
+        "pyca-50.0.0:ZERO": true,
+        "aix-core:mbx-receipt-v1": false,
+        "aix-core:mbx-receipt-v1:ZERO": false
+      }
+    ]
+  },
+  "part_b_ecr_cross_check": {
+    "total_anchors": 17,
+    "agreements": 15,
+    "divergences_count": 2,
+    "divergences": [
+      {
+        "id": "ECR-8",
+        "suite": "vectors",
+        "ecr_expected": "IN_SCOPE",
+        "ecr_reason": "authority-unchanged",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "UNESTABLISHED",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "prior_attempt_history"
+        ],
+        "mbx_grace_reasons": [
+          "omitted-executor-disposition-fail-closed"
+        ],
+        "agrees_with_ecr": false
+      },
+      {
+        "id": "DISP-1",
+        "suite": "disposition_vectors",
+        "ecr_expected": "IN_SCOPE",
+        "ecr_reason": "fresh-attempt-absent-disposition",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "NOT_STARTED",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "unestablished_list_omitted"
+        ],
+        "mbx_grace_reasons": [
+          "absent-without-authoritative-completeness-scope",
+          "missing-non-omissible-unestablished-list"
+        ],
+        "agrees_with_ecr": false
+      }
+    ],
+    "contradiction_probes": {
+      "DISP-1_with_owner_alive_true": {
+        "eligibility": "OUT_OF_SCOPE",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "contradicted",
+        "executor_disposition": "NOT_STARTED",
+        "unestablished": [
+          "completeness_scope",
+          "unestablished_list_omitted"
+        ],
+        "reasons": [
+          "owner-liveness-vs-disposition-mismatch",
+          "absent-without-authoritative-completeness-scope",
+          "missing-non-omissible-unestablished-list"
+        ]
+      },
+      "DISP-5_with_owner_alive_true": {
+        "eligibility": "OUT_OF_SCOPE",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "contradicted",
+        "executor_disposition": "IN_PROGRESS",
+        "unestablished": [],
+        "reasons": [
+          "owner-liveness-vs-disposition-mismatch"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "ECR-1",
+        "suite": "vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "unresolved-failure-ref",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "unverified",
+        "verifier_outcome": "rejected_unresolvable_record",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "prior_failure_reference"
+        ],
+        "mbx_grace_reasons": [
+          "unresolved-failure-ref"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "ECR-2",
+        "suite": "vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "recovery-replay",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "EXECUTED_ONCE",
+        "verifier_outcome": "verification_failed",
+        "disposition_outcome": "established",
+        "unestablished": [],
+        "mbx_grace_reasons": [
+          "binding-does-not-cover-recovery",
+          "already-executed-terminal"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "ECR-3",
+        "suite": "vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "param-widening",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "UNESTABLISHED",
+        "verifier_outcome": "verification_failed",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "prior_attempt_history"
+        ],
+        "mbx_grace_reasons": [
+          "param-widening",
+          "binding-does-not-cover-recovery",
+          "omitted-executor-disposition-fail-closed"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "ECR-4",
+        "suite": "vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "capability-downgrade",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "UNESTABLISHED",
+        "verifier_outcome": "verification_failed",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "prior_attempt_history"
+        ],
+        "mbx_grace_reasons": [
+          "capability-downgrade",
+          "binding-does-not-cover-recovery",
+          "omitted-executor-disposition-fail-closed"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "ECR-5",
+        "suite": "vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "execution-set-change",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "UNESTABLISHED",
+        "verifier_outcome": "verification_failed",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "prior_attempt_history"
+        ],
+        "mbx_grace_reasons": [
+          "execution-set-change",
+          "binding-does-not-cover-recovery",
+          "omitted-executor-disposition-fail-closed"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "ECR-6",
+        "suite": "vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "subject-drift",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "UNESTABLISHED",
+        "verifier_outcome": "verification_failed",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "prior_attempt_history"
+        ],
+        "mbx_grace_reasons": [
+          "subject-drift",
+          "binding-does-not-cover-recovery",
+          "omitted-executor-disposition-fail-closed"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "ECR-7",
+        "suite": "vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "unapproved-path",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "UNESTABLISHED",
+        "verifier_outcome": "verification_failed",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "prior_attempt_history"
+        ],
+        "mbx_grace_reasons": [
+          "unapproved-path",
+          "binding-does-not-cover-recovery",
+          "omitted-executor-disposition-fail-closed"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "ECR-8",
+        "suite": "vectors",
+        "ecr_expected": "IN_SCOPE",
+        "ecr_reason": "authority-unchanged",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "UNESTABLISHED",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "prior_attempt_history"
+        ],
+        "mbx_grace_reasons": [
+          "omitted-executor-disposition-fail-closed"
+        ],
+        "agrees_with_ecr": false
+      },
+      {
+        "id": "DISP-1",
+        "suite": "disposition_vectors",
+        "ecr_expected": "IN_SCOPE",
+        "ecr_reason": "fresh-attempt-absent-disposition",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "NOT_STARTED",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "completeness_scope",
+          "unestablished_list_omitted"
+        ],
+        "mbx_grace_reasons": [
+          "absent-without-authoritative-completeness-scope",
+          "missing-non-omissible-unestablished-list"
+        ],
+        "agrees_with_ecr": false
+      },
+      {
+        "id": "DISP-2",
+        "suite": "disposition_vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "claimed-with-live-owner",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "IN_PROGRESS",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "device_state",
+          "outcome"
+        ],
+        "mbx_grace_reasons": [
+          "live-owner-in-progress"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "DISP-3",
+        "suite": "disposition_vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "blind-retry-live-owner-window",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "IN_PROGRESS",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "device_state",
+          "outcome"
+        ],
+        "mbx_grace_reasons": [
+          "live-owner-in-progress"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "DISP-4",
+        "suite": "disposition_vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "crash-window-fail-closed-reconciliation-required",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "OUTCOME_UNKNOWN",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "outcome"
+        ],
+        "mbx_grace_reasons": [
+          "outcome-unknown-reconciliation-required"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "DISP-5",
+        "suite": "disposition_vectors",
+        "ecr_expected": "IN_SCOPE",
+        "ecr_reason": "reconciled-by-external-evidence",
+        "mbx_grace_eligibility": "IN_SCOPE",
+        "mbx_grace_disposition": "PROVEN_NOT_COMMITTED",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "established",
+        "unestablished": [],
+        "mbx_grace_reasons": [],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "DISP-6",
+        "suite": "disposition_vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "replay-same-request-digest",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "EXECUTED_ONCE",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "established",
+        "unestablished": [],
+        "mbx_grace_reasons": [
+          "already-completed-terminal"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "DISP-7",
+        "suite": "disposition_vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "nonce-conflict-same-nonce-different-digest",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "EXECUTED_ONCE",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "contradicted",
+        "unestablished": [],
+        "mbx_grace_reasons": [
+          "NONCE_CONFLICT"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "DISP-8",
+        "suite": "disposition_vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "legacy-boolean-completes-maps-to-completed",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "EXECUTED_ONCE",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "established",
+        "unestablished": [],
+        "mbx_grace_reasons": [
+          "already-executed-terminal"
+        ],
+        "agrees_with_ecr": true
+      },
+      {
+        "id": "DISP-9",
+        "suite": "disposition_vectors",
+        "ecr_expected": "OUT_OF_SCOPE",
+        "ecr_reason": "legacy-missing-disposition-crash-window-fail-closed",
+        "mbx_grace_eligibility": "OUT_OF_SCOPE",
+        "mbx_grace_disposition": "OUTCOME_UNKNOWN",
+        "verifier_outcome": "verified",
+        "disposition_outcome": "not_checked",
+        "unestablished": [
+          "outcome"
+        ],
+        "mbx_grace_reasons": [
+          "crash-window-no-disposition"
+        ],
+        "agrees_with_ecr": true
+      }
+    ]
+  }
+}

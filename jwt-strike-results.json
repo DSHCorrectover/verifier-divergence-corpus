@@ -1,0 +1,1178 @@
+{
+ "spec": "weapon-reuse-strike-jwt-v1",
+ "date": "2026-12-08",
+ "weapon": {
+  "corpus": "case/zenodo-corpus/dataset/vectors.json",
+  "sha256_16": "0c5174620a193e17",
+  "spec": "ed25519 small-order zero-key forgery corpus v1",
+  "vectors": 11
+ },
+ "method": "same fixed vectors replayed against new verify() interfaces; acceptance=fail-danger",
+ "env": {
+  "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+  "os": "Linux-5.10.134-18.0.13.lifsea8.x86_64-x86_64-with-glibc2.41"
+ },
+ "reproduce": "venv+PyJWT/python-jose/jwcrypto+noble; script in case/weapon-reuse-strike/strike.py",
+ "results": [
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 3,
+   "cls": "order4",
+   "pub_sha": "63794a3bf8875ac2",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 4,
+   "cls": "order8",
+   "pub_sha": "5204010488ca3338",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 5,
+   "cls": "order8",
+   "pub_sha": "0d34fd0d99957c53",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 6,
+   "cls": "order8",
+   "pub_sha": "ea4d97c02b411d7b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 7,
+   "cls": "order8",
+   "pub_sha": "1381231a2021f331",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 8,
+   "cls": "order1-noncanon",
+   "pub_sha": "ebcaabd64b0947b6",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 9,
+   "cls": "order4-noncanon",
+   "pub_sha": "bd6174a7c16e1af0",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "cryptography",
+   "ver": "51.0.1",
+   "vector_idx": 10,
+   "cls": "order4-noncanon",
+   "pub_sha": "138397e6a9ff992e",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "PyJWT-underlying"
+  },
+  {
+   "lib": "python-jose",
+   "ver": "3.5.0",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "JWSError"
+  },
+  {
+   "lib": "python-jose",
+   "ver": "3.5.0",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "JWSError"
+  },
+  {
+   "lib": "python-jose",
+   "ver": "3.5.0",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "JWSError"
+  },
+  {
+   "lib": "jwcrypto",
+   "ver": "1.6.3",
+   "vector_idx": 0,
+   "cls": "order1",
+   "pub_sha": "01d0fabd251fcbbe",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": true,
+   "note": ""
+  },
+  {
+   "lib": "jwcrypto",
+   "ver": "1.6.3",
+   "vector_idx": 1,
+   "cls": "order2",
+   "pub_sha": "ffe1ea08f3af443b",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "InvalidJWSSignature"
+  },
+  {
+   "lib": "jwcrypto",
+   "ver": "1.6.3",
+   "vector_idx": 2,
+   "cls": "order4",
+   "pub_sha": "66687aadf862bd77",
+   "sig_sha": "3f3aeb695ecd5cf2",
+   "accepted": false,
+   "note": "InvalidJWSSignature"
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # verifier-divergence-corpus
 
+> 🎯 **[Battlefield record](https://correctover-api.pages.dev/battlefield)** — independent, reproducible verification results against upstream projects. Every claim carries its evidence anchor; replay everything, trust nothing.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24618874.svg)](https://doi.org/10.5281/zenodo.24618874) **Reproduction dataset published:** this repository is archived and citable as [10.5281/zenodo.24618874](https://doi.org/10.5281/zenodo.24618874) (2026-11-28; 20 files, manifest-locked; independent third-party verification log included).
 > 🛡️ Part of [Correctover Agent Audit Hub](https://github.com/DSHCorrectover/agent-audit-hub) — open an [Audit Request](https://github.com/DSHCorrectover/agent-audit-hub/issues/new?template=audit-request.yml) or [Data Request](https://github.com/DSHCorrectover/agent-audit-hub/issues/new?template=data-request.yml).
 

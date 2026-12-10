@@ -185,3 +185,7 @@ Full evidence table (external links, verbatim quotes, replay commands): `reports
 Correctover runs a commercial verification service for teams integrating agent tool calls: independent Spot Checks against the vectors in this corpus, with a replay harness and hash-locked report. To discuss an engagement, contact **wangguigui@correctover.com** (async email only). Conformance listings are per the listing mechanism in LISTINGS.md (paid by the verified party).
 
 This repository and the vectors remain open and free under the repo license; nothing above changes the data license.
+
+---
+
+**[Trusted Data Shop](https://correctover.pages.dev/shop)** — verdicts feed / 229,827-vector corpus API / differential snapshots, buy-direct.

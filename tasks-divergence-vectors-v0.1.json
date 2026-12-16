@@ -1,0 +1,158 @@
+{
+ "id": "tasks-divergence-vectors-v0.1",
+ "baseline": {
+  "ext": "io.modelcontextprotocol/tasks",
+  "schema_version": "2026-07-28",
+  "schema_sha256": "bf30afb7ac251e3e22c037b7a685f60ef6603031b5484c0d08b1fa0bbe86d460",
+  "schema_source": "modelcontextprotocol/ext-tasks@main schema/2026-07-28/schema.json (fetched 2026-12-16)"
+ },
+ "grade_note": "A-structural = schema/announcement-level assertions, statically decidable. Vectors marked 'dynamic pending' require live multi-implementation runs before any dynamic claim.",
+ "method": "fixed serialized inputs; no injection; each vector carries replay plan; manifest SHA-256 lock on this file",
+ "vectors": [
+  {
+   "id": "TV-T1",
+   "title": "tasks/get with missing required taskId",
+   "grade": "A-structural",
+   "input": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tasks/get",
+    "params": {}
+   },
+   "expected_verdict": "invalid-request (params.taskId required per GetTaskRequest)",
+   "schema_anchor": "defs/GetTaskRequest",
+   "note": "schema-level: GetTaskRequest params requires taskId (type object with required field)"
+  },
+  {
+   "id": "TV-T2",
+   "title": "TaskStatus value outside enumeration",
+   "grade": "A-structural",
+   "input": {
+    "status": "cancelled-and-forgotten"
+   },
+   "expected_verdict": "not a valid TaskStatus; implementations must reject or map to documented terminal state",
+   "schema_anchor": "defs/TaskStatus",
+   "note": "TaskStatus enum = working/input_required/completed/cancelled/failed (anyOf consts)"
+  },
+  {
+   "id": "TV-T3",
+   "title": "tasks/get after tasks/cancel (terminal-state semantics)",
+   "grade": "A-structural (dynamic pending)",
+   "input": {
+    "seq": [
+     {
+      "method": "tasks/cancel",
+      "params": {
+       "taskId": "T-001"
+      }
+     },
+     {
+      "method": "tasks/get",
+      "params": {
+       "taskId": "T-001"
+      }
+     }
+    ]
+   },
+   "expected_verdict": "divergence candidate: cancelled report vs inert-handle error vs idempotent echo — dynamic run required to pin",
+   "schema_anchor": "defs/CancelTaskResult + defs/CancelledTask",
+   "note": "adjacent to ext-tasks #37; CancelledTask vs CompletedTask vs error are all schema-valid outcomes"
+  },
+  {
+   "id": "TV-T4",
+   "title": "requestState echo integrity on multi-round-trip replay",
+   "grade": "A-structural (dynamic pending)",
+   "input": {
+    "method": "tasks/get",
+    "params": {
+     "taskId": "T-002"
+    },
+    "requestState_foreign": "eyJzdGFnZSI6MSwiZm9yZWlnbiI6dHJ1ZX0="
+   },
+   "expected_verdict": "foreign requestState must be distinguishable in outcome from the originally issued state",
+   "schema_anchor": "defs/InputRequiredTask",
+   "note": "SEP-2322 interplay; any server instance may pick up the retry, so state integrity is the only guard"
+  },
+  {
+   "id": "TV-T5",
+   "title": "tasks/list must not exist",
+   "grade": "A-structural",
+   "input": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tasks/list",
+    "params": {}
+   },
+   "expected_verdict": "method-not-found / error; a 200 with results would violate the removal decision",
+   "schema_anchor": "schema absence + official announcement anchor",
+   "note": "spec removed tasks/list because it cannot be scoped safely without sessions (official announcement)"
+  },
+  {
+   "id": "TV-T6",
+   "title": "taskId format boundary (schema constrains type only)",
+   "grade": "A-structural (dynamic pending)",
+   "input": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tasks/get",
+    "params": {
+     "taskId": ""
+    }
+   },
+   "expected_verdict": "divergence candidate: empty-string taskId accepted vs rejected — schema says string only",
+   "schema_anchor": "defs/Task.properties.taskId",
+   "note": "format looseness is a spec-level choice; divergence measurement pins observable behavior"
+  },
+  {
+   "id": "TV-T7",
+   "title": "CreateTaskResult dual-shape discrimination",
+   "grade": "A-structural",
+   "input": {
+    "result_anyOf": [
+     "working-form: taskId+status",
+     "immediate-result-form"
+    ]
+   },
+   "expected_verdict": "implementations must discriminate the anyOf correctly; wrong-branch acceptance = divergence",
+   "schema_anchor": "defs/CreateTaskResult",
+   "note": "defs/CreateTaskResult uses anyOf of two result shapes"
+  },
+  {
+   "id": "TV-T8",
+   "title": "tasks/update on a completed task (out-of-order lifecycle)",
+   "grade": "A-structural (dynamic pending)",
+   "input": {
+    "seq": [
+     {
+      "method": "tasks/get",
+      "params": {
+       "taskId": "T-003"
+      }
+     },
+     {
+      "method": "tasks/update",
+      "params": {
+       "taskId": "T-003",
+       "status": "working"
+      }
+     }
+    ]
+   },
+   "expected_verdict": "divergence candidate: accept-regression vs reject-terminal — UpdateTaskRequest has no state-machine constraint",
+   "schema_anchor": "defs/UpdateTaskRequest",
+   "note": "schema does not encode lifecycle order; observable behavior is the divergence surface"
+  }
+ ],
+ "references": {
+  "announcement": "blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate",
+  "sep": [
+   "SEP-2663",
+   "SEP-2322",
+   "SEP-2484"
+  ],
+  "ext_issues": [
+   37,
+   20
+  ]
+ }
+}

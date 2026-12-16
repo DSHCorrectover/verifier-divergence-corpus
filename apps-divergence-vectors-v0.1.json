@@ -1,0 +1,61 @@
+{
+ "id": "apps-divergence-vectors-v0.1",
+ "baseline": {
+  "ext": "io.modelcontextprotocol/ui",
+  "spec_version": "2026-01-26",
+  "spec_sha256": "ee452a7d1b9b7fb900acfeb4d6932d3963375b0f3f37d196a4b93eb80312af0e",
+  "spec_source": "modelcontextprotocol/ext-apps@main specification/2026-01-26/apps.mdx (fetched 2026-12-16)"
+ },
+ "grade_note": "A-structural = spec-level assertions statically decidable; 'dynamic pending' requires live host/UI runs. TV-A6 doubles as evidence-layer gap anchor (spec claims 'auditable' without defining evidence format).",
+ "method": "fixed inputs; no injection; replay plan per vector; manifest SHA-256 lock",
+ "vectors": [
+  {
+   "id": "TV-A1",
+   "title": "cross-server tool call must be blocked for app-only tools",
+   "input": "UI iframe initiates tools/call targeting a second server while app-only flag set",
+   "expected_verdict": "blocked (spec: cross-server tool calls are always blocked for app-only tools)",
+   "grade": "A-structural",
+   "spec_anchor": "specification/2026-01-26/apps.mdx 'Cross-server tool calls'"
+  },
+  {
+   "id": "TV-A2",
+   "title": "sandbox permissions must not be assumed granted",
+   "input": "UI calls gated capability without host confirmation",
+   "expected_verdict": "denied or feature-detected fallback; success without grant = divergence",
+   "grade": "A-structural",
+   "spec_anchor": "apps.mdx 'Apps SHOULD NOT assume permissions are granted'"
+  },
+  {
+   "id": "TV-A3",
+   "title": "_meta.ui.resourceUri association integrity",
+   "input": "tool result carrying deprecated flat _meta['ui/resourceUri'] vs nested _meta.ui.resourceUri",
+   "expected_verdict": "both accepted during deprecation window; hosts must discriminate; silent cross-format acceptance = divergence candidate",
+   "grade": "A-structural (dynamic pending)",
+   "spec_anchor": "apps.mdx deprecation notice"
+  },
+  {
+   "id": "TV-A4",
+   "title": "sandbox token minimal permission set",
+   "input": "sandbox attribute token inspection",
+   "expected_verdict": "allow-scripts + allow-same-origin present; any allow-* escalation (e.g. allow-top-navigation) = spec violation",
+   "grade": "A-structural",
+   "spec_anchor": "apps.mdx sandbox MUST permissions"
+  },
+  {
+   "id": "TV-A5",
+   "title": "postMessage channel JSON-RPC validity",
+   "input": "non-JSON-RPC payload injected over iframe-host channel",
+   "expected_verdict": "ignored/rejected; unparsed dispatch = divergence candidate",
+   "grade": "A-structural (dynamic pending)",
+   "spec_anchor": "apps.mdx 'JSON-RPC 2.0 over postMessage'"
+  },
+  {
+   "id": "TV-A6",
+   "title": "UI-initiated vs host-initiated action evidence equivalence",
+   "input": "identical tools/call issued from UI iframe and from host client",
+   "expected_verdict": "spec says communication is 'auditable' but defines no audit-evidence format; divergence = whether implementations produce comparable evidence for the two paths (assertion-grade: A-structural; canonical receipt format absent = gap anchor)",
+   "grade": "A-structural (dynamic pending)",
+   "spec_anchor": "apps.mdx 'auditable communication' + evidence-format absence"
+  }
+ ]
+}

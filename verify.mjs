@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // verify.mjs — replay harness: corpus consistency + verdict replay on YOUR stack.
 // Hard checks: manifest lock, small-order math, equation, pinned-dep verdicts (noble/tweetnacl).
-// Soft check: node:crypto — its verdict depends on the OpenSSL your Node was built with
-//             (recorded env: OpenSSL 3.5.8 → rejects all; e.g. Ubuntu 22.04 OpenSSL 3.0 → accepts some).
+// Soft check: node:crypto — its verdict depends on the NODE version, not on OpenSSL.
+//             The small-order rejection was added in nodejs/node#64026 and shipped in
+//             Node v24.19.0 (2026-08-03); Node 22.x and 23.x accept. Recorded env: Node 24.x.
+//             Same OpenSSL 3.5.7: Node 22.23.0 accepts, Node 24.20.0 rejects.
+//             The check runs inside verify(), not at key import — createPublicKey succeeds everywhere.
 //             A divergence here is DATA, not failure: append your row upstream.
 // Usage: git clone ... && npm i && node verify.mjs
 import { ed25519 } from '@noble/curves/ed25519.js';
@@ -87,14 +90,14 @@ for (let i = 0; i < V.vectors.length; i++) {
   const nc = (() => { try { return nodeVerify(null, M, createPublicKey({ key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(v.encoding_hex, 'hex')]), format: 'der', type: 'spki' }), S) === true; } catch { return false; } })();
   const recorded = r['node-crypto(OpenSSL3.5.8)'] === false;
   if (recorded ? nc !== false : true) {
-    // recorded env (OpenSSL 3.5.8) rejects all; other OpenSSL builds may accept — divergence is data
-    if (nc !== false) note(`node:crypto ACCEPTS ${v.cls} ${v.encoding_hex.slice(0, 12)}… on your OpenSSL — recorded rows say reject (OpenSSL 3.5.8). Divergence datum, please cite upstream.`);
+    // recorded env (Node >= 24.19.0) rejects all; Node 22.x/23.x may accept — divergence is data
+    if (nc !== false) note(`node:crypto ACCEPTS ${v.cls} ${v.encoding_hex.slice(0, 12)}… on your Node ${process.version} — recorded rows (Node >= 24.19.0) say reject. Divergence datum, please cite upstream.`);
   } else {
     console.log('PASS  node:crypto       rejects (matches recorded)');
   }
 }
 
 console.log('');
-if (softDiverge) console.log(`${softDiverge} node:crypto verdict(s) diverge from the recorded OpenSSL-3.5.8 environment — this is the phenomenon under study, not a harness failure. Report your OpenSSL version: node -e "console.log(process.versions.openssl)"`);
+if (softDiverge) console.log(`${softDiverge} node:crypto verdict(s) diverge from the recorded Node >= 24.19.0 environment — this is the phenomenon under study, not a harness failure. Report your Node version (the small-order check landed in nodejs/node#64026, Node v24.19.0, and is absent from Node 22.x/23.x): node -v`);
 console.log(fail ? `${fail} HARD FAILURES — corpus integrity problem, do not cite.` : 'HARD CHECKS ALL PASS — corpus integrity verified; divergence reproduced.');
 process.exit(fail ? 1 : 0);

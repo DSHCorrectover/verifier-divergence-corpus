@@ -1,7 +1,9 @@
 // verifier-divergence-corpus 构建器：
 // ① 枚举 ed25519 全部小阶点（order 1/2/4/8，正负两个编码）
 // ② 生成两族零密钥伪造向量：ZERO（R=I,S=0）与 RSB（R=S·B, S 规范）
-// ③ 五验证器实测裁决矩阵（noble×3 选项 / tweetnacl / node:crypto=OpenSSL / opensslCLI / pyca）
+// ③ 五验证器实测裁决矩阵（noble×3 选项 / tweetnacl / node:crypto(=Node 版本，非 OpenSSL) / opensslCLI / pyca）
+// 注意：下面 r['node-crypto(OpenSSL3.5.8)'] 的键名是历史命名，实际度量的是 Node >= 24.19.0 在 verify() 内的
+// small-order 检查（nodejs/node#64026）；键名已锁进 rows.json，不改名以免破坏 manifest SHA。
 // ④ SHA-256 清单锁定
 import { ed25519 } from '@noble/curves/ed25519.js';
 import nacl from 'tweetnacl';

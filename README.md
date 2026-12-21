@@ -19,12 +19,20 @@ The same zero-secret forgery — a public key taken from the 8-point small-order
 
 | Verifier (same machine, same vectors) | accepts enumerated R=S·G forgery | accepts all-zero signature |
 |---|---|---|
-| @noble/curves 2.4.0 `verify()` **default** | **8/8** | **8/8** |
-| @noble/curves 2.4.0 `{zip215:false}` | 0/8 | 0/8 |
-| tweetnacl (latest) | 8/8 | 4/8 |
-| OpenSSL CLI 3.5.7 (`pkeyutl -rawin`) | 8/8 | 4/8 |
-| pyca/cryptography 44.0.3 | 8/8 | 4/8 |
-| node:crypto (OpenSSL 3.5.8 lib) | 0/8 | 0/8 |
+| @noble/curves 2.4.0 `verify()` **default** | **10/10** | **10/10** |
+| @noble/curves 2.4.0 `{zip215:true}` | 10/10 | 0/10 |
+| @noble/curves 2.4.0 `{zip215:false}` | 0/10 | 0/10 |
+| tweetnacl (latest) | 10/10 | 5/10 |
+| OpenSSL CLI 3.5.7 (`pkeyutl -rawin`) | 10/10 | 5/10 |
+| pyca/cryptography 44.0.3 | 10/10 | 5/10 |
+| pyca/cryptography 51.0.1 | 10/10 | 1/10 |
+| jwcrypto 1.6.3 | 4/10 | 2/10 |
+| python-jose 3.5.0 | 0/10 | 0/10 |
+| pycryptodome | 0/10 | 0/10 |
+| Bouncy Castle 1.78.1 (JCA) | 0/10 | 0/10 |
+| node:crypto (**Node ≥ 24.19.0**; OpenSSL 3.5.8 lib) | 0/10 | 0/10 |
+
+> **Label note (2026-12-21).** This row measures **Node**, not OpenSSL. The small-order check was added in nodejs/node#64026 (*crypto: reject small-order EdDSA points during verify*, commit 7907134734) and shipped in Node v24.19.0 on 2026-08-03; it appears in `CHANGELOG_V24.md` and in neither `CHANGELOG_V22.md` nor `CHANGELOG_V23.md`. Control: same OpenSSL 3.5.7 — Node 22.23.0 accepts, Node 24.20.0 rejects. Node 22.24.0 carries OpenSSL 3.5.10, the newest in the tree, and still accepts. The check runs inside `verify()`, not at key import — `createPublicKey` succeeds on every version tested, so this is not a parsing or SPKI-encoding difference.
 
 ## ⚠️ Erratum 2026-12-03 (v1.1) — builder defects fixed, vector locks re-issued
 
@@ -101,7 +109,7 @@ If you find a flaw in the corpus or the harness, open an issue — we will absor
 
 External verifiers are invited to donate rows: run `node verify.mjs` on your stack, and submit your environment + verdict matrix (per-vector accept/reject incl. the `-noncanon` vectors) via PR or issue. Requirements:
 
-1. name the exact verifier + version + build environment (OpenSSL version for node:crypto, etc.),
+1. name the exact verifier + version + build environment (**Node version** for node:crypto — the small-order check is a Node-level change since v24.19.0, not an OpenSSL one; plus OpenSSL/Python versions for the other legs),
 2. keep vector bytes untouched (`manifest.sha256` is the arbiter),
 3. new *vectors* (not rows) need deterministic generation math in the PR description — small-order membership provable (8P = I).
 
@@ -156,7 +164,7 @@ Replay: `node verify-payment-v2.mjs` (mutation-tested). Grade: A-structural — 
 ## v1.1（2026-12-03）
 
 - 枚举扩展至 10 编码：新增 order1-signbit / order2-signbit（x=0 小阶点符号位置位非规范编码，Prokura 独立发现并修复于 prokura-network/prokura-verify#11）
-- 五验证器矩阵重跑：signbit 变体零秘密伪造在 noble/tweetnacl/openssl-cli/pyca 全部 ACCEPT，仅 node:crypto SPKI 路径 reject
+- 五验证器矩阵重跑：signbit 变体零秘密伪造在 noble/tweetnacl/openssl-cli/pyca 全部 ACCEPT，仅 node:crypto reject（该行度量的是 Node ≥ 24.19.0 在 `verify()` 内新增的 small-order 检查，不是 OpenSSL、也不是 SPKI/解析差异——`createPublicKey` 在所有被测版本上均成功）
 - manifest.sha256 全量重锁
 
 ## IETF normative citation

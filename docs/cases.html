@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correctover — Field Cases</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#111827;--mut:#5b6472;--acc:#4338ca;--line:#e5e8ef}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:30px 0 8px}
+.tag{color:var(--mut);font-size:14px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--mut)}
+p{margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Field cases</h1>
+<p class="tag">Short, desensitized cases from real verification work. Every claim links to a public anchor; full anchors and one-command replays on the <a href="index.html">anchors page</a>. 中版本随落地页发布。</p>
+
+<h2>Case 1 — The block that never happened</h2>
+<div class="card"><p>An agent framework reported a tool call as blocked. The call actually executed four times before the block landed — the report was true at the reporting layer and false at the execution layer. We didn't find this by reading code; we found it by counting executions outside the wrapper, with a counter the agent could not influence. A third party reproduced the finding independently and the maintainers confirmed it in public.</p>
+<p class="note">Lesson: <b>a block report is a claim, not a fact.</b> Counting real side effects is the only way to know which one you have.</p></div>
+
+<h2>Case 2 — Two-way tightening: 0/12 → 7/12</h2>
+<div class="card"><p>We handed an independent standards team our 12 conformance cases and asked them to run it cold. They scored 0/12 — and their failure report showed 10 of the failures were defects in <i>our</i> files, not their runner. We fixed the files and re-anchored; rerun reached 7/12, and the remaining divergence was a genuine spec ambiguity both sides agreed to leave to the text. Along the way our cases caught a defect in <i>their</i> checker, which they committed to tighten. Both sides got stricter in one loop.</p>
+<p class="note">Lesson: <b>the verifier's own errors are part of the record.</b></p></div>
+
+<h2>Case 3 — An outside pair of Macs</h2>
+<div class="card"><p>We published a frozen fixture and an independent council replayed it on two separate machines: canonical record 412 bytes, SHA-256 matched, seven offline integrity and negative-control checks passed. Their write-up also stated the boundary precisely — bytes and internal linkage verified, on-chain inclusion not confirmed.</p>
+<p class="note">Lesson: that last sentence is the one we value most — <b>a third party defending our honesty boundary is worth more than a longer pass list.</b></p></div>
+
+<h2>Case 4 — The SDK that walked away</h2>
+<div class="card"><p>We asked a major agent SDK, in public, who is accountable when an external operation's outcome is uncertain — did it complete, is retry safe. The maintainers closed the discussion with a clear sentence: those decisions are left to applications and tool implementations. We read that as scope honesty, not deflection.</p>
+<p class="note">Lesson: the SDK decides what to run; <b>someone independent has to establish what actually happened.</b></p></div>
+
+<p class="note" style="margin-top:32px"><a href="index.html">← Verifiable anchors</a></p>
+</div>
+</body>
+</html>

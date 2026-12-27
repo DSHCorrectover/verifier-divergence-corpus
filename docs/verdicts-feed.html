@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verdicts Feed — independently verifiable agent-action evidence | Correctover</title>
+<meta name="description" content="A continuously updated feed of independently recomputable verdicts on AI agent actions: three-state dispositions, pinned vectors, offline replay. Free sample stream, subscription feed for teams.">
+<style>
+:root{--bg:#0c1420;--card:#12202f;--line:#22364d;--text:#e8eef6;--muted:#8fa3b8;--accent:#3ea6ff;--ok:#3ecf8e;--fail:#ff7a7a;--unk:#e0b34d}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;max-width:860px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+nav{display:flex;gap:1rem;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:2rem}
+nav .links{display:flex;gap:1rem;flex-wrap:wrap;font-size:.92rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+h1{font-size:1.9rem;line-height:1.25;margin:.5rem 0 1rem}
+h2{font-size:1.3rem;margin:2.5rem 0 .8rem}
+p{margin:.6rem 0}
+.lede{font-size:1.06rem;color:var(--muted)}
+.hook{color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;margin:1rem 0}
+.vhead{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
+.vhead .src{font-weight:700}
+.badge{font-size:.72rem;font-weight:700;padding:.15rem .5rem;border-radius:99px;letter-spacing:.03em}
+.b-ok{background:rgba(62,207,142,.15);color:var(--ok)}
+.b-unk{background:rgba(224,179,77,.15);color:var(--unk)}
+.b-na{background:rgba(143,163,184,.15);color:var(--muted)}
+.meta{font-size:.85rem;color:var(--muted);word-break:break-all}
+.meta code{background:#0a1017;border:1px solid var(--line);border-radius:4px;padding:.05rem .35rem;font-size:.8rem;color:var(--accent)}
+.cancannot{font-size:.86rem;margin-top:.5rem;color:var(--muted)}
+.cancannot b{color:var(--text)}
+.tiers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9rem;margin:1.2rem 0}
+@media(max-width:700px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem;display:flex;flex-direction:column}
+.tier.hot{border-color:var(--accent)}
+.tier h3{font-size:1.02rem;margin-bottom:.3rem}
+.tier .price{font-size:1.35rem;font-weight:800;color:var(--accent);margin:.2rem 0 .6rem}
+.tier ul{list-style:none;padding:0;font-size:.87rem;color:var(--muted);flex:1}
+.tier li{margin:.35rem 0;padding-left:1.1rem;position:relative}
+.tier li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+.cta{display:inline-block;background:var(--accent);color:#0c1420;font-weight:700;padding:.65rem 1.3rem;border-radius:8px;text-decoration:none;margin-top:.8rem;font-size:.92rem}
+.cta.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.small{font-size:.84rem;color:var(--muted)}
+.hr{border-top:1px solid var(--line);margin:2.2rem 0 1.6rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1.2rem;font-size:.84rem;color:var(--muted)}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="./" style="color:var(--text)">Correctover</a>
+  <div class="links">
+    <a href="https://correctover.pages.dev/">Product</a>
+    <a href="./verdicts-feed.html" style="color:var(--text);font-weight:600">Verdicts Feed</a>
+    <a href="https://correctover.pages.dev/checkout">Checkout</a>
+  </div>
+</nav>
+
+<h1>Verdicts Feed</h1>
+<p class="lede"><span class="hook">When self-audit isn't enough — what can you and your counterparties, regulators, or customers independently verify that your own agents can't establish?</span></p>
+<p class="lede">Correctover = <b>independently verifiable disposition data on AI agent actions</b>. Every verdict below is a three-state disposition (<code style="color:var(--ok)">pass</code> / <code style="color:var(--fail)">fail</code> / <code style="color:var(--unk)">not established</code>) over pinned, SHA-locked inputs, replayable offline with a stdlib-only command — no trust in our infrastructure required. That's the point.</p>
+
+<h2>Public sample stream <span class="small">(free tier — this page is the sample)</span></h2>
+<p class="small">Each entry: source anchor (public commit / issue / run record), disposition, scope, and what the evidence can and cannot establish. Aggregated stream metrics update with each public conformance run we process.</p>
+
+<div class="card">
+  <div class="vhead"><span class="src">ATDRP conformance run 2 (re-anchored)</span><span class="badge b-na">mixed</span><span class="meta">2026-12-26 · run by <a href="https://github.com/trucehq" style="color:var(--accent)">trucehq</a></span></div>
+  <p class="small">Independent council re-ran our 12-case ATDRP conformance set against their checker: <b>0/12 → 7/12 after two-way fixing</b>. Five divergence entries itemized; S2 re-anchored at <code>81437f3c</code>. Defects were caught on <i>both</i> sides — including a checker bug they confirmed they would tighten (missing-claim cases must reject, not return empty).</p>
+  <p class="cancannot"><b>Can establish:</b> checker behavior on pinned case files at a given commit. <b>Cannot establish:</b> which textual reading of ambiguous clauses is correct (5 items queued for editor adjudication).</p>
+  <p class="meta">anchor: github.com/trucehq/ATDRP · <code>sha256 81437f3c…</code> · record: OPEN-ITEMS conformance ledger</p>
+</div>
+
+<div class="card">
+  <div class="vhead"><span class="src">x402 delivery-recovery — verifier_absent</span><span class="badge b-ok">adopted normative</span><span class="meta">2026-12 · spec thread #4127 / replay #4563</span></div>
+  <p class="small">Our probe/gap separation (verifier-absent = evidence <i>not established</i>, distinct from pass/fail) was adopted as <b>normative vocabulary</b> in the x402 draft-4 delivery-recovery flow after third-party re-verification (comment 7908650327). Same three-state vector set dual-fed to agentproto CMN-14.</p>
+  <p class="cancannot"><b>Can establish:</b> that a settlement chain's receipts are absent from an export (omission visible only from outside). <b>Cannot establish:</b> that bytes correspond to live production events, or business intent.</p>
+  <p class="meta">anchor: github.com/x402 issue #4127, #4563 · <code>verifier_absent (normative)</code></p>
+</div>
+
+<div class="card">
+  <div class="vhead"><span class="src">Verifier-divergence corpus — independent replay</span><span class="badge b-ok">2/2 replayed</span><span class="meta">2026-12 · independent council, two machines</span></div>
+  <p class="small">Council members re-ran our frozen intake vectors on their own hardware: <b>2/2 accepted against our intake spec</b>, seven offline checks each. Corpus locked at <code>0c517462</code>, registered <code>DOI 10.5281/zenodo.24618874</code>, stdlib-only offline replay, deterministic.</p>
+  <p class="cancannot"><b>Can establish:</b> verifier divergence on pinned inputs across implementations. <b>Cannot establish:</b> anything outside the frozen vector set.</p>
+  <p class="meta">anchor: <a href="https://dshcorrectover.github.io/verifier-divergence-corpus/" style="color:var(--accent)">corpus anchors page</a> · <code>0c517462</code> · <code>10.5281/zenodo.24618874</code></p>
+</div>
+
+<div class="card">
+  <div class="vhead"><span class="src">Agent payment — FIRST_SEEN verdict → upstream fix</span><span class="badge b-ok">merged</span><span class="meta">2026-12 · third-party PR, 24h closed loop</span></div>
+  <p class="small">Our FIRST_SEEN disposition on a payment-tool guard gap was picked up by an independent contributor; fix <b>merged within 24h</b> after our three-anchor file-level verification. Snapshot is deterministically recomputable from the manifest — third-party verifiable by construction.</p>
+  <p class="cancannot"><b>Can establish:</b> guard behavior at pinned commit/manifest. <b>Cannot establish:</b> deploy-time configuration of any production instance.</p>
+  <p class="meta">anchor: public issue/PR record · attribution to implementing party per our ledger policy</p>
+</div>
+
+<div class="card">
+  <div class="vhead"><span class="src">SDK escrow — official abstention, external-effect gap</span><span class="badge b-unk">gap logged</span><span class="meta">2026-12 · maintainer statement on record</span></div>
+  <p class="small">SDK maintainer stated, on the record, that authorization-vs-effect reconciliation decisions are <b>"left to applications"</b> — the exact vacuum our two pillars (independent third party × continuous verification) occupy. Logged as a structural gap, not a defect.</p>
+  <p class="cancannot"><b>Can establish:</b> the maintainer statement's existence and wording (public thread). <b>Cannot establish:</b> any specific deployment's exposure.</p>
+  <p class="meta">anchor: public repo discussion, maintainer quote on record</p>
+</div>
+
+<p class="small">Corpus backing: 229,827 pre-registered vectors · 6 dataset libraries · DOI-frozen · government-registered dataset — <b>these are the backing assets, not a full public stream</b>. Public pages carry samples + metadata + aggregate metrics; full feed, private slices, and API/webhook delivery are subscription-only.</p>
+
+<div class="hr"></div>
+<h2>Tiers</h2>
+<div class="tiers">
+  <div class="tier">
+    <h3>Sample</h3>
+    <p class="price">Free</p>
+    <ul>
+      <li>Public verdict stream (this page)</li>
+      <li>Three-state dispositions + anchors</li>
+      <li>Aggregate metrics</li>
+      <li>Intake spec, read-only</li>
+    </ul>
+    <a class="cta ghost" href="#subscribe">Subscribe below for the live feed</a>
+  </div>
+  <div class="tier hot">
+    <h3>Probe</h3>
+    <p class="price">$99–$499 <small style="font-size:.75rem;color:var(--muted)">one-shot</small></p>
+    <ul>
+      <li>One pinned vector set, scoped to your surface</li>
+      <li>Offline replay pack (stdlib-only, deterministic)</li>
+      <li>Verdict report with can/cannot per item</li>
+      <li>SHA-256 input lock + disposition JSON</li>
+      <li>Covers public/community data only</li>
+    </ul>
+    <a class="cta" href="https://correctover.pages.dev/checkout">Order a probe</a>
+  </div>
+  <div class="tier">
+    <h3>Feed</h3>
+    <p class="price">$499–$999 <small style="font-size:.75rem;color:var(--muted)">/month</small></p>
+    <ul>
+      <li>Continuous verdicts feed (weekly batch)</li>
+      <li>Delivery: JSON API / MCP / Webhook</li>
+      <li>New divergence vectors as they are registered</li>
+      <li>Cross-implementation baseline updates</li>
+      <li>Covers public/community data only · no production-code changes</li>
+    </ul>
+    <a class="cta" href="https://correctover.pages.dev/checkout">Start a feed subscription</a>
+  </div>
+</div>
+
+<div class="card" id="subscribe">
+  <h2 style="margin-top:0;font-size:1.1rem">Scope &amp; boundaries (stated up front)</h2>
+  <ul class="small" style="list-style:disc;padding-left:1.3rem">
+    <li><b>Coverage:</b> public and community-sourced data only. We do not ingest your private traffic, production logs, or internal corpora on these tiers.</li>
+    <li><b>Frequency:</b> Feed tier = weekly batch (Wednesday, UTC); Probe tier = one-shot delivery.</li>
+    <li><b>Format:</b> disposition JSON (three-state, SHA-locked inputs) · MCP tool · Webhook push. Sample payloads on request.</li>
+    <li><b>We do not:</b> modify your production code, act inside your systems, or issue certifications / SLA guarantees. Dispositions are evidence, not attestations of compliance.</li>
+    <li><b>Honesty rule:</b> missing anchors are never graded pass. <i>Not established</i> is a first-class outcome — if the evidence doesn't exist, the verdict says so.</li>
+    <li><b>Independence:</b> we grade our own artifacts by the same rules and publish our misses (see run records above — 0/12 was partly ours).</li>
+  </ul>
+  <p class="small">Need an independent-audit engagement (conflict-isolated judgment, dispute dossier, evidence pack) instead of self-serve? That is a separate, quoted track — <a href="https://correctover.pages.dev/agent-audit" style="color:var(--accent)">independent audit overview</a>.</p>
+</div>
+
+<footer>
+  Correctover — independently verifiable disposition data on AI agent actions.<br>
+  <a href="https://correctover.pages.dev/checkout">Checkout</a> · <a href="https://correctover.pages.dev/offline-verifiable-receipts">Evidence</a> · <a href="https://correctover.pages.dev/company">Company</a><br>
+  <span class="small">All verdict samples reference public records; reproduction commands are deterministic and offline. Contact: wangguigui@correctover.com</span>
+</footer>
+</body>
+</html>

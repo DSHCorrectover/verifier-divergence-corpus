@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correctover — Trust Page / Verifiable Anchors</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#111827;--mut:#5b6472;--acc:#4338ca;--line:#e5e8ef}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:38px 0 10px}
+.tag{color:var(--mut);font-size:14px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+.card b{display:block;margin-bottom:4px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+code{background:#eef0f6;border-radius:4px;padding:1px 6px;font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Verifiable anchors</h1>
+<p class="tag">Correctover — independent verification of AI agent actions. Every claim below links to a public, replayable artifact. When evidence is missing we report <code>not established</code>, not a guess.</p>
+
+<h2>Standards & registered assets</h2>
+<div class="card"><b>IETF Internet-Draft — CCS (individual submission, not an RFC or IETF endorsement)</b>
+<a href="https://datatracker.ietf.org/doc/draft-correctover-ccs/">draft-correctover-ccs</a> · rev 12, expires 2027-06-18</div>
+<div class="card"><b>Registered data assets (DOI)</b>
+<a href="https://doi.org/10.5281/zenodo.24618874">10.5281/zenodo.24618874</a> — verifier-divergence corpus · <a href="https://doi.org/10.5281/zenodo.24072293">10.5281/zenodo.24072293</a> — erratum release v0.2.1</div>
+
+<h2>Third-party independent replays</h2>
+<div class="card"><b>SYCEE intake replay — 2/2</b>
+Frozen fixture delivered under our intake spec, independently replayed 2/2 with stdlib crypto only. Credited to SYCEE as source.
+<span class="note">source delivery <a href="https://github.com/ruiruii/sycee/commit/122d6b483fef80188da1b54cad4d29aa8486abbe">ruiruii/sycee <code>122d6b4</code></a> · frozen revision <code>36e29ea</code> · aggregate digest <code>6a910e57…3918</code></span></div>
+<div class="card"><b>CSOAI Council replay — 2 Macs, 7 offline checks</b>
+Independent verification of supplied fixture bytes: canonical record 412 bytes, SHA-256 match, integrity and negative-control checks passed; on-chain inclusion honestly declared out of scope.
+<span class="note"><a href="https://github.com/x402-foundation/x402/issues/4127">x402-foundation/x402#4127</a>, comment <code>7990047128</code> · replay env Python/OpenSSL @ <code>90ca9a35</code></span></div>
+<div class="card"><b>ATDRP two-round cycle — 0/12 → 7/12</b>
+Independent team re-ran our 12 cases with no guidance; joint fixing reached 7/12 and our case set caught a defect in their checker, which they committed to tighten. Dead ends recorded, not hidden.</div>
+<div class="card"><b>Free Association Experiment 0 — clean run recorded</b>
+Both designed claims confirmed; five unreachable discovery targets counted as valid dead-end findings per the agreed text.</div>
+
+<h2>Community adoption</h2>
+<div class="card"><b>openai-agents-python — upstream fix merged</b>
+Tenant-binding vector reproduced by maintainers; fix merged and shipped in release. <span class="note">PR #6179, release 0.26.x</span></div>
+<div class="card"><b>CoreGuard credit spec — zero-byte adoption</b>
+Our vector data referenced in a third-party normative credit spec with source commit and file-tree SHA-256 pinned; attribution to implementer.</div>
+
+<h2>Verification vocabulary</h2>
+<div class="card">Every verdict is <b>pass / fail / not established</b>. Missing anchors are reported, never silently filled. Pre-registered verdicts, declared digest scope, negative controls — the same discipline we apply to our own claims (including correcting our own first-pass recompute errors in the open).</div>
+
+<p class="note" style="margin-top:36px">Contact for scoped verification engagements: wangguigui@correctover.com · Public threads stay commercial-free; pricing is quoted 1:1 after written scoping only.</p>
+</div>
+</body>
+</html>

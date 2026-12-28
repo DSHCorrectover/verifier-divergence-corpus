@@ -1,0 +1,33 @@
+name: gform-fetch
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+        description: "viewform URL to snapshot"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch form snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p gform-snapshot
+          U="${{ github.event.inputs.url }}"
+          curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36" "$U" -o gform-snapshot/form.html
+          test -s gform-snapshot/form.html || { echo "EMPTY FORM FETCH"; exit 1; }
+          N=$(grep -c "entry\." gform-snapshot/form.html || true)
+          echo "entry markers: $N"
+          test "$N" -gt 0 || { echo "NO ENTRY IDS - ABORT"; exit 1; }
+      - name: Commit snapshot
+        run: |
+          set -euo pipefail
+          test -s gform-snapshot/form.html || { echo "NO ARTIFACTS - ABORT"; exit 1; }
+          git config user.name "Guigui Wang"
+          git config user.email "wangguigui@correctover.com"
+          git add gform-snapshot/form.html
+          git commit -m "gform snapshot: AO proposal form fields (replayable channel evidence)"
+          git push

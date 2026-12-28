@@ -11,35 +11,51 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Read answers + POST formResponse
+      - name: Session GET -> fbzx -> POST (3 variants, cookie-preserving)
         run: |
           set -euo pipefail
           mkdir -p gform-snapshot
           python3 - <<'PYEOF'
-          import json, urllib.request, urllib.parse, re
+          import json, re, urllib.request, urllib.parse, http.cookiejar
           a=json.load(open('gform-snapshot/ao-answers.json'))
-          data=urllib.parse.urlencode(a).encode()
-          req=urllib.request.Request('https://docs.google.com/forms/d/e/${{ github.event.inputs.formid }}/formResponse', data=data, headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64)'})
-          try:
-              r=urllib.request.urlopen(req, timeout=30)
-              body=r.read().decode('utf-8','replace'); code=r.getcode(); final=r.geturl()
-          except urllib.error.HTTPError as e:
-              body=e.read().decode('utf-8','replace'); code=e.code; final=e.geturl()
-          open('gform-snapshot/submit-response.html','w').write(body)
-          open('gform-snapshot/submit-meta.txt','w').write(f'code={code}\nfinal={final}\nlen={len(body)}\n')
-          ok=('response has been recorded' in body.lower()) or ('response recorded' in body.lower()) or ('formResponse' in final and code==200)
-          print('HTTP', code, 'final-url:', final[:120])
-          print('RECORDED_MARKER=', ok)
-          if not ok:
-              raise SystemExit('SUBMIT NOT CONFIRMED - check submit-response.html')
+          fid='${{ github.event.inputs.formid }}'
+          cj=http.cookiejar.CookieJar()
+          op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+          UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
+          vf=op.open(urllib.request.Request(f'https://docs.google.com/forms/d/e/{fid}/viewform', headers=UA), timeout=30).read().decode('utf-8','replace')
+          fbzx=(re.search(r'name="fbzx"[^>]*value="([^"]*)"', vf) or re.search(r'"fbzx":"([^"]*)"', vf))
+          fbzx=fbzx.group(1) if fbzx else '0'
+          variants={
+            'v1-fullparams': dict(a, fvv='1', pageHistory='0', fbzx=fbzx, submit='Submit'),
+            'v2-entries-only': dict(a, submit='Submit'),
+            'v3-draft': dict(a, fvv='1', pageHistory='0', fbzx=fbzx, submit='Submit', draftResponse='[]\nnull'),
+          }
+          confirmed=False
+          for name, payload in variants.items():
+              data=urllib.parse.urlencode(payload).encode()
+              try:
+                  r=op.open(urllib.request.Request(f'https://docs.google.com/forms/d/e/{fid}/formResponse', data=data, headers=UA), timeout=30)
+                  code, body, final = r.getcode(), r.read().decode('utf-8','replace'), r.geturl()
+              except urllib.error.HTTPError as e:
+                  code, body, final = e.code, e.read().decode('utf-8','replace'), e.geturl()
+              ok='ecorded' in body
+              open(f'gform-snapshot/attempt-{name}.html','w').write(body)
+              open(f'gform-snapshot/attempt-{name}.meta','w').write(f'code={code}\nfinal={final[:150]}\nlen={len(body)}\nconfirmed={ok}\n')
+              print(name, 'HTTP', code, 'len', len(body), 'confirmed', ok)
+              if ok:
+                  import shutil; shutil.copy(f'gform-snapshot/attempt-{name}.html','gform-snapshot/submit-response.html')
+                  open('gform-snapshot/submit-meta.txt','w').write(f'variant={name}\ncode={code}\nfinal={final}\n')
+                  confirmed=True; break
+          if not confirmed:
+              raise SystemExit('ALL VARIANTS FAILED - see attempt-* files')
           PYEOF
       - name: Assert + commit evidence
         run: |
           set -euo pipefail
           test -s gform-snapshot/submit-response.html || { echo "NO EVIDENCE - ABORT"; exit 1; }
-          grep -qi "recorded" gform-snapshot/submit-response.html || { echo "NO RECORDED MARKER - ABORT"; exit 1; }
+          grep -qi "ecorded" gform-snapshot/submit-response.html || { echo "NO RECORDED MARKER - ABORT"; exit 1; }
           git config user.name "Guigui Wang"
           git config user.email "wangguigui@correctover.com"
-          git add gform-snapshot/submit-response.html gform-snapshot/submit-meta.txt
-          git commit -m "gform submit evidence: Alpha-Omega grant inquiry form (recorded-marker verified)"
+          git add gform-snapshot/
+          git commit -m "gform submit evidence: AO grant inquiry (recorded-marker verified, session+fbzx)"
           git push

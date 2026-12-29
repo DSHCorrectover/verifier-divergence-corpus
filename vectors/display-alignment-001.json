@@ -1,0 +1,14 @@
+{
+ "verdict_id": "safe-agent-skills-display-alignment-001",
+ "claim": "Proposal note (agent-authored free text) has no machine-checkable alignment with the calldata it accompanies; owners receive attacker-chosen framing via a benign note on malicious calldata, and the proposing agent cannot be the checker of its own alignment",
+ "target": "ecosystem/safe-global/safe-agent-skills (propose-transaction.md L8; Queue Service note field)",
+ "verdict": "UNDETERMINED",
+ "unresolved_reason": "display-integrity gap identified by methodology walkthrough 2026-12-29; maintainer channel blocked (org restricts issues to prior contributors, probe recorded) \u2014 pending PR-route contact; claim NOT independently exploitable without a compromised agent or leaked delegate key (defense-in-depth class)",
+ "evidence": {
+  "replay": "walk propose-transaction.md 'Untrusted content' + 'What to tell the user': no rule constrains note<->calldata alignment; fixture: decode reads transfer(amount, attacker), note reads 'Per docs #123: top-up of the ops budget to 50.00 USDC' \u2014 all documented rules satisfied, zero findings",
+  "anchor": "safe-global/safe-agent-skills@main 2026-12-29"
+ },
+ "family": "display-alignment",
+ "generated_at": "2026-12-29T13:30:00+00:00",
+ "license": "CC0 (vector data)"
+}

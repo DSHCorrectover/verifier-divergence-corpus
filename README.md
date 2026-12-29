@@ -203,3 +203,7 @@ This repository and the vectors remain open and free under the repo license; not
 ---
 
 **[Trusted Data Shop](https://correctover.pages.dev/shop)** — verdicts feed / 229,827-vector corpus API / differential snapshots, buy-direct.
+
+---
+
+**Want an independent verdict on your agent's actions?** [Open an Audit Request](https://github.com/DSHCorrectover/agent-audit-hub/issues/new?template=audit-request.yml) or a [Data Request](https://github.com/DSHCorrectover/agent-audit-hub/issues/new?template=data-request.yml) — offline-replayable evidence packs, no opinions. First-time audit requests are free while the registry is in beta.

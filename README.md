@@ -2,6 +2,8 @@
 
 [![gate-selftest](https://github.com/DSHCorrectover/verifier-divergence-corpus/actions/workflows/gate-selftest.yml/badge.svg)](https://github.com/DSHCorrectover/verifier-divergence-corpus/actions/workflows/gate-selftest.yml) 
 
+<img src="docs/verify-asciinema.svg" width="800" alt="node verify.mjs replay — 62 PASS">
+
 > Notes, vectors, and replay scripts for our upstream verification work are collected at [correctover-api.pages.dev/battlefield](https://correctover-api.pages.dev/battlefield)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24618874.svg)](https://doi.org/10.5281/zenodo.24618874) **Reproduction dataset published:** this repository is archived and citable as [10.5281/zenodo.24618874](https://doi.org/10.5281/zenodo.24618874) (2026-11-28; 20 files, manifest-locked; independent third-party verification log included).

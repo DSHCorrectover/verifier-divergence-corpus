@@ -1,0 +1,9 @@
+name: gate-selftest
+on:
+  workflow_dispatch:
+jobs:
+  self:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run our own gate through the published composite path
+        uses: DSHCorrectover/verifier-divergence-corpus@main

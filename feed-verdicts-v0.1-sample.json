@@ -1,0 +1,48 @@
+{
+  "feed": "correctover-verdicts-feed",
+  "version": "0.1",
+  "generated_at": "2026-12-29T03:51:04.121369+00:00",
+  "license": "free tier: this sample only; full feed via subscription (see FUNDING / feed page)",
+  "schema": {
+    "verdict_id": "stable id",
+    "claim": "normative claim under test",
+    "target": "ecosystem/implementation",
+    "verdict": "PASS | FAIL | UNDETERMINED",
+    "evidence": {
+      "replay": "command",
+      "anchor": "commit or vector id"
+    }
+  },
+  "samples": [
+    {
+      "verdict_id": "ed25519-small-order-nonrejection",
+      "claim": "small-order public keys are rejected per RFC 8032 (non-rejection = divergence)",
+      "target": "ed25519 implementations (multi-vendor matrix)",
+      "verdict": "PASS (spec) / vendor-dependent",
+      "evidence": {
+        "replay": "node verify.mjs",
+        "anchor": "vectors.json sig_zero_hex + manifest.sha256"
+      }
+    },
+    {
+      "verdict_id": "vendor-matrix-snapshot",
+      "claim": "cross-implementation divergence matrix, ten-vendors check",
+      "target": "0 vendor implementations",
+      "verdict": "UNDETERMINED (see ten-vendors-latest.json)",
+      "evidence": {
+        "replay": "python3 ten-vendors-check.py",
+        "anchor": "ten-vendors-latest.json"
+      }
+    },
+    {
+      "verdict_id": "x402-payment-divergence-v2",
+      "claim": "payment verification divergence vectors (per-vector PASS/FAIL/UNDETERMINED)",
+      "target": "x402 payment verification implementations",
+      "verdict": "see payment-vectors-v2.json",
+      "evidence": {
+        "replay": "node verify-payment-v2.mjs",
+        "anchor": "payment-vectors-v2.json (8 entries)"
+      }
+    }
+  ]
+}

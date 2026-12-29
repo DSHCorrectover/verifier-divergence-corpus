@@ -1,5 +1,7 @@
 # verifier-divergence-corpus
 
+<p align="center"><img src="assets/social-preview.png" alt="Correctover — independently verifiable verdict data for AI agent actions" width="720"></p>
+
 [![gate-selftest](https://github.com/DSHCorrectover/verifier-divergence-corpus/actions/workflows/gate-selftest.yml/badge.svg)](https://github.com/DSHCorrectover/verifier-divergence-corpus/actions/workflows/gate-selftest.yml) 
 
 <img src="docs/verify-asciinema.svg" width="800" alt="node verify.mjs replay — 62 PASS">

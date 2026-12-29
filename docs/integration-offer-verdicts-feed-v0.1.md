@@ -1,4 +1,4 @@
-# Integration proposal: verdicts feed × AAIF worked-case contributors — v0.1 (2026-12-29)
+# Integration proposal: verdicts feed × AAIF worked-case contributors — v0.2 (2026-12-29; v0.1 same day)
 
 **Positioning** (unchanged, per public facts card): independent, verifiable verdict data on AI-agent actions. Two pillars only: (1) independent-third-party verdicts, (2) continuous verification (gate + verdicts feed). No one-off reviews. This document turns the AAIF worked-case table into an integration path — public, no prices on this page, commercial terms discussed privately per participant.
 
@@ -14,7 +14,19 @@
 
 **The seam is #11's Row 4**: an external, non-participant verdict layer that none of the pre/during-action assets reach alone.
 
-## Three integration shapes (all with free tiers, no signup wall)
+## Commercial structure (explicit, prices quoted privately per scope — no numbers on public pages, per our terms hygiene)
+
+Every shape has a **free evaluation tier** (so a contributor can verify the mechanism before committing) and a **paid production tier**:
+
+| Shape | Free evaluation tier | Paid production tier |
+|---|---|---|
+| 1. Corpus third-party feeding | always free, attribution stays with contributor | — (feeding stays free; value accrues to the shared corpus both sides sell against) |
+| 2. Verdicts feed subscription | public sample rows, pinned | **paid**: per-scope subscription (claim classes × volume × delivery), quoted privately, invoice on agreement |
+| 3. Conformance gate for receipt specs | free for public specs | **paid**: private-spec gates + per-release verdict reports for closed corpora |
+
+**Purchasing path for production tiers**: private quote → invoice → feed/gate credentials. Evaluation tiers carry no signup wall; production tiers begin at a signed scope.
+
+## Three integration shapes
 
 1. **Corpus third-party feeding** (already our published process): contributor vectors enter `verifier-divergence-corpus` pinned + attributed to the contributor, CC0 on vector data. Raises the corpus every contributor's buyers see; attribution stays theirs.
 2. **Verdicts feed subscription**: mapped verdict rows (our claim classes ↔ the contributor's vocabulary — e.g. crosswalk-APOP style) delivered as a pinned, offline-replayable feed. Free sample tier public in this repo; paid tiers quoted privately per integration scope.

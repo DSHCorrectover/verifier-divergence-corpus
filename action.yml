@@ -1,0 +1,32 @@
+name: 'CCS Verifier Divergence Gate'
+description: 'Offline-replay the pinned Ed25519 small-order verifier-divergence vectors and fail if your environment disagrees with the recorded verdict matrix'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  vectors-ref:
+    description: 'Corpus ref to pin (defaults to the released tag itself)'
+    required: false
+    default: 'v1.0.0'
+outputs:
+  verdict:
+    description: 'PASS if every recorded verdict reproduces byte-for-byte'
+    value: ${{ steps.gate.outputs.verdict }}
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: 'DSHCorrectover/verifier-divergence-corpus'
+        ref: '${{ inputs.vectors-ref }}'
+        path: 'corpus-gate'
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - id: gate
+      shell: bash
+      run: |
+        cd corpus-gate
+        npm i @noble/curves@2.4.0 tweetnacl --no-audit --no-fund
+        node verify.mjs
+        echo "verdict=PASS" >> "$GITHUB_OUTPUT"
